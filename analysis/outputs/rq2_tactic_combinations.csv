@@ -1,0 +1,27 @@
+﻿section,label,count,denominator_n,percentage
+Tactics count per campaign,1 tactic(s) in a single campaign,6,69,8.7
+Tactics count per campaign,2 tactic(s) in a single campaign,28,69,40.6
+Tactics count per campaign,3 tactic(s) in a single campaign,19,69,27.5
+Tactics count per campaign,4 tactic(s) in a single campaign,11,69,15.9
+Tactics count per campaign,5 tactic(s) in a single campaign,4,69,5.8
+Tactics count per campaign,6 tactic(s) in a single campaign,1,69,1.4
+Top pairwise tactic co-occurrence,Malicious attachment + Typosquatting / lookalike domain,12,69,17.4
+Top pairwise tactic co-occurrence,Display - name spoofing + Malicious link / redirect,11,69,15.9
+Top pairwise tactic co-occurrence,Display - name spoofing + Fake login / credential-collection page,10,69,14.5
+Top pairwise tactic co-occurrence,Display - name spoofing + Malicious attachment,10,69,14.5
+Top pairwise tactic co-occurrence,Compromised legitimate account (ATO) + Malicious attachment,8,69,11.6
+Top pairwise tactic co-occurrence,Display - name spoofing + Typosquatting / lookalike domain,8,69,11.6
+Top pairwise tactic co-occurrence,Fake login / credential-collection page + Malicious link / redirect,7,69,10.1
+Top pairwise tactic co-occurrence,Fake reply-chain / thread hijacking + Malicious attachment,7,69,10.1
+Top pairwise tactic co-occurrence,Fake reply-chain / thread hijacking + Typosquatting / lookalike domain,7,69,10.1
+Top pairwise tactic co-occurrence,Compromised legitimate account (ATO) + Malicious link / redirect,5,69,7.2
+Top pairwise tactic co-occurrence,Malicious link / redirect + Other - Specialized evasion / delivery technique,5,69,7.2
+Top pairwise tactic co-occurrence,Adversary-in-the-middle (AiTM) + Compromised legitimate account (ATO),4,69,5.8
+Top 3-tactic co-occurrence (triples),Display - name spoofing + Fake login / credential-collection page + Malicious link / redirect,6,69,8.7
+Top 3-tactic co-occurrence (triples),Fake reply-chain / thread hijacking + Malicious attachment + Typosquatting / lookalike domain,5,69,7.2
+Top 3-tactic co-occurrence (triples),Adversary-in-the-middle (AiTM) + Compromised legitimate account (ATO) + Mailbox rule manipulation,4,69,5.8
+Top 3-tactic co-occurrence (triples),Display - name spoofing + Fake login / credential-collection page + Malicious attachment,4,69,5.8
+Top 3-tactic co-occurrence (triples),Display - name spoofing + Malicious attachment + Typosquatting / lookalike domain,4,69,5.8
+Top 3-tactic co-occurrence (triples),Adversary-in-the-middle (AiTM) + Display - name spoofing + Fake login / credential-collection page,3,69,4.3
+Top 3-tactic co-occurrence (triples),Compromised legitimate account (ATO) + Fake reply-chain / thread hijacking + Malicious attachment,3,69,4.3
+Top 3-tactic co-occurrence (triples),Display - name spoofing + Malicious link / redirect + Other - Specialized evasion / delivery technique,3,69,4.3

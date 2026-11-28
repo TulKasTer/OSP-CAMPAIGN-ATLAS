@@ -1,0 +1,71 @@
+<script>
+(function() {
+    const filtersForm = document.getElementById("filters-form");
+    const resultsContainer = document.getElementById("results-container");
+    const searchInput = document.getElementById("filter-search");
+    if (!filtersForm || !resultsContainer) return;
+
+    let debounceTimer = null;
+    let activeController = null;
+
+    function fetchUpdatedResults(targetUrl) {
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+
+        const reqUrl = new URL(targetUrl, window.location.href);
+        const partialUrl = new URL(reqUrl.toString());
+        partialUrl.searchParams.set("partial", "1");
+
+        fetch(partialUrl.toString(), {
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+            signal: activeController.signal
+        })
+        .then((res) => {
+            if (!res.ok) throw new Error("Unable to load the selected page.");
+            return res.text();
+        })
+        .then((html) => {
+            if (/<!doctype html/i.test(html) || /<html[\s>]/i.test(html)) {
+                window.location.assign(reqUrl.pathname + reqUrl.search);
+                return;
+            }
+            resultsContainer.innerHTML = html;
+            window.history.replaceState({}, "", reqUrl.pathname + reqUrl.search);
+        })
+        .catch((err) => {
+            if (err.name !== "AbortError") {
+                console.error(err);
+            }
+        });
+    }
+
+    function submitViaAjax() {
+        const params = new URLSearchParams(new FormData(filtersForm));
+        params.delete("partial");
+        fetchUpdatedResults(window.location.pathname + "?" + params.toString());
+    }
+
+    filtersForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        submitViaAjax();
+    });
+
+    filtersForm.querySelectorAll("select, input[type='date']").forEach((ctrl) => {
+        ctrl.addEventListener("change", () => submitViaAjax());
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(submitViaAjax, 320);
+        });
+    }
+
+    resultsContainer.addEventListener("click", function(e) {
+        const pageLink = e.target.closest("a.atlas-page-link");
+        if (!pageLink) return;
+        e.preventDefault();
+        fetchUpdatedResults(pageLink.href);
+    });
+})();
+</script>

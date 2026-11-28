@@ -1,0 +1,2102 @@
+{
+  "frozen_dataset": "data/dataset_v1_FROZEN.csv",
+  "frozen_sha256": "07d49ea72da442e971ff266deac3f612c4a985dd307db0e1e05c99acf774e249",
+  "scope_check": {
+    "total_n": 69,
+    "excluded_overlap": 0,
+    "all_single_campaign": true,
+    "all_valid_case_source_type": true
+  },
+  "threshold": 3,
+  "univariate_counts": {
+    "attack_classification_family": [
+      {
+        "variable": "attack_classification_family",
+        "category": "Pure Spear Phishing (Targeted lure + Impersonation)",
+        "count": 31,
+        "denominator_n": 69,
+        "percentage": 44.9
+      },
+      {
+        "variable": "attack_classification_family",
+        "category": "Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM)",
+        "count": 19,
+        "denominator_n": 69,
+        "percentage": 27.5
+      },
+      {
+        "variable": "attack_classification_family",
+        "category": "Pure BEC (Impersonation + Fraud)",
+        "count": 19,
+        "denominator_n": 69,
+        "percentage": 27.5
+      }
+    ],
+    "attack_classification_detailed": [
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Pure Spear Phishing (Targeted lure + Impersonation)",
+        "count": 31,
+        "denominator_n": 69,
+        "percentage": 44.9
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Pure BEC (Impersonation + Fraud)",
+        "count": 19,
+        "denominator_n": 69,
+        "percentage": 27.5
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (Compromised legitimate account (ATO))",
+        "count": 8,
+        "denominator_n": 69,
+        "percentage": 11.6
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (Compromised legitimate account)",
+        "count": 3,
+        "denominator_n": 69,
+        "percentage": 4.3
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (Compromised third-party vendor account)",
+        "count": 3,
+        "denominator_n": 69,
+        "percentage": 4.3
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (AiTM, Compromised third-party vendor)",
+        "count": 2,
+        "denominator_n": 69,
+        "percentage": 2.9
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (Adversary-in-the-Middle (AiTM) proxies)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (AiTM)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "attack_classification_detailed",
+        "category": "Hybrid Campaign - Targeting and impersonation necessary (SEO poisoning / malvertising, AiTM)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      }
+    ],
+    "channel_transition": [
+      {
+        "variable": "channel_transition",
+        "category": "Multiple transitions",
+        "count": 34,
+        "denominator_n": 69,
+        "percentage": 49.3
+      },
+      {
+        "variable": "channel_transition",
+        "category": "None (single channel throughout)",
+        "count": 32,
+        "denominator_n": 69,
+        "percentage": 46.4
+      },
+      {
+        "variable": "channel_transition",
+        "category": "Different email thread/domain",
+        "count": 2,
+        "denominator_n": 69,
+        "percentage": 2.9
+      },
+      {
+        "variable": "channel_transition",
+        "category": "Other (specify) - Messaging app > Corporate email",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      }
+    ],
+    "case_source_type": [
+      {
+        "variable": "case_source_type",
+        "category": "Standalone campaign report",
+        "count": 35,
+        "denominator_n": 69,
+        "percentage": 50.7
+      },
+      {
+        "variable": "case_source_type",
+        "category": "Illustrative case within aggregate report",
+        "count": 34,
+        "denominator_n": 69,
+        "percentage": 49.3
+      }
+    ],
+    "campaign_specificity": [
+      {
+        "variable": "campaign_specificity",
+        "category": "Single campaign",
+        "count": 69,
+        "denominator_n": 69,
+        "percentage": 100.0
+      }
+    ],
+    "publisher": [
+      {
+        "variable": "publisher",
+        "category": "Abnormal",
+        "count": 33,
+        "denominator_n": 69,
+        "percentage": 47.8
+      },
+      {
+        "variable": "publisher",
+        "category": "Proofpoint",
+        "count": 16,
+        "denominator_n": 69,
+        "percentage": 23.2
+      },
+      {
+        "variable": "publisher",
+        "category": "Microsoft Threat Intelligence",
+        "count": 12,
+        "denominator_n": 69,
+        "percentage": 17.4
+      },
+      {
+        "variable": "publisher",
+        "category": "FBI IC3",
+        "count": 4,
+        "denominator_n": 69,
+        "percentage": 5.8
+      },
+      {
+        "variable": "publisher",
+        "category": "Mandiant",
+        "count": 4,
+        "denominator_n": 69,
+        "percentage": 5.8
+      }
+    ],
+    "publisher_type": [
+      {
+        "variable": "publisher_type",
+        "category": "Vendor",
+        "count": 65,
+        "denominator_n": 69,
+        "percentage": 94.2
+      },
+      {
+        "variable": "publisher_type",
+        "category": "Government",
+        "count": 4,
+        "denominator_n": 69,
+        "percentage": 5.8
+      }
+    ],
+    "outcome": [
+      {
+        "variable": "outcome",
+        "category": "Not specified in the report",
+        "count": 61,
+        "denominator_n": 69,
+        "percentage": 88.4
+      },
+      {
+        "variable": "outcome",
+        "category": "Successful (funds/data/credentials/access obtained)",
+        "count": 5,
+        "denominator_n": 69,
+        "percentage": 7.2
+      },
+      {
+        "variable": "outcome",
+        "category": "Thwarted / Prevented",
+        "count": 3,
+        "denominator_n": 69,
+        "percentage": 4.3
+      }
+    ],
+    "timing_grouped": [
+      {
+        "variable": "timing_grouped",
+        "category": "Not specified in the report",
+        "count": 42,
+        "denominator_n": 69,
+        "percentage": 60.9
+      },
+      {
+        "variable": "timing_grouped",
+        "category": "Invoice payment cycle",
+        "count": 11,
+        "denominator_n": 69,
+        "percentage": 15.9
+      },
+      {
+        "variable": "timing_grouped",
+        "category": "Other specific operational/event window",
+        "count": 9,
+        "denominator_n": 69,
+        "percentage": 13.0
+      },
+      {
+        "variable": "timing_grouped",
+        "category": "Payroll cycle",
+        "count": 7,
+        "denominator_n": 69,
+        "percentage": 10.1
+      }
+    ],
+    "timing_detailed": [
+      {
+        "variable": "timing_detailed",
+        "category": "Not specified in the report",
+        "count": 42,
+        "denominator_n": 69,
+        "percentage": 60.9
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Invoice payment cycle",
+        "count": 11,
+        "denominator_n": 69,
+        "percentage": 15.9
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Payroll cycle",
+        "count": 7,
+        "denominator_n": 69,
+        "percentage": 10.1
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Approaching bank account closure date ('permanently closed as of 06/27/22')",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Early March 2022 (during the initial phase of the Russian invasion)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - End-of-quarter (Q4)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - European Defense and Security Summit timeframe",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Immediate aftermath of the Russian invasion of Ukraine (late February 2022)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Leading up to the busiest travel days (December)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Monthly/Periodic financial reporting cycle (September/October following the end of August)",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Ongoing COVID audit",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      },
+      {
+        "variable": "timing_detailed",
+        "category": "Other (specify) - Tax / fiscal year-end",
+        "count": 1,
+        "denominator_n": 69,
+        "percentage": 1.4
+      }
+    ],
+    "coder": [
+      {
+        "variable": "coder",
+        "category": "Human coded",
+        "count": 69,
+        "denominator_n": 69,
+        "percentage": 100.0
+      }
+    ],
+    "publication_year": [
+      {
+        "variable": "publication_year",
+        "category": "2022",
+        "count": 16,
+        "denominator_n": 69,
+        "percentage": 23.2
+      },
+      {
+        "variable": "publication_year",
+        "category": "2026",
+        "count": 14,
+        "denominator_n": 69,
+        "percentage": 20.3
+      },
+      {
+        "variable": "publication_year",
+        "category": "2024",
+        "count": 13,
+        "denominator_n": 69,
+        "percentage": 18.8
+      },
+      {
+        "variable": "publication_year",
+        "category": "2023",
+        "count": 11,
+        "denominator_n": 69,
+        "percentage": 15.9
+      },
+      {
+        "variable": "publication_year",
+        "category": "2025",
+        "count": 10,
+        "denominator_n": 69,
+        "percentage": 14.5
+      },
+      {
+        "variable": "publication_year",
+        "category": "2021",
+        "count": 5,
+        "denominator_n": 69,
+        "percentage": 7.2
+      }
+    ]
+  },
+  "multivalue_counts": {
+    "tactics_grouped": {
+      "total_mentions": 189,
+      "avg_per_campaign": 2.74,
+      "sum_of_percentages": 273.9,
+      "items": [
+        {
+          "variable": "tactics_grouped",
+          "category": "Display - name spoofing",
+          "campaign_mentions": 30,
+          "denominator_n": 69,
+          "pct_of_campaigns": 43.5,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Malicious attachment",
+          "campaign_mentions": 26,
+          "denominator_n": 69,
+          "pct_of_campaigns": 37.7,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Malicious link / redirect",
+          "campaign_mentions": 24,
+          "denominator_n": 69,
+          "pct_of_campaigns": 34.8,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Typosquatting / lookalike domain",
+          "campaign_mentions": 21,
+          "denominator_n": 69,
+          "pct_of_campaigns": 30.4,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Compromised legitimate account (ATO)",
+          "campaign_mentions": 16,
+          "denominator_n": 69,
+          "pct_of_campaigns": 23.2,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Fake login / credential-collection page",
+          "campaign_mentions": 14,
+          "denominator_n": 69,
+          "pct_of_campaigns": 20.3,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Fake reply-chain / thread hijacking",
+          "campaign_mentions": 9,
+          "denominator_n": 69,
+          "pct_of_campaigns": 13.0,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Specialized evasion / delivery technique",
+          "campaign_mentions": 9,
+          "denominator_n": 69,
+          "pct_of_campaigns": 13.0,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Quishing (QR code phishing)",
+          "campaign_mentions": 8,
+          "denominator_n": 69,
+          "pct_of_campaigns": 11.6,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Adversary-in-the-middle (AiTM)",
+          "campaign_mentions": 7,
+          "denominator_n": 69,
+          "pct_of_campaigns": 10.1,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Compromised third-party vendor account",
+          "campaign_mentions": 5,
+          "denominator_n": 69,
+          "pct_of_campaigns": 7.2,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Purely text-based social engineering (BEC)",
+          "campaign_mentions": 5,
+          "denominator_n": 69,
+          "pct_of_campaigns": 7.2,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Mailbox rule manipulation",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - ClickFix / Fake CAPTCHA command execution",
+          "campaign_mentions": 3,
+          "denominator_n": 69,
+          "pct_of_campaigns": 4.3,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Multi-persona impersonation (MPI)",
+          "campaign_mentions": 3,
+          "denominator_n": 69,
+          "pct_of_campaigns": 4.3,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Abuse of legitimate cloud services",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Other - Remote Template Injection",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 189
+        },
+        {
+          "variable": "tactics_grouped",
+          "category": "Domain spoofing",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 189
+        }
+      ]
+    },
+    "tactics_detailed": {
+      "total_mentions": 191,
+      "avg_per_campaign": 2.77,
+      "sum_of_percentages": 276.8,
+      "items": [
+        {
+          "variable": "tactics_detailed",
+          "category": "Display - name spoofing",
+          "campaign_mentions": 30,
+          "denominator_n": 69,
+          "pct_of_campaigns": 43.5,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Malicious attachment",
+          "campaign_mentions": 26,
+          "denominator_n": 69,
+          "pct_of_campaigns": 37.7,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Malicious link / redirect",
+          "campaign_mentions": 24,
+          "denominator_n": 69,
+          "pct_of_campaigns": 34.8,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Typosquatting / lookalike domain",
+          "campaign_mentions": 21,
+          "denominator_n": 69,
+          "pct_of_campaigns": 30.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Compromised legitimate account (ATO)",
+          "campaign_mentions": 16,
+          "denominator_n": 69,
+          "pct_of_campaigns": 23.2,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Fake login / credential-collection page",
+          "campaign_mentions": 14,
+          "denominator_n": 69,
+          "pct_of_campaigns": 20.3,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Fake reply-chain / thread hijacking",
+          "campaign_mentions": 9,
+          "denominator_n": 69,
+          "pct_of_campaigns": 13.0,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Adversary-in-the-middle (AiTM)",
+          "campaign_mentions": 7,
+          "denominator_n": 69,
+          "pct_of_campaigns": 10.1,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Compromised third-party vendor account",
+          "campaign_mentions": 5,
+          "denominator_n": 69,
+          "pct_of_campaigns": 7.2,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Mailbox rule manipulation",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - QR code (Quishing)",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Quishing (QR Code Phishing)",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Multi-persona impersonation (MPI)",
+          "campaign_mentions": 3,
+          "denominator_n": 69,
+          "pct_of_campaigns": 4.3,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Remote Template Injection",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Domain spoofing",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Abuse of legitimate cloud services (Google Docs and Google Apps Script)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Abuse of legitimate cloud services (Salesforce free trial)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Benign conversational lure to establish trust before payload delivery",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Captive portal hijack via compromised edge devices (AitM)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - ClickFix (Fake CAPTCHA / manual command execution via clipboard)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - ClickFix (Fake error / manual command execution)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - ClickFix / Fake CAPTCHA (Social engineering payload execution)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Conversation starter / Intentional broken QR code to solicit reply",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Device code phishing / Token theft",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Evasion / cloaking (Cloudflare Turnstile check)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Execution via NTFS Alternate Data Streams (ADS)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Homographic evasion (Cyrillic and Armenian character substitution)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Malicious code repository (GitHub) and trojanized IDE extension (VSIX)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Purely text-based social engineering",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Purely text-based social engineering / Data theft lure",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Purely text-based social engineering / Two-step BEC",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Purely text-based social engineering using AI-generated content",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Purely text-based social engineering without traditional IOCs",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - SEO poisoning / malvertising",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - Smishing (SMS Phishing)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        },
+        {
+          "variable": "tactics_detailed",
+          "category": "Other (specify) - WhatsApp Web session hijacking (Linked device QR code)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 191
+        }
+      ]
+    },
+    "persuasion_principles_grouped": {
+      "total_mentions": 114,
+      "avg_per_campaign": 1.65,
+      "sum_of_percentages": 165.2,
+      "items": [
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Authority",
+          "campaign_mentions": 58,
+          "denominator_n": 69,
+          "pct_of_campaigns": 84.1,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Urgency",
+          "campaign_mentions": 30,
+          "denominator_n": 69,
+          "pct_of_campaigns": 43.5,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Liking",
+          "campaign_mentions": 8,
+          "denominator_n": 69,
+          "pct_of_campaigns": 11.6,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Social Proof",
+          "campaign_mentions": 5,
+          "denominator_n": 69,
+          "pct_of_campaigns": 7.2,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Not specified in the report",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Other - Curiosity / Financial incentive",
+          "campaign_mentions": 3,
+          "denominator_n": 69,
+          "pct_of_campaigns": 4.3,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Other - Technical deception",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Scarcity",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Consistency",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_grouped",
+          "category": "Other - Reason / Justification",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        }
+      ]
+    },
+    "persuasion_principles_detailed": {
+      "total_mentions": 114,
+      "avg_per_campaign": 1.65,
+      "sum_of_percentages": 165.2,
+      "items": [
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Authority",
+          "campaign_mentions": 58,
+          "denominator_n": 69,
+          "pct_of_campaigns": 84.1,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Urgency",
+          "campaign_mentions": 30,
+          "denominator_n": 69,
+          "pct_of_campaigns": 43.5,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Liking",
+          "campaign_mentions": 8,
+          "denominator_n": 69,
+          "pct_of_campaigns": 11.6,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Social Proof",
+          "campaign_mentions": 5,
+          "denominator_n": 69,
+          "pct_of_campaigns": 7.2,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Not specified in the report",
+          "campaign_mentions": 4,
+          "denominator_n": 69,
+          "pct_of_campaigns": 5.8,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Other (specify) - Curiosity",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Scarcity",
+          "campaign_mentions": 2,
+          "denominator_n": 69,
+          "pct_of_campaigns": 2.9,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Consistency",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Other (specify) - Greed/Curiosity (Incoming payment notification)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Other (specify) - Reason / Justification (COVID audit)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Other (specify) - Technical deception (Fake human-verification process)",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        },
+        {
+          "variable": "persuasion_principles_detailed",
+          "category": "Other (specify) - Technical deception / System prompt",
+          "campaign_mentions": 1,
+          "denominator_n": 69,
+          "pct_of_campaigns": 1.4,
+          "total_exploded_rows": 114
+        }
+      ]
+    }
+  },
+  "rq1_persuasion_by_classification": [
+    {
+      "persuasion_principle": "Authority",
+      "global_count": 58,
+      "global_n": 69,
+      "global_pct": 84.1,
+      "pure_bec_count": 18,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 94.7,
+      "pure_spear_phishing_count": 26,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 83.9,
+      "hybrid_count": 14,
+      "hybrid_n": 19,
+      "hybrid_pct": 73.7
+    },
+    {
+      "persuasion_principle": "Urgency",
+      "global_count": 30,
+      "global_n": 69,
+      "global_pct": 43.5,
+      "pure_bec_count": 12,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 63.2,
+      "pure_spear_phishing_count": 8,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 25.8,
+      "hybrid_count": 10,
+      "hybrid_n": 19,
+      "hybrid_pct": 52.6
+    },
+    {
+      "persuasion_principle": "Liking",
+      "global_count": 8,
+      "global_n": 69,
+      "global_pct": 11.6,
+      "pure_bec_count": 1,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 5.3,
+      "pure_spear_phishing_count": 6,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 19.4,
+      "hybrid_count": 1,
+      "hybrid_n": 19,
+      "hybrid_pct": 5.3
+    },
+    {
+      "persuasion_principle": "Social Proof",
+      "global_count": 5,
+      "global_n": 69,
+      "global_pct": 7.2,
+      "pure_bec_count": 2,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 10.5,
+      "pure_spear_phishing_count": 3,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 9.7,
+      "hybrid_count": 0,
+      "hybrid_n": 19,
+      "hybrid_pct": 0.0
+    },
+    {
+      "persuasion_principle": "Not specified in the report",
+      "global_count": 4,
+      "global_n": 69,
+      "global_pct": 5.8,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 2,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 6.5,
+      "hybrid_count": 2,
+      "hybrid_n": 19,
+      "hybrid_pct": 10.5
+    },
+    {
+      "persuasion_principle": "Other - Curiosity / Financial incentive",
+      "global_count": 3,
+      "global_n": 69,
+      "global_pct": 4.3,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 2,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 6.5,
+      "hybrid_count": 1,
+      "hybrid_n": 19,
+      "hybrid_pct": 5.3
+    },
+    {
+      "persuasion_principle": "Other - Technical deception",
+      "global_count": 2,
+      "global_n": 69,
+      "global_pct": 2.9,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 1,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 3.2,
+      "hybrid_count": 1,
+      "hybrid_n": 19,
+      "hybrid_pct": 5.3
+    },
+    {
+      "persuasion_principle": "Scarcity",
+      "global_count": 2,
+      "global_n": 69,
+      "global_pct": 2.9,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 2,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 6.5,
+      "hybrid_count": 0,
+      "hybrid_n": 19,
+      "hybrid_pct": 0.0
+    },
+    {
+      "persuasion_principle": "Consistency",
+      "global_count": 1,
+      "global_n": 69,
+      "global_pct": 1.4,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 1,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 3.2,
+      "hybrid_count": 0,
+      "hybrid_n": 19,
+      "hybrid_pct": 0.0
+    },
+    {
+      "persuasion_principle": "Other - Reason / Justification",
+      "global_count": 1,
+      "global_n": 69,
+      "global_pct": 1.4,
+      "pure_bec_count": 0,
+      "pure_bec_n": 19,
+      "pure_bec_pct": 0.0,
+      "pure_spear_phishing_count": 0,
+      "pure_spear_phishing_n": 31,
+      "pure_spear_phishing_pct": 0.0,
+      "hybrid_count": 1,
+      "hybrid_n": 19,
+      "hybrid_pct": 5.3
+    }
+  ],
+  "rq1_persuasion_combinations": [
+    {
+      "combination": "Authority + Urgency",
+      "size": 2,
+      "count": 24,
+      "denominator_n": 69,
+      "pct_of_campaigns": 34.8
+    },
+    {
+      "combination": "Authority",
+      "size": 1,
+      "count": 14,
+      "denominator_n": 69,
+      "pct_of_campaigns": 20.3
+    },
+    {
+      "combination": "Authority + Liking",
+      "size": 2,
+      "count": 7,
+      "denominator_n": 69,
+      "pct_of_campaigns": 10.1
+    },
+    {
+      "combination": "Authority + Social Proof",
+      "size": 2,
+      "count": 5,
+      "denominator_n": 69,
+      "pct_of_campaigns": 7.2
+    },
+    {
+      "combination": "Urgency",
+      "size": 1,
+      "count": 5,
+      "denominator_n": 69,
+      "pct_of_campaigns": 7.2
+    },
+    {
+      "combination": "Not specified in the report",
+      "size": 1,
+      "count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    },
+    {
+      "combination": "Authority + Other - Curiosity / Financial incentive",
+      "size": 2,
+      "count": 3,
+      "denominator_n": 69,
+      "pct_of_campaigns": 4.3
+    },
+    {
+      "combination": "Authority + Other - Technical deception",
+      "size": 2,
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9
+    },
+    {
+      "combination": "Authority + Consistency",
+      "size": 2,
+      "count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    },
+    {
+      "combination": "Authority + Other - Reason / Justification",
+      "size": 2,
+      "count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    },
+    {
+      "combination": "Authority + Scarcity",
+      "size": 2,
+      "count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    },
+    {
+      "combination": "Liking + Urgency",
+      "size": 2,
+      "count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    },
+    {
+      "combination": "Scarcity",
+      "size": 1,
+      "count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    }
+  ],
+  "rq2_multi_tactic_campaigns": 63,
+  "rq2_multi_tactic_pct": 91.3,
+  "rq2_tactics_per_campaign": [
+    {
+      "tactics_count_in_campaign": 1,
+      "campaigns_count": 6,
+      "denominator_n": 69,
+      "pct_of_campaigns": 8.7
+    },
+    {
+      "tactics_count_in_campaign": 2,
+      "campaigns_count": 28,
+      "denominator_n": 69,
+      "pct_of_campaigns": 40.6
+    },
+    {
+      "tactics_count_in_campaign": 3,
+      "campaigns_count": 19,
+      "denominator_n": 69,
+      "pct_of_campaigns": 27.5
+    },
+    {
+      "tactics_count_in_campaign": 4,
+      "campaigns_count": 11,
+      "denominator_n": 69,
+      "pct_of_campaigns": 15.9
+    },
+    {
+      "tactics_count_in_campaign": 5,
+      "campaigns_count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    },
+    {
+      "tactics_count_in_campaign": 6,
+      "campaigns_count": 1,
+      "denominator_n": 69,
+      "pct_of_campaigns": 1.4
+    }
+  ],
+  "rq2_tactics_by_classification": [
+    {
+      "attack_classification_family": "Pure BEC (Impersonation + Fraud)",
+      "class_n": 19,
+      "total_tactic_mentions": 40,
+      "avg_tactics_per_campaign": 2.11,
+      "top_tactics": [
+        {
+          "tactic": "Typosquatting / lookalike domain",
+          "count": 13,
+          "class_n": 19,
+          "pct_within_class": 68.4
+        },
+        {
+          "tactic": "Display - name spoofing",
+          "count": 11,
+          "class_n": 19,
+          "pct_within_class": 57.9
+        },
+        {
+          "tactic": "Malicious attachment",
+          "count": 7,
+          "class_n": 19,
+          "pct_within_class": 36.8
+        },
+        {
+          "tactic": "Other - Purely text-based social engineering (BEC)",
+          "count": 5,
+          "class_n": 19,
+          "pct_within_class": 26.3
+        },
+        {
+          "tactic": "Fake reply-chain / thread hijacking",
+          "count": 4,
+          "class_n": 19,
+          "pct_within_class": 21.1
+        }
+      ]
+    },
+    {
+      "attack_classification_family": "Pure Spear Phishing (Targeted lure + Impersonation)",
+      "class_n": 31,
+      "total_tactic_mentions": 86,
+      "avg_tactics_per_campaign": 2.77,
+      "top_tactics": [
+        {
+          "tactic": "Malicious link / redirect",
+          "count": 17,
+          "class_n": 31,
+          "pct_within_class": 54.8
+        },
+        {
+          "tactic": "Display - name spoofing",
+          "count": 16,
+          "class_n": 31,
+          "pct_within_class": 51.6
+        },
+        {
+          "tactic": "Fake login / credential-collection page",
+          "count": 12,
+          "class_n": 31,
+          "pct_within_class": 38.7
+        },
+        {
+          "tactic": "Malicious attachment",
+          "count": 9,
+          "class_n": 31,
+          "pct_within_class": 29.0
+        },
+        {
+          "tactic": "Other - Quishing (QR code phishing)",
+          "count": 8,
+          "class_n": 31,
+          "pct_within_class": 25.8
+        },
+        {
+          "tactic": "Other - Specialized evasion / delivery technique",
+          "count": 6,
+          "class_n": 31,
+          "pct_within_class": 19.4
+        }
+      ]
+    },
+    {
+      "attack_classification_family": "Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM)",
+      "class_n": 19,
+      "total_tactic_mentions": 63,
+      "avg_tactics_per_campaign": 3.32,
+      "top_tactics": [
+        {
+          "tactic": "Compromised legitimate account (ATO)",
+          "count": 15,
+          "class_n": 19,
+          "pct_within_class": 78.9
+        },
+        {
+          "tactic": "Malicious attachment",
+          "count": 10,
+          "class_n": 19,
+          "pct_within_class": 52.6
+        },
+        {
+          "tactic": "Malicious link / redirect",
+          "count": 7,
+          "class_n": 19,
+          "pct_within_class": 36.8
+        },
+        {
+          "tactic": "Compromised third-party vendor account",
+          "count": 5,
+          "class_n": 19,
+          "pct_within_class": 26.3
+        },
+        {
+          "tactic": "Fake reply-chain / thread hijacking",
+          "count": 5,
+          "class_n": 19,
+          "pct_within_class": 26.3
+        },
+        {
+          "tactic": "Adversary-in-the-middle (AiTM)",
+          "count": 4,
+          "class_n": 19,
+          "pct_within_class": 21.1
+        }
+      ]
+    }
+  ],
+  "rq2_top_tactic_pairs": [
+    {
+      "rank": 1,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Malicious attachment + Typosquatting / lookalike domain",
+      "tactic_1": "Malicious attachment",
+      "tactic_2": "Typosquatting / lookalike domain",
+      "count": 12,
+      "denominator_n": 69,
+      "pct_of_campaigns": 17.4
+    },
+    {
+      "rank": 2,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Display - name spoofing + Malicious link / redirect",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Malicious link / redirect",
+      "count": 11,
+      "denominator_n": 69,
+      "pct_of_campaigns": 15.9
+    },
+    {
+      "rank": 3,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Display - name spoofing + Fake login / credential-collection page",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Fake login / credential-collection page",
+      "count": 10,
+      "denominator_n": 69,
+      "pct_of_campaigns": 14.5
+    },
+    {
+      "rank": 4,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Display - name spoofing + Malicious attachment",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Malicious attachment",
+      "count": 10,
+      "denominator_n": 69,
+      "pct_of_campaigns": 14.5
+    },
+    {
+      "rank": 5,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Compromised legitimate account (ATO) + Malicious attachment",
+      "tactic_1": "Compromised legitimate account (ATO)",
+      "tactic_2": "Malicious attachment",
+      "count": 8,
+      "denominator_n": 69,
+      "pct_of_campaigns": 11.6
+    },
+    {
+      "rank": 6,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Display - name spoofing + Typosquatting / lookalike domain",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Typosquatting / lookalike domain",
+      "count": 8,
+      "denominator_n": 69,
+      "pct_of_campaigns": 11.6
+    },
+    {
+      "rank": 7,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Fake login / credential-collection page + Malicious link / redirect",
+      "tactic_1": "Fake login / credential-collection page",
+      "tactic_2": "Malicious link / redirect",
+      "count": 7,
+      "denominator_n": 69,
+      "pct_of_campaigns": 10.1
+    },
+    {
+      "rank": 8,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Fake reply-chain / thread hijacking + Malicious attachment",
+      "tactic_1": "Fake reply-chain / thread hijacking",
+      "tactic_2": "Malicious attachment",
+      "count": 7,
+      "denominator_n": 69,
+      "pct_of_campaigns": 10.1
+    },
+    {
+      "rank": 9,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Fake reply-chain / thread hijacking + Typosquatting / lookalike domain",
+      "tactic_1": "Fake reply-chain / thread hijacking",
+      "tactic_2": "Typosquatting / lookalike domain",
+      "count": 7,
+      "denominator_n": 69,
+      "pct_of_campaigns": 10.1
+    },
+    {
+      "rank": 10,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Compromised legitimate account (ATO) + Malicious link / redirect",
+      "tactic_1": "Compromised legitimate account (ATO)",
+      "tactic_2": "Malicious link / redirect",
+      "count": 5,
+      "denominator_n": 69,
+      "pct_of_campaigns": 7.2
+    },
+    {
+      "rank": 11,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Malicious link / redirect + Other - Specialized evasion / delivery technique",
+      "tactic_1": "Malicious link / redirect",
+      "tactic_2": "Other - Specialized evasion / delivery technique",
+      "count": 5,
+      "denominator_n": 69,
+      "pct_of_campaigns": 7.2
+    },
+    {
+      "rank": 12,
+      "combination_type": "Pair (2 tactics)",
+      "tactics_combination": "Adversary-in-the-middle (AiTM) + Compromised legitimate account (ATO)",
+      "tactic_1": "Adversary-in-the-middle (AiTM)",
+      "tactic_2": "Compromised legitimate account (ATO)",
+      "count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    }
+  ],
+  "rq2_top_tactic_triples": [
+    {
+      "rank": 1,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Display - name spoofing + Fake login / credential-collection page + Malicious link / redirect",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Fake login / credential-collection page",
+      "tactic_3": "Malicious link / redirect",
+      "count": 6,
+      "denominator_n": 69,
+      "pct_of_campaigns": 8.7
+    },
+    {
+      "rank": 2,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Fake reply-chain / thread hijacking + Malicious attachment + Typosquatting / lookalike domain",
+      "tactic_1": "Fake reply-chain / thread hijacking",
+      "tactic_2": "Malicious attachment",
+      "tactic_3": "Typosquatting / lookalike domain",
+      "count": 5,
+      "denominator_n": 69,
+      "pct_of_campaigns": 7.2
+    },
+    {
+      "rank": 3,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Adversary-in-the-middle (AiTM) + Compromised legitimate account (ATO) + Mailbox rule manipulation",
+      "tactic_1": "Adversary-in-the-middle (AiTM)",
+      "tactic_2": "Compromised legitimate account (ATO)",
+      "tactic_3": "Mailbox rule manipulation",
+      "count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    },
+    {
+      "rank": 4,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Display - name spoofing + Fake login / credential-collection page + Malicious attachment",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Fake login / credential-collection page",
+      "tactic_3": "Malicious attachment",
+      "count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    },
+    {
+      "rank": 5,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Display - name spoofing + Malicious attachment + Typosquatting / lookalike domain",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Malicious attachment",
+      "tactic_3": "Typosquatting / lookalike domain",
+      "count": 4,
+      "denominator_n": 69,
+      "pct_of_campaigns": 5.8
+    },
+    {
+      "rank": 6,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Adversary-in-the-middle (AiTM) + Display - name spoofing + Fake login / credential-collection page",
+      "tactic_1": "Adversary-in-the-middle (AiTM)",
+      "tactic_2": "Display - name spoofing",
+      "tactic_3": "Fake login / credential-collection page",
+      "count": 3,
+      "denominator_n": 69,
+      "pct_of_campaigns": 4.3
+    },
+    {
+      "rank": 7,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Compromised legitimate account (ATO) + Fake reply-chain / thread hijacking + Malicious attachment",
+      "tactic_1": "Compromised legitimate account (ATO)",
+      "tactic_2": "Fake reply-chain / thread hijacking",
+      "tactic_3": "Malicious attachment",
+      "count": 3,
+      "denominator_n": 69,
+      "pct_of_campaigns": 4.3
+    },
+    {
+      "rank": 8,
+      "combination_type": "Triple (3 tactics)",
+      "tactics_combination": "Display - name spoofing + Malicious link / redirect + Other - Specialized evasion / delivery technique",
+      "tactic_1": "Display - name spoofing",
+      "tactic_2": "Malicious link / redirect",
+      "tactic_3": "Other - Specialized evasion / delivery technique",
+      "count": 3,
+      "denominator_n": 69,
+      "pct_of_campaigns": 4.3
+    }
+  ],
+  "raw_unique_signatures": 69,
+  "homologated_unique_signatures": 40,
+  "canonical_templates_count": 6,
+  "canonical_covered_campaigns": 30,
+  "canonical_coverage_pct": 43.5,
+  "outliers_count": 39,
+  "outliers_pct": 56.5,
+  "near_miss_n2_groups": [
+    {
+      "rank": 7,
+      "template_id": "OUTLIER",
+      "status": "NEAR_MISS_N2",
+      "initial_channel": "Email",
+      "next_channels": "Attachment / Download -> Local payload",
+      "role_impersonated": "Government / Diplomatic / Policy-Academic authority",
+      "pretext": "Public safety / Crisis emergency notice",
+      "request": "Open attachment / link delivering malware",
+      "homologated_signature": "Email -> Attachment / Download -> Local payload -> Government / Diplomatic / Policy-Academic authority -> Public safety / Crisis emergency notice -> Open attachment / link delivering malware",
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9,
+      "campaign_ids": "CMP-0049, CMP-0051"
+    },
+    {
+      "rank": 8,
+      "template_id": "OUTLIER",
+      "status": "NEAR_MISS_N2",
+      "initial_channel": "Email",
+      "next_channels": "Email (different thread/domain)",
+      "role_impersonated": "External vendor / Business partner",
+      "pretext": "Invoice payment / Vendor banking change",
+      "request": "Redirect / execute B2B payment or bank update",
+      "homologated_signature": "Email -> Email (different thread/domain) -> External vendor / Business partner -> Invoice payment / Vendor banking change -> Redirect / execute B2B payment or bank update",
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9,
+      "campaign_ids": "CMP-0020, CMP-0026"
+    },
+    {
+      "rank": 9,
+      "template_id": "OUTLIER",
+      "status": "NEAR_MISS_N2",
+      "initial_channel": "Email",
+      "next_channels": "None (single channel)",
+      "role_impersonated": "Government / Diplomatic / Policy-Academic authority",
+      "pretext": "Policy / Academic / Event consultation",
+      "request": "Open attachment / link delivering malware",
+      "homologated_signature": "Email -> None (single channel) -> Government / Diplomatic / Policy-Academic authority -> Policy / Academic / Event consultation -> Open attachment / link delivering malware",
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9,
+      "campaign_ids": "CMP-0009, CMP-0010"
+    },
+    {
+      "rank": 10,
+      "template_id": "OUTLIER",
+      "status": "NEAR_MISS_N2",
+      "initial_channel": "Email",
+      "next_channels": "Web / Cloud lure -> Fake login page",
+      "role_impersonated": "Internal IT / Automated system",
+      "pretext": "IT / Security / System notification",
+      "request": "Open link / HTML & enter credentials (phishing/AiTM)",
+      "homologated_signature": "Email -> Web / Cloud lure -> Fake login page -> Internal IT / Automated system -> IT / Security / System notification -> Open link / HTML & enter credentials (phishing/AiTM)",
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9,
+      "campaign_ids": "CMP-0060, CMP-0062"
+    },
+    {
+      "rank": 11,
+      "template_id": "OUTLIER",
+      "status": "NEAR_MISS_N2",
+      "initial_channel": "Email",
+      "next_channels": "Web lure -> Local OS command (ClickFix)",
+      "role_impersonated": "External brand / Service / Organization",
+      "pretext": "Commercial / Booking / Subscription alert",
+      "request": "Execute manual command (ClickFix malware)",
+      "homologated_signature": "Email -> Web lure -> Local OS command (ClickFix) -> External brand / Service / Organization -> Commercial / Booking / Subscription alert -> Execute manual command (ClickFix malware)",
+      "count": 2,
+      "denominator_n": 69,
+      "pct_of_campaigns": 2.9,
+      "campaign_ids": "CMP-0003, CMP-0048"
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "T1",
+      "title": "Vendor / Partner Invoice & Banking Redirection (Single-Channel BEC)",
+      "count": 12,
+      "denominator_n": 69,
+      "pct": 17.4,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "None (single channel)",
+        "role_impersonated": "External vendor / Business partner",
+        "pretext": "Invoice payment / Vendor banking change",
+        "request": "Redirect / execute B2B payment or bank update"
+      },
+      "homologated_signature": "Email -> None (single channel) -> External vendor / Business partner -> Invoice payment / Vendor banking change -> Redirect / execute B2B payment or bank update",
+      "campaign_ids": [
+        "CMP-0004",
+        "CMP-0018",
+        "CMP-0019",
+        "CMP-0027",
+        "CMP-0029",
+        "CMP-0035",
+        "CMP-0053",
+        "CMP-0054",
+        "CMP-0058",
+        "CMP-0065",
+        "CMP-0068",
+        "CMP-0069"
+      ],
+      "attack_classifications": {
+        "Pure BEC (Impersonation + Fraud)": 9,
+        "Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM)": 3
+      },
+      "top_tactics": [
+        [
+          "Typosquatting / lookalike domain",
+          10
+        ],
+        [
+          "Malicious attachment",
+          8
+        ],
+        [
+          "Fake reply-chain / thread hijacking",
+          3
+        ],
+        [
+          "Compromised legitimate account (ATO)",
+          3
+        ],
+        [
+          "Display - name spoofing",
+          2
+        ],
+        [
+          "Other - Purely text-based social engineering (BEC)",
+          1
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Authority",
+          10
+        ],
+        [
+          "Urgency",
+          9
+        ],
+        [
+          "Social Proof",
+          2
+        ],
+        [
+          "Other - Reason / Justification",
+          1
+        ]
+      ]
+    },
+    {
+      "template_id": "T2",
+      "title": "Internal Executive Payroll / Direct Deposit Redirection",
+      "count": 5,
+      "denominator_n": 69,
+      "pct": 7.2,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "None (single channel)",
+        "role_impersonated": "Internal executive (C-suite / VP)",
+        "pretext": "Payroll / Direct deposit bank update",
+        "request": "Update payroll / direct deposit details"
+      },
+      "homologated_signature": "Email -> None (single channel) -> Internal executive (C-suite / VP) -> Payroll / Direct deposit bank update -> Update payroll / direct deposit details",
+      "campaign_ids": [
+        "CMP-0032",
+        "CMP-0034",
+        "CMP-0056",
+        "CMP-0057",
+        "CMP-0064"
+      ],
+      "attack_classifications": {
+        "Pure BEC (Impersonation + Fraud)": 5
+      },
+      "top_tactics": [
+        [
+          "Display - name spoofing",
+          5
+        ],
+        [
+          "Other - Purely text-based social engineering (BEC)",
+          3
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Authority",
+          5
+        ],
+        [
+          "Urgency",
+          2
+        ],
+        [
+          "Liking",
+          1
+        ]
+      ]
+    },
+    {
+      "template_id": "T3",
+      "title": "Dual-Persona (Executive + Vendor) Forwarded Invoice Fraud",
+      "count": 4,
+      "denominator_n": 69,
+      "pct": 5.8,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "None (single channel)",
+        "role_impersonated": "Internal executive + External vendor (dual)",
+        "pretext": "Invoice payment / Vendor banking change",
+        "request": "Redirect / execute B2B payment or bank update"
+      },
+      "homologated_signature": "Email -> None (single channel) -> Internal executive + External vendor (dual) -> Invoice payment / Vendor banking change -> Redirect / execute B2B payment or bank update",
+      "campaign_ids": [
+        "CMP-0017",
+        "CMP-0031",
+        "CMP-0036",
+        "CMP-0059"
+      ],
+      "attack_classifications": {
+        "Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM)": 2,
+        "Pure BEC (Impersonation + Fraud)": 2
+      },
+      "top_tactics": [
+        [
+          "Fake reply-chain / thread hijacking",
+          3
+        ],
+        [
+          "Typosquatting / lookalike domain",
+          3
+        ],
+        [
+          "Malicious attachment",
+          3
+        ],
+        [
+          "Compromised legitimate account (ATO)",
+          2
+        ],
+        [
+          "Display - name spoofing",
+          2
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Authority",
+          4
+        ],
+        [
+          "Urgency",
+          3
+        ]
+      ]
+    },
+    {
+      "template_id": "T4",
+      "title": "Authority Consultation / Event Quishing (QR-to-Portal Session/Credential Capture)",
+      "count": 3,
+      "denominator_n": 69,
+      "pct": 4.3,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "Mobile / QR code -> Web portal",
+        "role_impersonated": "Government / Diplomatic / Policy-Academic authority",
+        "pretext": "Policy / Academic / Event consultation",
+        "request": "Scan QR code (credential / session capture)"
+      },
+      "homologated_signature": "Email -> Mobile / QR code -> Web portal -> Government / Diplomatic / Policy-Academic authority -> Policy / Academic / Event consultation -> Scan QR code (credential / session capture)",
+      "campaign_ids": [
+        "CMP-0022",
+        "CMP-0023",
+        "CMP-0040"
+      ],
+      "attack_classifications": {
+        "Pure Spear Phishing (Targeted lure + Impersonation)": 3
+      },
+      "top_tactics": [
+        [
+          "Other - Quishing (QR code phishing)",
+          3
+        ],
+        [
+          "Malicious link / redirect",
+          2
+        ],
+        [
+          "Display - name spoofing",
+          1
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Authority",
+          3
+        ],
+        [
+          "Liking",
+          1
+        ]
+      ]
+    },
+    {
+      "template_id": "T5",
+      "title": "Vendor Shared-Document Lure to Fake Login / AiTM Credential Harvest",
+      "count": 3,
+      "denominator_n": 69,
+      "pct": 4.3,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "Web / Cloud lure -> Fake login page",
+        "role_impersonated": "External vendor / Business partner",
+        "pretext": "Shared business document / Proposal / RFQ",
+        "request": "Open link / HTML & enter credentials (phishing/AiTM)"
+      },
+      "homologated_signature": "Email -> Web / Cloud lure -> Fake login page -> External vendor / Business partner -> Shared business document / Proposal / RFQ -> Open link / HTML & enter credentials (phishing/AiTM)",
+      "campaign_ids": [
+        "CMP-0012",
+        "CMP-0016",
+        "CMP-0021"
+      ],
+      "attack_classifications": {
+        "Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM)": 3
+      },
+      "top_tactics": [
+        [
+          "Compromised third-party vendor account",
+          3
+        ],
+        [
+          "Malicious link / redirect",
+          3
+        ],
+        [
+          "Compromised legitimate account (ATO)",
+          2
+        ],
+        [
+          "Adversary-in-the-middle (AiTM)",
+          2
+        ],
+        [
+          "Mailbox rule manipulation",
+          2
+        ],
+        [
+          "Other - Abuse of legitimate cloud services",
+          1
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Not specified in the report",
+          2
+        ],
+        [
+          "Authority",
+          1
+        ]
+      ]
+    },
+    {
+      "template_id": "T6",
+      "title": "Diplomatic / Policy Consultation Lure to Fake Login / AiTM Credential Harvest",
+      "count": 3,
+      "denominator_n": 69,
+      "pct": 4.3,
+      "signature": {
+        "initial_channel": "Email",
+        "next_channels": "Web / Cloud lure -> Fake login page",
+        "role_impersonated": "Government / Diplomatic / Policy-Academic authority",
+        "pretext": "Policy / Academic / Event consultation",
+        "request": "Open link / HTML & enter credentials (phishing/AiTM)"
+      },
+      "homologated_signature": "Email -> Web / Cloud lure -> Fake login page -> Government / Diplomatic / Policy-Academic authority -> Policy / Academic / Event consultation -> Open link / HTML & enter credentials (phishing/AiTM)",
+      "campaign_ids": [
+        "CMP-0037",
+        "CMP-0038",
+        "CMP-0043"
+      ],
+      "attack_classifications": {
+        "Pure Spear Phishing (Targeted lure + Impersonation)": 3
+      },
+      "top_tactics": [
+        [
+          "Display - name spoofing",
+          3
+        ],
+        [
+          "Malicious link / redirect",
+          3
+        ],
+        [
+          "Fake login / credential-collection page",
+          3
+        ],
+        [
+          "Adversary-in-the-middle (AiTM)",
+          2
+        ],
+        [
+          "Other - Specialized evasion / delivery technique",
+          1
+        ],
+        [
+          "Typosquatting / lookalike domain",
+          1
+        ]
+      ],
+      "top_persuasion_principles": [
+        [
+          "Authority",
+          3
+        ],
+        [
+          "Liking",
+          1
+        ],
+        [
+          "Other - Curiosity / Financial incentive",
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OSP Campaign Atlas{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/atlas.css' %}">
+    <style>{% block extra_styles %}{% endblock %}</style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="brand">
+                <strong>OSP Campaign Atlas</strong>
+                <span class="role-pill">{{ user_role }} · {{ dashboard_tier|title }}</span>
+            </div>
+            <ul>
+                <li><a class="{% block nav_dashboard %}{% endblock %}" href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a></li>
+                {% if not secondary_catalog_locked %}
+                    <li><a class="{% block nav_campaigns %}{% endblock %}" href="{% url 'campaigns' %}">{% trans "Campaigns" %}</a></li>
+                    <li><a class="{% block nav_reports %}{% endblock %}" href="{% url 'reports' %}">{% trans "Reports" %}</a></li>
+                    <li><a class="{% block nav_excluded %}{% endblock %}" href="{% url 'excluded_campaigns' %}">{% trans "Excluded Campaigns" %}</a></li>
+                {% else %}
+                    <li><span class="nav-disabled" title="Complete assigned double coding set first">Campaigns (Locked)</span></li>
+                    <li><span class="nav-disabled" title="Complete assigned double coding set first">Reports (Locked)</span></li>
+                    <li><span class="nav-disabled" title="Complete assigned double coding set first">Excluded (Locked)</span></li>
+                {% endif %}
+                {% if can_verify_llm %}
+                    <li><a class="{% block nav_llm %}{% endblock %}" href="{% url 'llm_candidates_hub' %}">{% trans "LLM Candidates" %}</a></li>
+                {% endif %}
+                {% if is_secondary_role or is_admin_role %}
+                    <li><a class="{% block nav_secondary %}{% endblock %}" href="{% url 'secondary_coding_campaigns' %}">{% trans "Secondary Coding" %}</a></li>
+                {% endif %}
+                {% if can_participate_agreement %}
+                    <li><a class="{% block nav_agreement %}{% endblock %}" href="{% url 'agreement_dashboard' %}">{% trans "Agreement" %}</a></li>
+                {% endif %}
+                {% if can_manage_participants %}
+                    <li><a class="{% block nav_participants %}{% endblock %}" href="{% url 'participants_management' %}">{% trans "Participants" %}</a></li>
+                {% endif %}
+                {% if can_access_admin_console %}
+                    <li><a class="{% block nav_console %}{% endblock %}" href="{% url 'admin_logs_and_console' %}">{% trans "Logs & Console" %}</a></li>
+                {% endif %}
+                {% if can_view_llm_status %}
+                    <li><a class="{% block nav_llm_status %}{% endblock %}" href="{% url 'llm_service_status' %}">{% trans "LLM Status" %}</a></li>
+                {% endif %}
+                {% if user.is_staff %}
+                    <li><a href="{% url 'admin:index' %}">{% trans "Django Admin" %}</a></li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <li>{{ user.get_username }}</li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">{% trans "Sign out" %}</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">{% trans "Sign in" %}</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            <div class="alerts">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Confirmation Modal for Critical Actions -->
+    <div id="atlas-confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box" style="max-width: 28rem;">
+            <h2 style="margin-bottom: .5rem;">Confirm Action</h2>
+            <p id="atlas-confirm-message" class="intro" style="margin-bottom: 1.25rem; color: #172033;"></p>
+            <div class="actions-inline" style="justify-content: flex-end;">
+                <button type="button" id="atlas-confirm-cancel" class="secondary">Cancel</button>
+                <button type="button" id="atlas-confirm-ok" class="danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Variable Help / Cheatsheet Modal -->
+    <div id="atlas-help-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="toolbar" style="margin-top: 0;">
+                <h2 id="atlas-help-title" style="margin: 0;">Coding Reference</h2>
+                <button type="button" id="atlas-help-close" class="secondary">Close</button>
+            </div>
+            <div id="atlas-help-body"></div>
+        </div>
+    </div>
+
+    <script src="{% static 'myapp/js/atlas.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

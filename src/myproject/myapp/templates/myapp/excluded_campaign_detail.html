@@ -1,0 +1,86 @@
+{% extends "myapp/base.html" %}
+{% block title %}Campaign Atlas | {{ excluded_campaign.excluded_id }}{% endblock %}
+{% block nav_excluded %}active{% endblock %}
+
+{% block extra_styles %}
+.dl-grid {
+    display: grid;
+    gap: .85rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin: 0;
+}
+.dl-grid dt { color: #475569; font-size: .85rem; font-weight: 600; }
+.dl-grid dd { margin: .2rem 0 0; word-break: break-word; }
+.wide { grid-column: 1 / -1; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'excluded_campaigns' %}">&larr; Back to Excluded Campaigns</a>
+        <h1 style="margin-top: .35rem;">{{ excluded_campaign.campaign_name }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            <strong>Excluded ID:</strong> {{ excluded_campaign.excluded_id }} ·
+            <span class="badge warn">{{ excluded_campaign.rule_triggered }}</span> ·
+            <span class="badge {% if excluded_campaign.evaluator == 'Dual coded' %}ok{% elif excluded_campaign.evaluator == 'Human verified' %}info{% endif %}">{{ excluded_campaign.evaluator }}</span>
+            {% if is_immutable %}
+                <span class="badge warn">Immutable (Dual coded)</span>
+            {% elif excluded_campaign.evaluator == 'Dual coded' and excluded_campaign.admin_unlocked %}
+                <span class="badge err">Admin Unlocked</span>
+            {% endif %}
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if can_unlock_dual_coded and excluded_campaign.evaluator == 'Dual coded' %}
+            <form method="post" action="{% url 'toggle_record_admin_lock' 'excluded_campaign' excluded_campaign.excluded_id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="warning" data-confirm="Toggle Admin immutability lock on Dual coded exclusion {{ excluded_campaign.excluded_id }}?">
+                    {% if excluded_campaign.admin_unlocked %}Re-lock Record (Immutable){% else %}Unlock for Admin Edit{% endif %}
+                </button>
+            </form>
+        {% endif %}
+        {% if can_edit_records and not is_immutable %}
+            <a class="button" href="{% url 'edit_excluded_campaign' excluded_campaign.excluded_id %}">Edit Exclusion</a>
+        {% endif %}
+        {% if can_participate_agreement and excluded_campaign.coding_status in 'double,complete,judged' %}
+            <a class="button secondary" href="{% url 'agreement_diff_view' 'excluded_campaign' excluded_campaign.excluded_id %}">Open Diff Engine</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="card" style="margin-bottom: 1rem;">
+    <h2>Exclusion Log Details</h2>
+    <dl class="dl-grid">
+        <div><dt>Publisher</dt><dd>{{ excluded_campaign.publisher }}</dd></div>
+        <div><dt>Rule Triggered</dt><dd>{{ excluded_campaign.rule_triggered }}</dd></div>
+        <div><dt>Evaluator (Coder)</dt><dd>{{ excluded_campaign.evaluator }}</dd></div>
+        <div><dt>Exclusion Date</dt><dd>{{ excluded_campaign.exclusion_date }}</dd></div>
+        <div><dt>Agreement Rate</dt><dd>{{ excluded_campaign.agreement_rate|default:"N/A" }}</dd></div>
+        <div class="wide"><dt>Exclusion Reason</dt><dd>{{ excluded_campaign.exclusion_reason }}</dd></div>
+        <div class="wide"><dt>Source URL</dt><dd><a href="{{ excluded_campaign.information_website }}" target="_blank" rel="noopener">{{ excluded_campaign.information_website }}</a></dd></div>
+    </dl>
+    {% if excluded_campaign.llm_agreement_analysis %}
+        <h3 style="margin-top: 1.25rem;">Attached LLM Disagreement Analysis Evidence</h3>
+        <pre class="evidence-box">{{ excluded_campaign.llm_agreement_analysis }}</pre>
+    {% endif %}
+</section>
+
+{% if audit_logs %}
+    <section class="card">
+        <h2>Evidence Audit History</h2>
+        <table>
+            <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Summary</th></tr></thead>
+            <tbody>
+                {% for log in audit_logs %}
+                    <tr>
+                        <td>{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+                        <td><span class="badge">{{ log.action }}</span></td>
+                        <td>{{ log.actor_username }} ({{ log.actor_role }})</td>
+                        <td>{{ log.summary }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,575 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block extra_styles %}
+.import-panel {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: .75rem;
+    margin: 1.25rem 0;
+    padding: 1.25rem;
+}
+.import-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+}
+.dataset-grid {
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-top: 1rem;
+}
+.dataset-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: .5rem;
+    padding: .85rem;
+}
+.metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.metric-row {
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: .4rem;
+}
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>
+            OSP Campaign Atlas Dashboard
+            {% if dashboard_tier == 'complete' %}
+                <span class="badge info">Complete Dashboard</span>
+            {% elif dashboard_tier == 'advanced' %}
+                <span class="badge ok">Advanced Dashboard</span>
+            {% else %}
+                <span class="badge">Basic Dashboard</span>
+            {% endif %}
+        </h1>
+        <p class="intro">
+            {% if secondary_incomplete_sets %}
+                Assigned Double Coding &amp; Agreement task overview (general catalog remains restricted until your assigned sets reach Complete status).
+            {% else %}
+                Overview of verified Organizational Spear Phishing campaigns, aggregated threat reports, exclusion logs, agreement workflows, and global patterns.
+            {% endif %}
+        </p>
+    </div>
+    {% if not secondary_incomplete_sets %}
+        <div class="actions-inline">
+            <a class="button secondary" href="{% url 'export_datasets' %}?scope=all">Export All Datasets (JSON)</a>
+            {% if can_use_llm %}
+                <a class="button" href="{% url 'llm_candidates_hub' %}">Submit Source / LLM Candidates ({{ pending_llm_counts.total }})</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+{% if secondary_incomplete_sets %}
+    <div class="alert warning">
+        <strong>Double Coding In Progress:</strong> You must finalize your assigned coding sets and complete the Agreement process before browsing general corpus datasets.
+    </div>
+
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <div class="toolbar" style="margin-top: 0;">
+            <h2>Your Assigned Double Coding &amp; Agreement Tasks</h2>
+            <div class="actions-inline">
+                <a class="button" href="{% url 'secondary_coding_campaigns' %}">Open Secondary Coding Workspace</a>
+                <a class="button secondary" href="{% url 'agreement_dashboard' %}">Open Agreement Dashboard</a>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Set ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Secondary Submitted</th>
+                        <th>Avg Agreement Rate</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ds in user_sets %}
+                        <tr>
+                            <td>{{ ds.set_id }}</td>
+                            <td>{{ ds.name }}</td>
+                            <td><span class="badge info">{{ ds.get_status_display }}</span></td>
+                            <td>{{ ds.secondary_submitted|yesno:"Submitted,Pending" }}</td>
+                            <td>{{ ds.average_agreement_rate|default:"N/A" }}</td>
+                            <td><a class="button secondary" href="{% url 'agreement_set_detail' ds.set_id %}">Open Set</a></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="empty">No sets assigned.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% else %}
+
+    <section class="kpi-grid">
+        <div class="card">
+            <div class="kpi-label">Verified Campaigns</div>
+            <div class="kpi-value">{{ total_campaigns }}</div>
+            <div class="kpi-meta"><a href="{% url 'campaigns' %}">Browse campaigns &rarr;</a></div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Verified Reports</div>
+            <div class="kpi-value">{{ total_reports }}</div>
+            <div class="kpi-meta"><a href="{% url 'reports' %}">Browse reports &rarr;</a></div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Excluded Candidates</div>
+            <div class="kpi-value">{{ total_excluded }}</div>
+            <div class="kpi-meta"><a href="{% url 'excluded_campaigns' %}">View exclusion log &rarr;</a></div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Attack Breakdown</div>
+            <div class="kpi-value">{{ classification_counts.pure_bec }} BEC / {{ classification_counts.pure_spear_phishing }} SP</div>
+            <div class="kpi-meta">{{ classification_counts.hybrid }} Hybrid campaigns</div>
+        </div>
+        {% if dashboard_tier != 'basic' %}
+            <div class="card">
+                <div class="kpi-label">LLM Candidates Pending</div>
+                <div class="kpi-value">{{ pending_llm_counts.total }}</div>
+                <div class="kpi-meta">
+                    {% if can_verify_llm %}
+                        <a href="{% url 'llm_candidates_hub' %}">Verify LLM candidates &rarr;</a>
+                    {% else %}
+                        {{ pending_llm_counts.campaigns }}C · {{ pending_llm_counts.reports }}R · {{ pending_llm_counts.excluded }}E
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card">
+                <div class="kpi-label">Double Coding Sets</div>
+                <div class="kpi-value">{{ double_sets_total }}</div>
+                <div class="kpi-meta">
+                    {{ double_sets_complete }} Complete ·
+                    <a href="{% url 'agreement_dashboard' %}">Agreement session &rarr;</a>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="import-panel">
+        <div class="import-header">
+            <div>
+                <h2 style="margin-bottom: .25rem;">Main Project Datasets (<code>data/dataset/</code>)</h2>
+                <p class="intro" style="margin-bottom: 0;">
+                    Datasets auto-load on first startup when tables are empty. Authorized workflow roles can synchronize records from <code>data/dataset/</code>.
+                </p>
+            </div>
+            <div class="actions-inline">
+                <form method="post" action="{% url 'import_datasets' %}">
+                    {% csrf_token %}
+                    <button type="submit" data-confirm="Synchronize main datasets from data/dataset/ into the database?">
+                        Import / Synchronize Main Datasets (data/dataset/)
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="dataset-grid">
+            {% for item in dataset_files %}
+                <div class="dataset-item">
+                    <strong>{{ item.label }}</strong>
+                    <div><code>data/dataset/{{ item.filename }}</code></div>
+                    <div style="margin-top: .5rem; display: flex; justify-content: space-between; align-items: center;">
+                        {% if item.available %}
+                            <span class="badge ok">File ready</span>
+                        {% else %}
+                            <span class="badge warn">File not found</span>
+                        {% endif %}
+                        <span class="kpi-meta">{{ item.db_count }} in DB</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if can_import_external %}
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1.15rem 0;">
+            <h3 style="margin: 0 0 .5rem;">Import External Dataset (Primary Coder / Admin)</h3>
+            <form method="post" action="{% url 'import_external_dataset' %}" enctype="multipart/form-data" class="two-col" style="margin-bottom: 0;">
+                {% csrf_token %}
+                <div>
+                    <label for="external_type">Dataset Type</label>
+                    <select id="external_type" name="dataset_type">
+                        <option value="auto">Auto-detect JSON keys</option>
+                        <option value="campaigns">Campaigns list</option>
+                        <option value="reports">Reports list</option>
+                        <option value="exclusion_log">Exclusion Log list</option>
+                    </select>
+                    <label for="external_file" style="margin-top: .65rem;">Upload JSON File</label>
+                    <input id="external_file" type="file" name="external_file" accept=".json,application/json">
+                </div>
+                <div>
+                    <label for="external_json">Or Paste JSON Payload</label>
+                    <textarea id="external_json" name="external_json" placeholder='{"campaigns": [...]}'></textarea>
+                    <button type="submit" style="margin-top: .5rem;" data-confirm="Import external JSON records into the Atlas database?">Import External JSON</button>
+                </div>
+            </form>
+        {% endif %}
+
+        {% if can_export_unified %}
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1.15rem 0;">
+            <div class="import-header" style="margin-bottom: .75rem;">
+                <div>
+                    <h3 style="margin: 0 0 .25rem;">Download All Datasets in One Document (Primary Coder / Admin)</h3>
+                    <p class="intro" style="margin: 0;">
+                        Bundle <strong>Campaigns ({{ total_campaigns }})</strong>, <strong>Reports ({{ total_reports }})</strong>, and <strong>Exclusion Log ({{ total_excluded }})</strong> into a single downloadable file.
+                    </p>
+                </div>
+            </div>
+            <form method="get" action="{% url 'export_unified_datasets' %}" style="display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: .85rem;">
+                <div style="flex: 1 1 16rem; min-width: 14rem;">
+                    <label for="unified_export_format">Document Format</label>
+                    <select id="unified_export_format" name="format">
+                        {% for fmt in unified_export_formats %}
+                            <option value="{{ fmt.key }}">{{ fmt.label }} — {{ fmt.description }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <label style="display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; margin: 0 0 .45rem 0; cursor: pointer;">
+                    <input type="checkbox" name="include_candidates" value="1" style="width: auto; margin: 0;">
+                    Include pending LLM / review candidates ({{ pending_llm_counts.total }})
+                </label>
+                <button type="submit">Download Single Document</button>
+            </form>
+            <div class="actions-inline" style="gap: .45rem;">
+                <span class="kpi-meta" style="margin-right: .25rem;">Quick download (verified):</span>
+                {% for fmt in unified_export_formats %}
+                    <a class="button secondary" href="{% url 'export_unified_datasets' %}?format={{ fmt.key }}" title="{{ fmt.description }}" style="padding: .3rem .65rem; font-size: .82rem;">.{{ fmt.extension }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    {% if dashboard_tier != 'basic' and user_sets %}
+        <section class="card" style="margin-bottom: 1.25rem;">
+            <div class="toolbar" style="margin-top: 0;">
+                <h2>Your Agreement &amp; Double Coding Tasks</h2>
+                <a class="button secondary" href="{% url 'agreement_dashboard' %}">Open Agreement Dashboard</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Set ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Secondary Submitted</th>
+                            <th>Avg Agreement Rate</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ds in user_sets %}
+                            <tr>
+                                <td>{{ ds.set_id }}</td>
+                                <td>{{ ds.name }}</td>
+                                <td><span class="badge info">{{ ds.get_status_display }}</span></td>
+                                <td>{{ ds.secondary_submitted|yesno:"Yes,No" }}</td>
+                                <td>{{ ds.average_agreement_rate|default:"N/A" }}</td>
+                                <td><a href="{% url 'agreement_set_detail' ds.set_id %}">Inspect</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% endif %}
+
+    {% if dashboard_tier == 'complete' %}
+        <section class="card" style="margin-bottom: 1.25rem;">
+            <div class="toolbar" style="margin-top: 0;">
+                <div>
+                    <h2 style="margin-bottom: .2rem;">Complete Dashboard Controls</h2>
+                    <p class="intro" style="margin: 0;">Full supervision for Primary Coder &amp; Admin ({{ audit_logs_count }} audit log entries recorded).</p>
+                </div>
+                <div class="actions-inline">
+                    <a class="button" href="{% url 'new_campaign' %}">+ New Campaign</a>
+                    <a class="button" href="{% url 'new_report' %}">+ New Report</a>
+                    <a class="button" href="{% url 'new_excluded_campaign' %}">+ New Exclusion</a>
+                    <a class="button secondary" href="{% url 'participants_management' %}">Participants</a>
+                    {% if can_access_admin_console %}
+                        <a class="button secondary" href="{% url 'admin_logs_and_console' %}">Audit Logs &amp; Console</a>
+                    {% endif %}
+                    {% if can_view_llm_status %}
+                        <a class="button secondary" href="{% url 'llm_service_status' %}">LLM Service Status</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+        <div class="toolbar" style="margin-top: 0;">
+            <div>
+                <h2 style="margin-bottom: .2rem;">Canonical Templates &amp; 5-Variable Signature Analysis (V2.1 Frozen Snapshot)</h2>
+                <p class="intro" style="margin: 0;">
+                    Repeatable defensive templates extracted from immutable frozen in-scope campaigns (pre-registered threshold: <code>n &ge; {{ canonical_analysis.threshold|default:3 }}</code>).
+                </p>
+            </div>
+            <div class="actions-inline">
+                {% if canonical_analysis and canonical_analysis.available %}
+                    <a class="button secondary" href="{% url 'canonical_outliers' %}">Outliers, Decision Log &amp; Draft</a>
+                {% endif %}
+                {% if can_run_canonical_analysis %}
+                    <form method="post" action="{% url 'run_canonical_analysis' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" data-confirm="Re-run canonical template analysis against data/dataset_v1_FROZEN.csv and regenerate figures/outputs?">
+                            Re-run Canonical Analysis
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if canonical_analysis and canonical_analysis.available %}
+            <div class="actions-inline" style="margin-bottom: 1rem; gap: .5rem;">
+                <span class="badge {% if canonical_analysis.frozen_readonly %}ok{% else %}warn{% endif %}">
+                    Frozen CSV: {% if canonical_analysis.frozen_readonly %}Read-Only (0o444){% else %}Writable{% endif %}
+                </span>
+                <span class="badge info">Denominator: N = {{ canonical_analysis.scope_check.total_n }} valid campaigns</span>
+                <span class="badge ok">Exclusion Overlap: {{ canonical_analysis.scope_check.excluded_overlap }}</span>
+                <span class="badge">Threshold: n &ge; {{ canonical_analysis.threshold }}</span>
+                <span class="kpi-meta" title="{{ canonical_analysis.frozen_sha256 }}">SHA-256: <code>{{ canonical_analysis.frozen_sha256_short }}</code></span>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom: 1.15rem;">
+                <div class="dataset-item">
+                    <div class="kpi-label">Canonical Templates</div>
+                    <div class="kpi-value">{{ canonical_analysis.canonical_templates_count }}</div>
+                    <div class="kpi-meta">{{ canonical_analysis.homologated_unique_signatures }} homologated / {{ canonical_analysis.raw_unique_signatures }} raw signatures</div>
+                </div>
+                <div class="dataset-item">
+                    <div class="kpi-label">Template Coverage</div>
+                    <div class="kpi-value">{{ canonical_analysis.canonical_covered_campaigns }} / {{ canonical_analysis.scope_check.total_n }} ({{ canonical_analysis.canonical_coverage_pct }}%)</div>
+                    <div class="kpi-meta">Campaigns consolidated into T1–T{{ canonical_analysis.canonical_templates_count }}</div>
+                </div>
+                <div class="dataset-item">
+                    <div class="kpi-label">Outliers (n &lt; {{ canonical_analysis.threshold }})</div>
+                    <div class="kpi-value">{{ canonical_analysis.outliers_count }} / {{ canonical_analysis.scope_check.total_n }} ({{ canonical_analysis.outliers_pct }}%)</div>
+                    <div class="kpi-meta">{{ canonical_analysis.near_miss_pair_count }} near-miss pairs (n=2) · {{ canonical_analysis.singletons_count }} singletons (n=1)</div>
+                </div>
+                <div class="dataset-item">
+                    <div class="kpi-label">Exploded Multi-Value Tags</div>
+                    <div class="kpi-value">{{ canonical_analysis.tactics_avg_per_campaign }} tactics · {{ canonical_analysis.persuasion_avg_per_campaign }} persuasion</div>
+                    <div class="kpi-meta">Sums &gt; 100% ({{ canonical_analysis.tactics_pct_sum }}% / {{ canonical_analysis.persuasion_pct_sum }}%)</div>
+                </div>
+            </div>
+
+            <div class="table-container" style="margin-bottom: 1.25rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Template</th>
+                            <th>Count (n/N)</th>
+                            <th>%</th>
+                            <th>Homologated 5-Variable Signature (<code>Initial &rarr; Next &rarr; Role &rarr; Pretext &rarr; Request</code>)</th>
+                            <th>Backing Campaigns</th>
+                            <th>Sheet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tpl in canonical_analysis.templates %}
+                            <tr>
+                                <td>
+                                    <strong>{{ tpl.template_id }}</strong><br>
+                                    <span class="kpi-meta">{{ tpl.title }}</span>
+                                </td>
+                                <td><strong>{{ tpl.count }} / {{ tpl.denominator_n }}</strong></td>
+                                <td><span class="badge info">{{ tpl.pct }}%</span></td>
+                                <td><code>{{ tpl.homologated_signature }}</code></td>
+                                <td>
+                                    {% for cid in tpl.campaign_ids %}
+                                        <a href="{% url 'campaign_detail' cid %}" style="font-size: .82rem; margin-right: .25rem;">{{ cid }}</a>
+                                    {% endfor %}
+                                </td>
+                                <td>
+                                    <a class="button secondary" href="{% url 'canonical_template_detail' tpl.template_id %}" style="padding: .3rem .6rem; font-size: .82rem; white-space: nowrap;">Inspect Sheet</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin: 0 0 .65rem; font-size: 1rem;">Reproducible Figures (<code>figures/</code>)</h3>
+            <div class="three-col" style="margin-bottom: 1.15rem;">
+                {% for fig in canonical_analysis.figures %}
+                    {% if fig.available %}
+                        <div class="dataset-item" style="display: flex; flex-direction: column; gap: .5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: .5rem;">
+                                <strong style="font-size: .88rem;">{{ fig.title }}</strong>
+                                <a href="{% url 'canonical_figure' fig.filename %}" target="_blank" rel="noopener" style="font-size: .8rem;">Open SVG</a>
+                            </div>
+                            <img src="{% url 'canonical_figure' fig.filename %}" alt="{{ fig.title }}" style="width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: .35rem; background: white;">
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {% if canonical_analysis.rq1_persuasion_by_classification %}
+                <div class="two-col" style="margin-bottom: 1.15rem;">
+                    <div class="dataset-item">
+                        <h3 style="margin: 0 0 .35rem; font-size: .95rem;">RQ1: Persuasion Principles by Attack Classification</h3>
+                        <p class="kpi-meta" style="margin: 0 0 .5rem;">Cross-tabulation of Cialdini persuasion principles across attack families (exploded percentages &gt; 100%).</p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Principle</th>
+                                        <th>Global (N=69)</th>
+                                        <th>Pure BEC (n=19)</th>
+                                        <th>Spear Phishing (n=31)</th>
+                                        <th>Hybrid (n=19)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in canonical_analysis.rq1_persuasion_by_classification %}
+                                        <tr>
+                                            <td><strong>{{ row.persuasion_principle }}</strong></td>
+                                            <td>{{ row.global_count }} ({{ row.global_pct }}%)</td>
+                                            <td>{{ row.pure_bec_count }} ({{ row.pure_bec_pct }}%)</td>
+                                            <td>{{ row.pure_spear_phishing_count }} ({{ row.pure_spear_phishing_pct }}%)</td>
+                                            <td>{{ row.hybrid_count }} ({{ row.hybrid_pct }}%)</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dataset-item">
+                        <h3 style="margin: 0 0 .35rem; font-size: .95rem;">RQ2: Tactic Co-occurrence Within a Single Campaign</h3>
+                        <p class="kpi-meta" style="margin: 0 0 .5rem;">
+                            <strong>{{ canonical_analysis.rq2_multi_tactic_campaigns }} / {{ canonical_analysis.scope_check.total_n }} ({{ canonical_analysis.rq2_multi_tactic_pct }}%)</strong> campaigns combine &ge; 2 tactics simultaneously.
+                        </p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Co-Occurring Tactics Combination</th>
+                                        <th>Campaigns (n/69)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pair in canonical_analysis.rq2_top_tactic_pairs %}
+                                        <tr>
+                                            <td><span class="badge info">Pair</span></td>
+                                            <td><code>{{ pair.tactics_combination }}</code></td>
+                                            <td><strong>{{ pair.count }} ({{ pair.pct_of_campaigns }}%)</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                    {% for tri in canonical_analysis.rq2_top_tactic_triples %}
+                                        <tr>
+                                            <td><span class="badge ok">Triple</span></td>
+                                            <td><code>{{ tri.tactics_combination }}</code></td>
+                                            <td><strong>{{ tri.count }} ({{ tri.pct_of_campaigns }}%)</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="actions-inline" style="gap: .45rem;">
+                <span class="kpi-meta" style="margin-right: .25rem;">Download analysis artifacts:</span>
+                {% for art in canonical_analysis.artifacts %}
+                    {% if art.available %}
+                        <a class="button secondary" href="{% url 'canonical_artifact_download' art.key %}" style="padding: .3rem .6rem; font-size: .8rem;">{{ art.label }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert warning" style="margin-bottom: 0;">
+                Frozen canonical dataset/outputs not found yet.
+                {% if can_run_canonical_analysis %}
+                    Click <strong>Re-run Canonical Analysis</strong> above to freeze <code>data/dataset_v1_FROZEN.csv</code> and generate canonical templates.
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+        <div class="toolbar" style="margin-top: 0;">
+            <div>
+                <h2 style="margin-bottom: .2rem;">Global Atlas Patterns Summary &amp; Charts</h2>
+                <p class="intro" style="margin: 0;">Aggregated distributions across verified campaigns, reports, and excluded candidates.</p>
+            </div>
+            <div class="actions-inline">
+                <a class="button secondary" href="{% url 'download_patterns' %}?scope=all&amp;format=json">Download Patterns (JSON)</a>
+                <a class="button" href="{% url 'download_patterns' %}?scope=all&amp;format=md">Download Full Patterns Summary (.md)</a>
+            </div>
+        </div>
+
+        <div class="three-col" style="margin-bottom: 0;">
+            {% include "myapp/partials/chart_card.html" with chart_title="Campaign Classifications" chart_series=patterns_summary.campaigns.attack_classification_chart %}
+            {% include "myapp/partials/chart_card.html" with chart_title="Top Campaign Tactics" chart_series=patterns_summary.campaigns.top_tactics_chart %}
+            {% include "myapp/partials/chart_card.html" with chart_title="Persuasion Principles" chart_series=patterns_summary.campaigns.top_persuasion_chart %}
+            {% include "myapp/partials/chart_card.html" with chart_title="Exclusion Rules Triggered" chart_series=patterns_summary.excluded_campaigns.rule_triggered_chart %}
+            {% include "myapp/partials/chart_card.html" with chart_title="Reports by Year" chart_series=patterns_summary.reports.report_year_chart %}
+            {% include "myapp/partials/chart_card.html" with chart_title="Global Coding Provenance" chart_series=patterns_summary.global_coder_provenance_chart %}
+        </div>
+    </section>
+
+    <section class="two-col">
+        <div class="card">
+            <h2>Classification &amp; Top Publishers</h2>
+            <ul class="metric-list">
+                <li class="metric-row"><span>Pure BEC (Impersonation + Fraud)</span><strong>{{ classification_counts.pure_bec }}</strong></li>
+                <li class="metric-row"><span>Pure Spear Phishing</span><strong>{{ classification_counts.pure_spear_phishing }}</strong></li>
+                <li class="metric-row"><span>Hybrid Campaign</span><strong>{{ classification_counts.hybrid }}</strong></li>
+            </ul>
+            {% if publisher_breakdown %}
+                <h3 style="margin: 1rem 0 .5rem; font-size: .95rem; color: #475569;">By Publisher</h3>
+                <ul class="metric-list">
+                    {% for row in publisher_breakdown %}
+                        <li class="metric-row"><span>{{ row.publisher }}</span><strong>{{ row.total }}</strong></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <div class="card">
+            <h2>Recent Verified Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Campaign Name</th><th>Coder</th><th>Agreement</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for campaign in recent_campaigns %}
+                            <tr>
+                                <td><a href="{% url 'campaign_detail' campaign.campaign_id %}">{{ campaign.campaign_id }}</a></td>
+                                <td>{{ campaign.campaign_name }}</td>
+                                <td>{{ campaign.coder }}</td>
+                                <td>{{ campaign.agreement_rate|default:"N/A" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="4" class="empty">No campaigns yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+<div class="card">
+    <h3 style="margin-top: 0;">{{ chart_title }}</h3>
+    {% if chart_series %}
+        <div class="chart-list">
+            {% for item in chart_series %}
+                <div>
+                    <div class="chart-item-header">
+                        <span>{{ item.label }}</span>
+                        <strong>{{ item.count }} ({{ item.percentage }}%)</strong>
+                    </div>
+                    <div class="chart-track">
+                        <div class="chart-fill" style="width: {{ item.bar_width }}%;"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty" style="padding: .75rem 0;">No data yet.</p>
+    {% endif %}
+</div>

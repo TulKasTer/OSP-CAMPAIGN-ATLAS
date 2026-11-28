@@ -1,0 +1,97 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Mandiant_PhishCampGoogleFormsPhishingCampaign_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 07:41:56 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as “OUT_OF_SCOPE” because the campaign more closely resembles a phishing campaign designed to steal credentials than a BEC fraud campaign. This restriction is clearly and explicitly stated in Excluded Rules #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Case Study 1: Google Forms Phishing Campaign[cite: 22]",
+            "Advisor": "Mandiant[cite: 22]",
+            "Case_Source_Type": "Illustrative case within aggregate report[cite: 22]",
+            "Target": "Education industry, specifically U.S.-based universities[cite: 12]",
+            "Hybrid_Classification": "Hybrid - Impersonation necessary[cite: 22]",
+            "Channel_Transition": "Email > Google Form[cite: 22]",
+            "Tactics": [
+                "Other (Malicious Google Forms hosted on compromised educational institutions)[cite: 22]"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report[cite: 22]",
+                "Impersonated_Role": "University communications[cite: 22], school[cite: 22], and financial distribution partner[cite: 22]",
+                "Victim": "Students[cite: 22]"
+            },
+            "Request": "Follow the instructions to validate school account[cite: 22], provide the required documentation or verification information for a refund[cite: 22], provide the login details for both accounts[cite: 22], or review and update financial institution information[cite: 22]",
+            "Pretext": "School account requires validation[cite: 22], refund request is currently pending[cite: 22], Office 365 account is associated with logins from two separate university portals[cite: 22], or an outstanding issue regarding the distribution of financial aid[cite: 22]",
+            "Persuasion": [
+                "Urgency[cite: 22]"
+            ],
+            "Timing": "Beginning of the school year[cite: 22] and financial aid deadlines[cite: 22]",
+            "Impact": "Payment redirection attacks[cite: 22]",
+            "Note_on_Ambiguity": "Not specified in report[cite: 22]"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "OUT_OF_SCOPE",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data indicates that the campaign is classified as 'Hybrid - Impersonation necessary', but the campaign is actually classified as 'OUT_OF_SCOPE' because the campaign break the Excluded Rules #1 (The campaign involves stealing credentials to carry out the fraud.).",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

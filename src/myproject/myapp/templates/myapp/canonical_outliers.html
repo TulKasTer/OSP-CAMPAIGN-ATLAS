@@ -1,0 +1,97 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Outliers, Decision Log & Analysis Draft{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block extra_styles %}
+.markdown-doc h1 { font-size: 1.35rem; margin-top: 0; }
+.markdown-doc h2 { font-size: 1.08rem; margin-top: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .25rem; }
+.markdown-doc h3 { font-size: .98rem; margin-top: 1rem; color: #334155; }
+.markdown-doc ul, .markdown-doc ol { padding-left: 1.35rem; line-height: 1.55; }
+.markdown-doc p { line-height: 1.55; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+        <h1 style="margin-top: .35rem;">Outliers, Decision Log &amp; Analysis Draft</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Pre-registered decision audit trail, near-miss clusters (n=2), singleton outliers (n=1), and consolidated V2.1 analysis report (N = {{ summary_data.scope_check.total_n|default:69 }}).
+        </p>
+    </div>
+    <div class="actions-inline">
+        <a class="button secondary" href="{% url 'canonical_artifact_download' 'outliers_csv' %}">Download Outliers (.csv)</a>
+        <a class="button secondary" href="{% url 'canonical_artifact_download' 'decision_log_md' %}">Download Decision Log (.md)</a>
+        <a class="button" href="{% url 'canonical_artifact_download' 'writing_draft_md' %}">Download Full Draft (.md)</a>
+    </div>
+</div>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>1. Near-Miss Recurrent Variants (n = 2, Below Threshold n &ge; {{ summary_data.threshold|default:3 }})</h2>
+    <p class="intro">Pairs of campaigns sharing an identical 5-variable homologated signature that did not cross the 3-campaign canonical threshold.</p>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Count</th>
+                    <th>Homologated 5-Variable Signature</th>
+                    <th>Campaigns</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for grp in near_miss_groups %}
+                    <tr>
+                        <td><strong>{{ grp.count }} / {{ grp.denominator_n }} ({{ grp.pct_of_campaigns }}%)</strong></td>
+                        <td><code>{{ grp.homologated_signature }}</code></td>
+                        <td>{{ grp.campaign_ids }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="empty">No near-miss n=2 groups found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>2. All Non-Template / Outlier Campaigns ({{ outlier_rows|length }} / {{ summary_data.scope_check.total_n|default:69 }})</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Campaign ID</th>
+                    <th>Group Size</th>
+                    <th>Initial &rarr; Next Channel</th>
+                    <th>Impersonated Role</th>
+                    <th>Pretext</th>
+                    <th>Request</th>
+                    <th>Classification Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in outlier_rows %}
+                    <tr>
+                        <td><a href="{% url 'campaign_detail' row.campaign_id %}"><strong>{{ row.campaign_id }}</strong></a></td>
+                        <td><span class="badge {% if row.signature_group_count == '2' %}warn{% else %}{% endif %}">n={{ row.signature_group_count }}</span></td>
+                        <td>{{ row.initial_channel }} &rarr; {{ row.next_channels }}</td>
+                        <td>{{ row.role_impersonated }}</td>
+                        <td>{{ row.pretext }}</td>
+                        <td>{{ row.request }}</td>
+                        <td class="kpi-meta">{{ row.why_not_canonical }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7" class="empty">No outlier rows available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card markdown-doc" style="margin-bottom: 1.25rem;">
+    {{ decision_log_html }}
+</section>
+
+<section class="card markdown-doc">
+    {{ writing_draft_html }}
+</section>
+{% endblock %}

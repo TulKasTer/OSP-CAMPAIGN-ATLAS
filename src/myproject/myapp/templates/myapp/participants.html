@@ -1,0 +1,132 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Participants &amp; Roles{% endblock %}
+{% block nav_participants %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Participants &amp; User Administration</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            {% if can_manage_users_admin %}
+                Full Admin controls: create, disable/enable, delete users, and assign any role (including Guest).
+            {% else %}
+                Participant directory view. Only Admin users can change user roles, disable accounts, or create/delete users.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+{% if can_manage_users_admin %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Create New User (Admin Only)</h2>
+        <form method="post" class="three-col" style="margin-bottom: 0;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create_user">
+            <div>
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" required>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email">
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" required>
+            </div>
+            <div>
+                <label for="create_role">Role</label>
+                <select id="create_role" name="role_name">
+                    {% for role in available_roles %}
+                        <option value="{{ role }}">{{ role }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="align-self: end;">
+                <button type="submit" class="success" data-confirm="Create this new user account?">Create User</button>
+            </div>
+        </form>
+    </section>
+{% endif %}
+
+<section class="card">
+    <h2>Atlas Participants</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Current Role</th>
+                    <th>Double Sets</th>
+                    {% if can_manage_users_admin %}
+                        <th>Change Role (Admin)</th>
+                        <th>Account Controls (Admin)</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in users_data %}
+                    {% with u=entry.user %}
+                    <tr>
+                        <td><strong>{{ u.get_username }}</strong>{% if u.is_superuser %} <span class="badge info">Superuser</span>{% endif %}</td>
+                        <td>{{ u.email|default:"—" }}</td>
+                        <td>
+                            {% if u.is_active %}
+                                <span class="badge ok">Active</span>
+                            {% else %}
+                                <span class="badge err">Disabled</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge info">{{ entry.role }}</span></td>
+                        <td>{{ entry.sets_count }}</td>
+                        {% if can_manage_users_admin %}
+                            <td>
+                                <form method="post" class="actions-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="set_role">
+                                    <input type="hidden" name="user_id" value="{{ u.pk }}">
+                                    <select name="role_name" style="width: auto;">
+                                        {% for role in available_roles %}
+                                            <option value="{{ role }}" {% if role == entry.role %}selected{% endif %}>{{ role }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" data-confirm="Change role for user {{ u.get_username }}?">Update Role</button>
+                                </form>
+                            </td>
+                            <td>
+                                <div class="actions-inline">
+                                    {% if u.pk != user.pk %}
+                                        <form method="post" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="toggle_active">
+                                            <input type="hidden" name="user_id" value="{{ u.pk }}">
+                                            <button type="submit" class="warning"
+                                                data-confirm="{% if u.is_active %}Disable{% else %}Re-enable{% endif %} user account {{ u.get_username }}?">
+                                                {% if u.is_active %}Disable User{% else %}Enable User{% endif %}
+                                            </button>
+                                        </form>
+                                        <form method="post" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete_user">
+                                            <input type="hidden" name="user_id" value="{{ u.pk }}">
+                                            <button type="submit" class="danger"
+                                                data-confirm="Permanently delete user {{ u.get_username }}?">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="kpi-meta">Current Admin Session</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        {% endif %}
+                    </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

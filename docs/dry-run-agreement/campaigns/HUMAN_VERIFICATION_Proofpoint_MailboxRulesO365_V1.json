@@ -1,0 +1,101 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Proofpoint_MailboxRulesO365_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 18:32:16 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as 'OUT_OF_SCOPE' because the campaign more closely resembles a phishing campaign designed to steal credentials than a BEC fraud campaign. This restriction is clearly and explicitly stated in Exclusion Rule #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report",
+            "Advisor": "Proofpoint",
+            "Case_Source_Type": "Illustrative case within aggregate report",
+            "Target": "Accounting Specialist, Assistant to the CEO, third-party vendors, students, faculty, and retired staff",
+            "Hybrid_Classification": "BEC Pure",
+            "Channel_Transition": "None",
+            "Tactics": [
+                "Compromised legitimate account (ATO)",
+                "Mailbox rule manipulation",
+                "Homoglyph domain spoofing",
+                "Fake reply-chain / thread hijacking",
+                "Adversary-in-the-middle (AiTM)"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report",
+                "Impersonated_Role": "Accounting Specialist, Assistant to the CEO, and legitimate tenant",
+                "Victim": "Assistant to the CEO, payroll specialist, third-party vendor, and university community members"
+            },
+            "Request": "Initiate a fraudulent payroll-related action, request a duplicate payment to an attacker-controlled account, and request upfront fees or personal information",
+            "Pretext": "FW: Payment Receipt, Payroll enrollment, inquiring about the status of a transaction, fake job postings, scholarship scams, and fraudulent marketplace listings",
+            "Persuasion": [
+                "Not specified in report"
+            ],
+            "Timing": "Semester start dates or graduation season",
+            "Impact": "Fraudulent payroll actions, potential duplicate payments to attacker-controlled accounts, and mass spam distribution",
+            "Note_on_Ambiguity": "The report provides an aggregate analysis of mailbox rule abuse and highlights three distinct illustrative scenarios (Payroll Fraud, Email Hijacking, and University Account Takeover). The extracted values represent a combined coding of these specific examples as no single named campaign encompasses all details."
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "OUT_OF_SCOPE",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data classifies the campaign as 'Hybrid - Impersonation necessary' because the campaign involves phishing emails that impersonate a trusted entity, which is a common tactic in BEC attacks. However, the campaign more closely resembles a phishing campaign designed to steal credentials than a BEC fraud campaign. Therefore, the classification may be considered 'OUT_OF_SCOPE' because the goal of the campaign is the credentials stealing or AiTM (Account Impersonation), which is not the primary objective of BEC attacks. ",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

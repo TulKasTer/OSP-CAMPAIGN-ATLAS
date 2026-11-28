@@ -1,0 +1,73 @@
+{
+  "Report_ID": "HUMAN_VERIFICATION_FBI-IC3_ICR2016_V1",
+  "Verification_Details": {
+    "Verification_Status": "COMPLETED",
+    "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+    "Verification_Date": "2026-09-14 06:00:00 UTC (24-hour format)"
+  },
+  "Agreement_Details": {
+    "Aggrement_Status": "AGREED",
+    "Aggrement_Score": 1.0,
+    "Aggrement_Comment": "Comment on the agreement or disagreement"
+  },
+  "Information": {
+    "AI_Extracted_data": {
+      "Report_Name": "2016 Internet Crime Report",
+      "Report_Type": "Annual",
+      "Period_Report": "Annual",
+      "Report_year": "2016",
+      "Geographic_Scope": "Global",
+      "Advisor": "FBI IC3",
+      "Advisor_Type": "Government",
+      "Data_source": "Self-reported victims",
+      "Incident_counts": 12005,
+      "Financials_loss": "USD $360,513,961",
+      "Information_website": "https://www.ic3.gov/AnnualReport/Reports/2016_IC3Report.pdf",
+      "Note_on_Ambiguity": "The report explicitly groups Business Email Compromise (BEC) with Email Account Compromise (EAC) into a single category for its macro statistics, reporting a combined 12,005 incidents[cite: 12] and $360,513,961 in losses[cite: 12]. There is no further quantitative breakdown separating BEC from EAC[cite: 12]."
+    },
+    "Human_Verification": {
+      "Report_Name": "2016 Internet Crime Report",
+      "Report_Type": "Annual",
+      "Period_Report": "Annual",
+      "Report_year": "2016",
+      "Geographic_Scope": "Global",
+      "Advisor": "FBI IC3",
+      "Advisor_Type": "Government",
+      "Data_source": "Self-reported victims",
+      "Incident_counts": 12005,
+      "Financials_loss": "USD $360,513,961",
+      "Information_website": "https://www.ic3.gov/AnnualReport/Reports/2016_IC3Report.pdf",
+      "Note_on_Ambiguity": "The report explicitly groups Business Email Compromise (BEC) with Email Account Compromise (EAC) into a single category for its macro statistics, reporting a combined 12,005 incidents[cite: 12] and $360,513,961 in losses[cite: 12]. There is no further quantitative breakdown separating BEC from EAC[cite: 12]."
+    }
+  },
+  "Information_Comparison": {
+    "Comparison_Results": {
+      "Report_Name": "MATCH",
+      "Report_Type": "MATCH",
+      "Period_Report": "MATCH",
+      "Report_year": "MATCH",
+      "Geographic_Scope": "MATCH",
+      "Advisor": "MATCH",
+      "Advisor_Type": "MATCH",
+      "Data_source": "MATCH",
+      "Incident_counts": "MATCH",
+      "Financials_loss": "MATCH",
+      "Information_website": "MATCH",
+      "Note_on_Ambiguity": "MATCH"
+    },
+    "Comparison_Comments": {
+      "Report_Name": "None",
+      "Report_Type": "None",
+      "Period_Report": "None",
+      "Report_year": "None",
+      "Geographic_Scope": "None",
+      "Advisor": "None",
+      "Advisor_Type": "None",
+      "Data_source": "None",
+      "Incident_counts": "None",
+      "Financials_loss": "None",
+      "Information_website": "None",
+      "Note_on_Ambiguity": "None"
+    }
+  }
+}

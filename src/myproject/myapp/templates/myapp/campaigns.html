@@ -1,0 +1,127 @@
+{% extends "myapp/base.html" %}
+{% block title %}Campaign Atlas | Campaigns{% endblock %}
+{% block nav_campaigns %}active{% endblock %}
+
+{% block extra_styles %}
+.filters {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: .6rem;
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+}
+.filter-actions { align-items: end; display: flex; gap: .5rem; }
+details summary { cursor: pointer; font-weight: 600; }
+.details-grid {
+    display: grid;
+    gap: .75rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    margin-top: .75rem;
+}
+.detail-item { background: #f8fafc; border-radius: .35rem; padding: .5rem .65rem; }
+.detail-wide { grid-column: 1 / -1; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Campaigns</h1>
+        <p class="intro" style="margin-bottom: 0;">Browse, filter, and analyze verified Organizational Spear Phishing campaigns ({{ total_count }} total).</p>
+    </div>
+    <div class="actions-inline">
+        {% if not blind_restricted %}
+            <a class="button secondary" href="{% url 'export_datasets' %}?scope=campaigns">Export Campaigns (JSON)</a>
+        {% endif %}
+        {% if can_edit_records %}
+            <a class="button" href="{% url 'new_campaign' %}">+ New Campaign</a>
+        {% endif %}
+        {% if can_verify_llm %}
+            <a class="button secondary" href="{% url 'llm_candidate_campaigns' %}">LLM Candidate Campaigns</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if blind_restricted %}
+    <div class="alert warning">
+        <strong>Blind Double Coding Active:</strong> Only ID, Campaign Name, Coder, Source, and Agreement are visible until all assigned Double Coding Sets reach Complete status.
+        <a href="{% url 'secondary_coding_campaigns' %}">Open Secondary Coding Queue &rarr;</a>
+    </div>
+{% endif %}
+
+<form id="filters-form" class="filters" method="get">
+    <div>
+        <label for="filter-search">Search</label>
+        <input id="filter-search" name="q" type="search" value="{{ query }}" placeholder="ID, name, or publisher">
+    </div>
+    {% if not blind_restricted %}
+        <div>
+            <label for="publisher">Publisher</label>
+            <select id="publisher" name="publisher">
+                <option value="">All publishers</option>
+                {% for value in publishers %}
+                    <option value="{{ value }}" {% if value == selected_publisher %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="attack_classification">Classification</label>
+            <select id="attack_classification" name="attack_classification">
+                <option value="">All classifications</option>
+                {% for value in attack_classifications %}
+                    <option value="{{ value }}" {% if value == selected_attack_classification %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="outcome">Outcome</label>
+            <select id="outcome" name="outcome">
+                <option value="">All outcomes</option>
+                {% for value in outcomes %}
+                    <option value="{{ value }}" {% if value == selected_outcome %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="coder">Coder</label>
+            <select id="coder" name="coder">
+                <option value="">All coders</option>
+                {% for value in coders %}
+                    <option value="{{ value }}" {% if value == selected_coder %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="publication_date_from">From</label>
+            <input id="publication_date_from" name="publication_date_from" type="date" value="{{ publication_date_from }}">
+        </div>
+        <div>
+            <label for="publication_date_to">To</label>
+            <input id="publication_date_to" name="publication_date_to" type="date" value="{{ publication_date_to }}">
+        </div>
+    {% endif %}
+    <div>
+        <label for="per_page">Rows per page</label>
+        <select id="per_page" name="per_page">
+            <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
+            <option value="15" {% if per_page == 15 %}selected{% endif %}>15</option>
+            <option value="25" {% if per_page == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button type="submit">Apply</button>
+        <a class="button secondary" href="{% url 'campaigns' %}">Reset</a>
+    </div>
+</form>
+
+<div id="results-container">
+    {% include "myapp/partials/campaigns_results.html" %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "myapp/partials/ajax_filter_script.html" %}
+{% endblock %}

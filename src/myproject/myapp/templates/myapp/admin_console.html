@@ -1,0 +1,68 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Admin Logs &amp; Console{% endblock %}
+{% block nav_console %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Admin Logs &amp; Management Console</h1>
+        <p class="intro" style="margin-bottom: 0;">Inspect categorized audit logs and execute allowlisted Django management commands.</p>
+    </div>
+    <div class="actions-inline">
+        <a class="button secondary" href="{% url 'llm_service_status' %}">LLM Service Status &amp; Docs</a>
+        <a class="button secondary" href="{% url 'admin:index' %}">Open Django Admin</a>
+    </div>
+</div>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Management Command Console (Admin Only)</h2>
+    <form method="post" class="actions-inline">
+        {% csrf_token %}
+        <select name="command_name" style="width: auto;">
+            {% for cmd in allowed_commands %}
+                <option value="{{ cmd }}" {% if cmd == selected_command %}selected{% endif %}>manage.py {{ cmd }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" data-confirm="Execute the selected Django management command?">Run Command</button>
+    </form>
+    {% if command_output %}
+        <pre class="evidence-box" style="margin-top: 1rem;">{{ command_output }}</pre>
+    {% endif %}
+</section>
+
+<section class="card">
+    <div class="toolbar" style="margin-top: 0;">
+        <h2 style="margin: 0;">System &amp; Evidence Audit Logs</h2>
+        <div class="actions-inline">
+            <a class="button {% if selected_category != 'all' %}secondary{% endif %}" href="?category=all">All Logs</a>
+            <a class="button {% if selected_category != 'agreement' %}secondary{% endif %}" href="?category=agreement">Agreement &amp; Double Coding</a>
+            <a class="button {% if selected_category != 'llm' %}secondary{% endif %}" href="?category=llm">LLM Candidates</a>
+            <a class="button {% if selected_category != 'records' %}secondary{% endif %}" href="?category=records">Records &amp; Datasets</a>
+            <a class="button {% if selected_category != 'users' %}secondary{% endif %}" href="?category=users">User Admin</a>
+            <a class="button {% if selected_category != 'admin' %}secondary{% endif %}" href="?category=admin">Admin Commands &amp; Locks</a>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Role</th><th>Target</th><th>Set</th><th>Summary</th></tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+                        <td><span class="badge">{{ log.action }}</span></td>
+                        <td>{{ log.actor_username }}</td>
+                        <td>{{ log.actor_role }}</td>
+                        <td>{{ log.target_type }}:{{ log.target_id }}</td>
+                        <td>{{ log.double_coding_set_id|default:"—" }}</td>
+                        <td>{{ log.summary }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7" class="empty">No audit logs in this category.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

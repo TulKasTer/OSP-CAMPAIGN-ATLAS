@@ -1,0 +1,87 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Canonical Template {{ sheet.template_id }}{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block extra_styles %}
+.markdown-doc h1 { font-size: 1.35rem; margin-top: 0; }
+.markdown-doc h2 { font-size: 1.08rem; margin-top: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .25rem; }
+.markdown-doc ul, .markdown-doc ol { padding-left: 1.35rem; line-height: 1.55; }
+.markdown-doc p { line-height: 1.55; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+        <h1 style="margin-top: .35rem;">Canonical Template {{ sheet.template_id }}</h1>
+        <p class="intro" style="margin-bottom: 0;">{{ sheet.meta.title }}</p>
+    </div>
+    <div class="actions-inline">
+        <a class="button secondary" href="{% url 'canonical_outliers' %}">Outliers &amp; Decision Log</a>
+        <a class="button" href="{% url 'canonical_artifact_download' 'template_'|add:sheet.template_id %}">Download Defensive Sheet (.md)</a>
+    </div>
+</div>
+
+<section class="kpi-grid">
+    <div class="card">
+        <div class="kpi-label">Cluster Frequency</div>
+        <div class="kpi-value">{{ sheet.meta.count }} / {{ sheet.scope_n }} ({{ sheet.meta.pct }}%)</div>
+        <div class="kpi-meta">Threshold: n &ge; {{ sheet.threshold }} canonical campaigns</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Initial &rarr; Next Channel</div>
+        <div class="kpi-value" style="font-size: 1rem;">{{ sheet.meta.signature.initial_channel }} &rarr; {{ sheet.meta.signature.next_channels }}</div>
+        <div class="kpi-meta">Role: {{ sheet.meta.signature.role_impersonated }}</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Pretext &rarr; Request</div>
+        <div class="kpi-value" style="font-size: 1rem;">{{ sheet.meta.signature.pretext }}</div>
+        <div class="kpi-meta">{{ sheet.meta.signature.request }}</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Backing Campaigns</div>
+        <div style="margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .35rem;">
+            {% for cid in sheet.meta.campaign_ids %}
+                <a class="badge info" href="{% url 'campaign_detail' cid %}" style="text-decoration: none;">{{ cid }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="two-col" style="margin-bottom: 1.25rem;">
+    <div class="card">
+        <h2>Exploded Tactics Breakdown (n/{{ sheet.meta.count }})</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Tactic</th><th>Campaigns</th></tr></thead>
+                <tbody>
+                    {% for label, cnt in sheet.meta.top_tactics %}
+                        <tr><td>{{ label }}</td><td><strong>{{ cnt }} / {{ sheet.meta.count }}</strong></td></tr>
+                    {% empty %}
+                        <tr><td colspan="2" class="empty">No tactics recorded.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card">
+        <h2>Exploded Persuasion Principles (n/{{ sheet.meta.count }})</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Persuasion Principle</th><th>Campaigns</th></tr></thead>
+                <tbody>
+                    {% for label, cnt in sheet.meta.top_persuasion_principles %}
+                        <tr><td>{{ label }}</td><td><strong>{{ cnt }} / {{ sheet.meta.count }}</strong></td></tr>
+                    {% empty %}
+                        <tr><td colspan="2" class="empty">No persuasion principles recorded.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="card markdown-doc">
+    {{ sheet.rendered_html }}
+</section>
+{% endblock %}

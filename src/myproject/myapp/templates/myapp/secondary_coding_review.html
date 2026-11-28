@@ -1,0 +1,187 @@
+{% extends "myapp/base.html" %}
+{% load atlas_extras %}
+{% block title %}OSP Campaign Atlas | Secondary Coding {{ item_id }}{% endblock %}
+{% block nav_secondary %}active{% endblock %}
+
+{% block extra_styles %}
+.form-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'secondary_coding_campaigns' %}">&larr; Back to Secondary Coding Queue</a>
+        <h1 style="margin-top: .35rem;">Independent Secondary Coding: {{ item_id }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Blind Source Metadata — ID: <strong>{{ item_id }}</strong> ·
+            Name: <strong>{% if item_type == 'report' %}{{ item.report_name }}{% else %}{{ item.campaign_name }}{% endif %}</strong> ·
+            {% if item.information_website %}
+                <a href="{{ item.information_website }}" target="_blank" rel="noopener">Open Source Document</a>
+            {% endif %}
+        </p>
+    </div>
+    <div class="actions-inline">
+        <button type="button" class="secondary" data-open-cheatsheet="1">Coding Cheatsheet</button>
+        {% if item_type == 'campaign' and can_log_exclusion and not item.secondary_coding_locked %}
+            <a class="button warning" href="{% url 'new_excluded_campaign' %}?from_campaign={{ item_id }}">Should Be Excluded? Propose Exclusion</a>
+        {% endif %}
+        {% if item.secondary_coding_locked and can_unlock_secondary %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" name="action" value="unlock" class="warning"
+                    data-confirm="Unlock secondary coding for {{ item_id }}? Secondary coder will have to re-code and re-lock it.">
+                    Unlock Secondary Coding (Admin)
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+{% if item.secondary_coding_locked %}
+    <div class="alert info">
+        <strong>Locked:</strong> This secondary coding is finalized and cannot be edited unless unlocked by an Admin.
+        <a href="{% url 'agreement_diff_view' item_type item_id %}">Open Diff Engine &rarr;</a>
+    </div>
+{% endif %}
+
+<section class="card">
+    <h2>Secondary Coder Variables (Blind Mode)</h2>
+    <p class="intro">Fill in EVERY variable independently before finalizing. Selecting <code>Other (specify)</code> enables a custom specification input (saved as <code>Other (specify) - &#123;Text&#125;</code>).</p>
+    <form method="post" id="secondary-coding-form">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for row in field_rows %}
+                <div style="{% if row.kind == 'multi' %}grid-column: 1 / -1;{% endif %}">
+                    <label for="sec_{{ row.field }}">
+                        {{ row.label }} (<code>{{ row.field }}</code>)
+                        {% if row.help %}
+                            <button type="button" class="help-btn"
+                                data-help-title="{{ row.help.label }} ({{ row.help.variable }})"
+                                data-help-def="{{ row.help.definition }}"
+                                data-help-vals="{{ row.help.valid_values }}"
+                                data-help-ex="{{ row.help.example }}">?</button>
+                        {% endif %}
+                    </label>
+
+                    {% if row.kind == 'categorical' %}
+                        {% with selected_opt=row.value|cat_selected:row.choices spec_val=row.value|cat_spec:row.choices %}
+                        <div class="atlas-cat-wrapper">
+                            <select id="sec_{{ row.field }}" name="sec_{{ row.field }}" class="atlas-cat-select sec-required"
+                                data-other-input="sec_{{ row.field }}_other"
+                                {% if item.secondary_coding_locked %}disabled{% endif %}>
+                                <option value="">--------- Select ---------</option>
+                                {% for ch in row.choices %}
+                                    <option value="{{ ch }}" {% if ch == selected_opt %}selected{% endif %}>{{ ch }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="text" id="sec_{{ row.field }}_other" name="sec_{{ row.field }}_other"
+                                value="{{ spec_val }}" placeholder="Specify details for Other (specify)..."
+                                {% if not selected_opt|needs_spec_input and not spec_val %}style="display:none;" disabled{% endif %}
+                                {% if item.secondary_coding_locked %}disabled{% endif %}>
+                        </div>
+                        {% endwith %}
+
+                    {% elif row.kind == 'multi' %}
+                        <div class="atlas-multi-wrapper">
+                            <div class="atlas-multi-grid">
+                                {% for opt in row.choices %}
+                                    {% if opt != 'Other (specify)' %}
+                                        <label class="atlas-multi-opt">
+                                            <input type="checkbox" class="sec-multi-cb" data-group="sec_{{ row.field }}"
+                                                name="sec_{{ row.field }}" value="{{ opt }}"
+                                                {% if opt|is_in_list:row.value %}checked{% endif %}
+                                                {% if item.secondary_coding_locked %}disabled{% endif %}> {{ opt }}
+                                        </label>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <div class="atlas-other-slots">
+                                <small class="kpi-meta">Additional custom entries (saved as <code>Other (specify) - &#123;Text&#125;</code>):</small>
+                                {% for custom_val in row.value|split_multi_custom:row.choices %}
+                                    <div class="atlas-other-slot">
+                                        <input type="text" class="sec-multi-other" data-group="sec_{{ row.field }}"
+                                            name="sec_{{ row.field }}_other" value="{{ custom_val }}"
+                                            placeholder="Other (specify) details..."
+                                            {% if item.secondary_coding_locked %}disabled{% endif %}>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% if not item.secondary_coding_locked %}
+                                <button type="button" class="secondary atlas-add-other-btn" data-field-name="sec_{{ row.field }}">+ Add Other (specify) entry</button>
+                            {% endif %}
+                        </div>
+
+                    {% elif row.kind == 'date' %}
+                        <input type="date" id="sec_{{ row.field }}" name="sec_{{ row.field }}" value="{{ row.display_value }}"
+                            class="sec-required" {% if item.secondary_coding_locked %}disabled{% endif %}>
+                    {% else %}
+                        <textarea id="sec_{{ row.field }}" name="sec_{{ row.field }}" class="sec-required"
+                            style="min-height: 3.2rem;" {% if item.secondary_coding_locked %}disabled{% endif %}>{{ row.display_value }}</textarea>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        {% if not item.secondary_coding_locked %}
+            <div class="actions-inline" style="margin-top: 1.25rem;">
+                <button type="submit" name="action" value="save_draft" class="secondary">Save Draft</button>
+                <button type="submit" id="btn-finalize-item" name="action" value="finalize" class="success"
+                    data-confirm="Finalize and lock your secondary coding for {{ item_id }}? Once locked, only an Admin can unlock it.">
+                    Finalize &amp; Lock Coding
+                </button>
+            </div>
+        {% endif %}
+    </form>
+</section>
+
+<template id="cheatsheet-modal-content">
+    <p class="intro">Valid values, definitions, and examples:</p>
+    <table>
+        <thead><tr><th>Variable</th><th>Definition</th><th>Allowed Values &amp; Example</th></tr></thead>
+        <tbody>
+            {% for row in cheatsheet_list %}
+                <tr>
+                    <td><strong>{{ row.label }}</strong><br><code>{{ row.variable }}</code></td>
+                    <td>{{ row.definition }}</td>
+                    <td><div>{{ row.valid_values }}</div><small class="kpi-meta">Example: <code>{{ row.example }}</code></small></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</template>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function() {
+    const form = document.getElementById("secondary-coding-form");
+    const finalizeBtn = document.getElementById("btn-finalize-item");
+    if (!form || !finalizeBtn || finalizeBtn.hasAttribute("data-always-off")) return;
+
+    function checkFormCompleteness() {
+        let allFilled = true;
+        form.querySelectorAll(".sec-required").forEach((el) => {
+            if (!el.disabled && !(el.value || "").trim()) {
+                allFilled = false;
+            }
+        });
+        const groups = new Set();
+        form.querySelectorAll("[data-group]").forEach((el) => groups.add(el.getAttribute("data-group")));
+        groups.forEach((grp) => {
+            const hasChecked = Array.from(form.querySelectorAll('.sec-multi-cb[data-group="' + grp + '"]')).some((cb) => cb.checked);
+            const hasCustom = Array.from(form.querySelectorAll('input[name="' + grp + '_other"]')).some((inp) => (inp.value || "").trim().length > 0);
+            if (!hasChecked && !hasCustom) allFilled = false;
+        });
+        finalizeBtn.disabled = !allFilled;
+        finalizeBtn.title = allFilled ? "" : "Complete every variable to unlock Finalize";
+    }
+
+    form.addEventListener("input", checkFormCompleteness);
+    form.addEventListener("change", checkFormCompleteness);
+    checkFormCompleteness();
+})();
+</script>
+{% endblock %}

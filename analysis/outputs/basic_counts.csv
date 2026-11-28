@@ -1,0 +1,53 @@
+﻿variable,category,count,denominator_n,percentage
+attack_classification_family,Pure Spear Phishing (Targeted lure + Impersonation),31,69,44.9
+attack_classification_family,Hybrid Campaign (Targeting + Impersonation + Technical Compromise/AiTM),19,69,27.5
+attack_classification_family,Pure BEC (Impersonation + Fraud),19,69,27.5
+attack_classification_detailed,Pure Spear Phishing (Targeted lure + Impersonation),31,69,44.9
+attack_classification_detailed,Pure BEC (Impersonation + Fraud),19,69,27.5
+attack_classification_detailed,Hybrid Campaign - Targeting and impersonation necessary (Compromised legitimate account (ATO)),8,69,11.6
+attack_classification_detailed,Hybrid Campaign - Targeting and impersonation necessary (Compromised legitimate account),3,69,4.3
+attack_classification_detailed,Hybrid Campaign - Targeting and impersonation necessary (Compromised third-party vendor account),3,69,4.3
+attack_classification_detailed,"Hybrid Campaign - Targeting and impersonation necessary (AiTM, Compromised third-party vendor)",2,69,2.9
+attack_classification_detailed,Hybrid Campaign - Targeting and impersonation necessary (Adversary-in-the-Middle (AiTM) proxies),1,69,1.4
+attack_classification_detailed,Hybrid Campaign - Targeting and impersonation necessary (AiTM),1,69,1.4
+attack_classification_detailed,"Hybrid Campaign - Targeting and impersonation necessary (SEO poisoning / malvertising, AiTM)",1,69,1.4
+channel_transition,Multiple transitions,34,69,49.3
+channel_transition,None (single channel throughout),32,69,46.4
+channel_transition,Different email thread/domain,2,69,2.9
+channel_transition,Other (specify) - Messaging app > Corporate email,1,69,1.4
+case_source_type,Standalone campaign report,35,69,50.7
+case_source_type,Illustrative case within aggregate report,34,69,49.3
+campaign_specificity,Single campaign,69,69,100.0
+publisher,Abnormal,33,69,47.8
+publisher,Proofpoint,16,69,23.2
+publisher,Microsoft Threat Intelligence,12,69,17.4
+publisher,FBI IC3,4,69,5.8
+publisher,Mandiant,4,69,5.8
+publisher_type,Vendor,65,69,94.2
+publisher_type,Government,4,69,5.8
+outcome,Not specified in the report,61,69,88.4
+outcome,Successful (funds/data/credentials/access obtained),5,69,7.2
+outcome,Thwarted / Prevented,3,69,4.3
+timing_grouped,Not specified in the report,42,69,60.9
+timing_grouped,Invoice payment cycle,11,69,15.9
+timing_grouped,Other specific operational/event window,9,69,13.0
+timing_grouped,Payroll cycle,7,69,10.1
+timing_detailed,Not specified in the report,42,69,60.9
+timing_detailed,Invoice payment cycle,11,69,15.9
+timing_detailed,Payroll cycle,7,69,10.1
+timing_detailed,Other (specify) - Approaching bank account closure date ('permanently closed as of 06/27/22'),1,69,1.4
+timing_detailed,Other (specify) - Early March 2022 (during the initial phase of the Russian invasion),1,69,1.4
+timing_detailed,Other (specify) - End-of-quarter (Q4),1,69,1.4
+timing_detailed,Other (specify) - European Defense and Security Summit timeframe,1,69,1.4
+timing_detailed,Other (specify) - Immediate aftermath of the Russian invasion of Ukraine (late February 2022),1,69,1.4
+timing_detailed,Other (specify) - Leading up to the busiest travel days (December),1,69,1.4
+timing_detailed,Other (specify) - Monthly/Periodic financial reporting cycle (September/October following the end of August),1,69,1.4
+timing_detailed,Other (specify) - Ongoing COVID audit,1,69,1.4
+timing_detailed,Other (specify) - Tax / fiscal year-end,1,69,1.4
+coder,Human coded,69,69,100.0
+publication_year,2022,16,69,23.2
+publication_year,2026,14,69,20.3
+publication_year,2024,13,69,18.8
+publication_year,2023,11,69,15.9
+publication_year,2025,10,69,14.5
+publication_year,2021,5,69,7.2

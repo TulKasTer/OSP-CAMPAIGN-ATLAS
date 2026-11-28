@@ -1,0 +1,176 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Secondary Coding Workspace{% endblock %}
+{% block nav_secondary %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Secondary Coding Workspace</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Independent blind coding for assigned records. Code and lock all items in your set before submitting it to the Agreement stage.
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if can_log_exclusion %}
+            <a class="button warning" href="{% url 'new_excluded_campaign' %}">+ Propose Exclusion Candidate</a>
+        {% endif %}
+        <a class="button secondary" href="{% url 'agreement_dashboard' %}">Agreement Dashboard</a>
+    </div>
+</div>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Assigned Double Coding Sets</h2>
+    <div class="table-container">
+        {% if assigned_sets %}
+            <table>
+                <thead>
+                    <tr><th>Set ID</th><th>Name</th><th>Status</th><th>Coding Progress</th><th>Submitted</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in assigned_sets %}
+                        {% with ds=row.set %}
+                        <tr>
+                            <td>{{ ds.set_id }}</td>
+                            <td>{{ ds.name }}</td>
+                            <td><span class="badge info">{{ ds.get_status_display }}</span></td>
+                            <td>
+                                {% if row.all_items_coded %}
+                                    <span class="badge ok">All {{ row.total_items }} item(s) coded &amp; locked</span>
+                                {% else %}
+                                    <span class="badge warn">{{ row.pending_ids|length }} pending: {{ row.pending_ids|join:", " }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ ds.secondary_submitted|yesno:"Finalized,Open" }}</td>
+                            <td>
+                                <div class="actions-inline">
+                                    <a class="button secondary" href="{% url 'agreement_set_detail' ds.set_id %}">Set Details</a>
+                                    {% if not ds.secondary_submitted and ds.status != 'complete' %}
+                                        <form method="post" action="{% url 'secondary_submit_set' ds.set_id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="success"
+                                                {% if not row.all_items_coded %}disabled title="Code and lock every item before finalizing the set"{% endif %}
+                                                data-confirm="Finalize and submit Double Coding Set {{ ds.set_id }}? Locked items cannot be altered unless unlocked by Admin.">
+                                                Finalize &amp; Submit Set Coding
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">No double coding sets assigned.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Assigned Campaigns (Blind View)</h2>
+    <div class="table-container">
+        {% if assigned_campaigns %}
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Campaign Name</th><th>Source</th><th>State</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in assigned_campaigns %}
+                        <tr>
+                            <td>{{ item.campaign_id }}</td>
+                            <td>{{ item.campaign_name }}</td>
+                            <td>
+                                {% if item.information_website %}
+                                    <a href="{{ item.information_website }}" target="_blank" rel="noopener">Source URL</a>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.secondary_coding_locked %}
+                                    <span class="badge ok">Locked / Finalized</span>
+                                {% else %}
+                                    <span class="badge warn">Open for Coding</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not item.secondary_coding_locked %}
+                                    <div class="actions-inline">
+                                        <a class="button" href="{% url 'secondary_coding_campaign_review' item.campaign_id %}">Code Campaign</a>
+                                        {% if can_log_exclusion %}
+                                            <a class="button secondary" href="{% url 'new_excluded_campaign' %}?from_campaign={{ item.campaign_id }}">Exclude (Candidate)</a>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <a class="button secondary" href="{% url 'agreement_diff_view' 'campaign' item.campaign_id %}">View Diff</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">No campaigns assigned for secondary coding.</p>
+        {% endif %}
+    </div>
+</section>
+
+<div class="two-col" style="margin-bottom: 0;">
+    <section class="card">
+        <h2>Assigned Reports</h2>
+        <div class="table-container">
+            {% if assigned_reports %}
+                <table>
+                    <thead><tr><th>ID</th><th>Report Name</th><th>State</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% for item in assigned_reports %}
+                            <tr>
+                                <td>{{ item.report_id }}</td>
+                                <td>{{ item.report_name }}</td>
+                                <td>{% if item.secondary_coding_locked %}<span class="badge ok">Locked</span>{% else %}<span class="badge warn">Open</span>{% endif %}</td>
+                                <td>
+                                    {% if not item.secondary_coding_locked %}
+                                        <a class="button" href="{% url 'secondary_coding_item_review' 'report' item.report_id %}">Code</a>
+                                    {% else %}
+                                        <a class="button secondary" href="{% url 'agreement_diff_view' 'report' item.report_id %}">View Diff</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No reports assigned.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Assigned Excluded Campaigns</h2>
+        <div class="table-container">
+            {% if assigned_excluded %}
+                <table>
+                    <thead><tr><th>ID</th><th>Name</th><th>State</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% for item in assigned_excluded %}
+                            <tr>
+                                <td>{{ item.excluded_id }}</td>
+                                <td>{{ item.campaign_name }}</td>
+                                <td>{% if item.secondary_coding_locked %}<span class="badge ok">Locked</span>{% else %}<span class="badge warn">Open</span>{% endif %}</td>
+                                <td>
+                                    {% if not item.secondary_coding_locked %}
+                                        <a class="button" href="{% url 'secondary_coding_item_review' 'excluded_campaign' item.excluded_id %}">Code</a>
+                                    {% else %}
+                                        <a class="button secondary" href="{% url 'agreement_diff_view' 'excluded_campaign' item.excluded_id %}">View Diff</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No excluded campaigns assigned.</p>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

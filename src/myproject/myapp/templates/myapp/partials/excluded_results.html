@@ -1,0 +1,109 @@
+<div class="table-container" style="margin-bottom: 1rem;">
+    {% if excluded_campaigns %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Excluded ID</th>
+                    <th>Campaign Name</th>
+                    {% if not blind_restricted %}
+                        <th>Publisher</th>
+                        <th>Rule Triggered</th>
+                        <th>Exclusion Reason</th>
+                        <th>Exclusion Date</th>
+                    {% else %}
+                        <th>Source</th>
+                    {% endif %}
+                    <th>Evaluator / Agreement</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for campaign in excluded_campaigns %}
+                    <tr>
+                        <td>
+                            {% if blind_restricted %}
+                                <strong>{{ campaign.excluded_id }}</strong>
+                            {% else %}
+                                <a href="{% url 'excluded_campaign_detail' campaign.excluded_id %}">{{ campaign.excluded_id }}</a>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ campaign.campaign_name }}
+                            {% if blind_restricted %}
+                                <div class="kpi-meta"><em>Exclusion details hidden until Double Coding Sets are Complete.</em></div>
+                            {% endif %}
+                        </td>
+                        {% if not blind_restricted %}
+                            <td>{{ campaign.publisher }}</td>
+                            <td><span class="badge warn">{{ campaign.rule_triggered }}</span></td>
+                            <td>{{ campaign.exclusion_reason }}</td>
+                            <td>{{ campaign.exclusion_date|date:"Y-m-d H:i:s" }}</td>
+                        {% else %}
+                            <td>
+                                {% if campaign.information_website %}
+                                    <a href="{{ campaign.information_website }}" target="_blank" rel="noopener">Source URL</a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                        <td>
+                            <span class="badge {% if campaign.evaluator == 'Dual coded' %}ok{% elif campaign.evaluator == 'Human verified' %}info{% endif %}">{{ campaign.evaluator }}</span><br>
+                            <small>Agreement: {{ campaign.agreement_rate|default:"N/A" }}</small>
+                        </td>
+                        <td>
+                            <div class="actions-inline">
+                                {% if not blind_restricted %}
+                                    <a href="{% url 'excluded_campaign_detail' campaign.excluded_id %}">Detail</a>
+                                    {% if campaign.information_website %}
+                                        <a href="{{ campaign.information_website }}" target="_blank" rel="noopener">Source</a>
+                                    {% endif %}
+                                {% endif %}
+                                {% if can_edit_records %}
+                                    {% if campaign.evaluator == 'Dual coded' and not campaign.admin_unlocked %}
+                                        <span class="badge ok">Immutable (Dual coded)</span>
+                                    {% else %}
+                                        <a href="{% url 'edit_excluded_campaign' campaign.excluded_id %}">Edit</a>
+                                        <form method="post" action="{% url 'delete_excluded_campaign' campaign.excluded_id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="danger" style="padding:.25rem .5rem; font-size:.8rem;" data-confirm="Delete excluded campaign {{ campaign.excluded_id }}?">Delete</button>
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+                                {% if is_secondary_role and campaign.secondary_coder_user_id == user.id and not campaign.secondary_coding_locked %}
+                                    <a class="button" style="padding:.25rem .55rem; font-size:.8rem;" href="{% url 'secondary_coding_item_review' 'excluded_campaign' campaign.excluded_id %}">Code</a>
+                                {% elif is_secondary_role and campaign.secondary_coder_user_id == user.id and campaign.secondary_coding_locked %}
+                                    <span class="badge ok">Secondary Locked</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No excluded campaigns match your filters.</p>
+    {% endif %}
+</div>
+
+{% include "myapp/partials/pagination.html" %}
+
+{% if not blind_restricted %}
+<section class="card" style="margin-top: 1.5rem;">
+    <div class="toolbar" style="margin-top: 0;">
+        <div>
+            <h2 style="margin-bottom: .2rem;">Excluded Campaigns Patterns &amp; Charts</h2>
+            <p class="intro" style="margin: 0;">Exclusion patterns across {{ excluded_patterns.total }} logged exclusion(s).</p>
+        </div>
+        <div class="actions-inline">
+            <a class="button secondary" href="{% url 'download_patterns' %}?scope=excluded&amp;format=json">Download JSON</a>
+            <a class="button" href="{% url 'download_patterns' %}?scope=excluded&amp;format=md">Download Summary (.md)</a>
+        </div>
+    </div>
+    <div class="three-col" style="margin-bottom: 0;">
+        {% include "myapp/partials/chart_card.html" with chart_title="Rules Triggered" chart_series=excluded_patterns.rule_triggered_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Top Publishers Excluded" chart_series=excluded_patterns.top_publishers_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Evaluator (Coder)" chart_series=excluded_patterns.evaluator_chart %}
+    </div>
+</section>
+{% endif %}

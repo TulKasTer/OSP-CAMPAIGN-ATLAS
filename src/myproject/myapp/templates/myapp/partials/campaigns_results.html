@@ -1,0 +1,121 @@
+<div class="table-container" style="margin-bottom: 1rem;">
+    {% if campaigns %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Campaign Name</th>
+                    {% if not blind_restricted %}
+                        <th>Publisher</th>
+                        <th>Date</th>
+                        <th>Classification</th>
+                        <th>Outcome</th>
+                    {% else %}
+                        <th>Source</th>
+                    {% endif %}
+                    <th>Coder / Agreement</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for campaign in campaigns %}
+                    <tr>
+                        <td>
+                            {% if blind_restricted %}
+                                <strong>{{ campaign.campaign_id }}</strong>
+                            {% else %}
+                                <a href="{% url 'campaign_detail' campaign.campaign_id %}">{{ campaign.campaign_id }}</a>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong>{{ campaign.campaign_name }}</strong>
+                            {% if not blind_restricted %}
+                                <details>
+                                    <summary>Inspect coding variables</summary>
+                                    <div class="details-grid">
+                                        <div class="detail-item"><strong>Target:</strong> {{ campaign.target }}</div>
+                                        <div class="detail-item"><strong>Channels:</strong> {{ campaign.channels }}</div>
+                                        <div class="detail-item"><strong>Tactics:</strong> {{ campaign.tactics|join:", " }}</div>
+                                        <div class="detail-item"><strong>Persuasion:</strong> {{ campaign.persuasion_principles|join:", " }}</div>
+                                        <div class="detail-item detail-wide"><strong>Pretext:</strong> {{ campaign.pretext }}</div>
+                                    </div>
+                                </details>
+                            {% else %}
+                                <div class="kpi-meta"><em>Variables hidden until Double Coding Sets are Complete.</em></div>
+                            {% endif %}
+                        </td>
+                        {% if not blind_restricted %}
+                            <td>{{ campaign.publisher }}<br><small>{{ campaign.publisher_type }}</small></td>
+                            <td>{{ campaign.publication_date|date:"Y-m-d" }}</td>
+                            <td>{{ campaign.attack_classification }}</td>
+                            <td>{{ campaign.outcome }}</td>
+                        {% else %}
+                            <td>
+                                {% if campaign.information_website %}
+                                    <a href="{{ campaign.information_website }}" target="_blank" rel="noopener">Source URL</a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                        <td>
+                            <span class="badge {% if campaign.coder == 'Dual coded' %}ok{% elif campaign.coder == 'Human verified' %}info{% endif %}">{{ campaign.coder }}</span><br>
+                            <small>Agreement: {{ campaign.agreement_rate|default:"N/A" }}</small>
+                        </td>
+                        <td>
+                            <div class="actions-inline">
+                                {% if not blind_restricted %}
+                                    <a href="{% url 'campaign_detail' campaign.campaign_id %}">Detail</a>
+                                {% endif %}
+                                {% if can_edit_records %}
+                                    {% if campaign.coder == 'Dual coded' and not campaign.admin_unlocked %}
+                                        <span class="badge ok">Immutable (Dual coded)</span>
+                                    {% else %}
+                                        <a href="{% url 'edit_campaign' campaign.campaign_id %}">Edit</a>
+                                        <form method="post" action="{% url 'delete_campaign' campaign.campaign_id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="danger" style="padding:.25rem .5rem; font-size:.8rem;" data-confirm="Delete campaign {{ campaign.campaign_id }}?">Delete</button>
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+                                {% if is_secondary_role and campaign.secondary_coder_user_id == user.id and not campaign.secondary_coding_locked %}
+                                    <a class="button" style="padding:.25rem .55rem; font-size:.8rem;" href="{% url 'secondary_coding_campaign_review' campaign.campaign_id %}">Code</a>
+                                    <a class="button warning" style="padding:.25rem .55rem; font-size:.8rem;" href="{% url 'new_excluded_campaign' %}?from_campaign={{ campaign.campaign_id }}">Exclude?</a>
+                                {% elif is_secondary_role and campaign.secondary_coder_user_id == user.id and campaign.secondary_coding_locked %}
+                                    <span class="badge ok">Secondary Locked</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No campaigns match your search.</p>
+    {% endif %}
+</div>
+
+{% include "myapp/partials/pagination.html" %}
+
+{% if not blind_restricted %}
+<section class="card" style="margin-top: 1.5rem;">
+    <div class="toolbar" style="margin-top: 0;">
+        <div>
+            <h2 style="margin-bottom: .2rem;">Campaigns Table Patterns &amp; Charts</h2>
+            <p class="intro" style="margin: 0;">Statistical breakdown extracted from the {{ campaign_patterns.total }} matching campaign record(s).</p>
+        </div>
+        <div class="actions-inline">
+            <a class="button secondary" href="{% url 'download_patterns' %}?scope=campaigns&amp;format=json">Download JSON</a>
+            <a class="button" href="{% url 'download_patterns' %}?scope=campaigns&amp;format=md">Download Summary (.md)</a>
+        </div>
+    </div>
+    <div class="three-col" style="margin-bottom: 0;">
+        {% include "myapp/partials/chart_card.html" with chart_title="Attack Classification" chart_series=campaign_patterns.attack_classification_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Channel Transitions" chart_series=campaign_patterns.channel_transition_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Outcomes" chart_series=campaign_patterns.outcome_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Top Tactics" chart_series=campaign_patterns.top_tactics_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Persuasion Principles" chart_series=campaign_patterns.top_persuasion_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Top Publishers" chart_series=campaign_patterns.top_publishers_chart %}
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,100 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_MTI_FileHostingService_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesus Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 09:35:30 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as 'OUT_OF_SCOPE' because the campaign more closely resembles a phishing campaign designed to account takeover and AiTM than a BEC fraud campaign. This restriction is clearly and explicitly stated in Excluded Rules #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report",
+            "Advisor": "Microsoft Threat Intelligence",
+            "Case_Source_Type": "Illustrative case within aggregate report",
+            "Target": "Organizations and enterprise accounts",
+            "Hybrid_Classification": "Hybrid - Impersonation necessary",
+            "Channel_Transition": "Email > File hosting app (SharePoint, OneDrive, Dropbox) > AiTM phishing page",
+            "Tactics": [
+                "Compromised third-party vendor account",
+                "Adversary-in-the-middle (AiTM)",
+                "Spoofed sender display name",
+                "Other (Hosting files with restricted access and view-only restrictions to evade email detonation systems)"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report",
+                "Impersonated_Role": "User within a trusted vendor, administrators, help desk, or IT support personnel",
+                "Victim": "Target organization and targeted recipient"
+            },
+            "Request": "Verify identity by providing an email address, enter a one-time password (OTP), click a malicious access link within a view-only document, and submit password and MFA credentials",
+            "Pretext": "Automated file sharing notifications containing familiar topics based on existing conversations (e.g., 'Audit Report 2024'), current context (e.g., 'IT Filing Support 2024', 'Forms related to Tax submission'), or urgency (e.g., 'Urgent:Attention Required', 'Compromised Password Reset')",
+            "Persuasion": [
+                "Urgency"
+            ],
+            "Timing": "Not specified in report",
+            "Impact": "Compromised identities and devices, business email compromise (BEC) attacks, financial fraud, data exfiltration, and lateral movement to endpoints",
+            "Note_on_Ambiguity": "Not specified in report"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "OUT_OF_SCOPE",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data indicates that the campaign is classified as 'Hybrid - Impersonation necessary', but the campaign is actually classified as 'OUT_OF_SCOPE' because the campaign break the Excluded Rules #1 (The campaign involves account takeover and AiTM).",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}
