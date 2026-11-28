@@ -1,0 +1,158 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | LLM Candidates{% endblock %}
+{% block nav_llm %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>LLM Candidates &amp; Human Verification</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Proposals with <code>LLM assisted</code> provenance stay isolated here until verified (<code>Human verified</code>) or rejected by a Primary Coder or Admin. Sources failing Gates #1–#3 are routed to Exclusion Candidates automatically.
+        </p>
+    </div>
+    <div class="actions-inline">
+        <a class="button secondary" href="{% url 'llm_candidates_hub' %}">All Candidates</a>
+        <a class="button secondary" href="{% url 'llm_candidate_campaigns' %}">Campaigns ({{ candidate_campaigns|length }})</a>
+        <a class="button secondary" href="{% url 'llm_candidate_reports' %}">Reports ({{ candidate_reports|length }})</a>
+        <a class="button secondary" href="{% url 'llm_candidate_excluded_campaigns' %}">Excluded ({{ candidate_excluded|length }})</a>
+    </div>
+</div>
+
+{% if can_use_llm %}
+    <section class="card" style="margin-bottom: 1.5rem;">
+        <h2>Upload Source URL / PDF Document for Normalized LLM Coding</h2>
+        <p class="intro" style="margin-bottom: .85rem;">
+            Pipeline: <code>URL / PDF &rarr; Download &amp; Extract &rarr; Main Content &rarr; Normalized Markdown &rarr; Gates #1-#3 &rarr; Grounded LLM Coding</code> (unspecified variables remain <code>Not specified in the report</code>).
+        </p>
+        <form method="post" action="{% url 'llm_candidates_hub' %}" enctype="multipart/form-data" class="two-col" style="margin-bottom: 0;">
+            {% csrf_token %}
+            <div>
+                <label for="target_type">Target Dataset Type</label>
+                <select id="target_type" name="target_type">
+                    <option value="campaign">Campaign Candidate (auto-evaluates Gates #1–#3)</option>
+                    <option value="report">Report Candidate</option>
+                    <option value="excluded_campaign">Excluded Campaign Candidate</option>
+                </select>
+                <label for="title" style="margin-top: .65rem;">Source Title (optional override)</label>
+                <input id="title" type="text" name="title" placeholder="Extracted automatically from HTML/PDF if blank">
+                <label for="source_url" style="margin-top: .65rem;">Source URL</label>
+                <input id="source_url" type="url" name="source_url" placeholder="https://example.com/threat-report">
+                <label for="source_document" style="margin-top: .65rem;">Upload Source Document (.pdf, .html, .md, .txt)</label>
+                <input id="source_document" type="file" name="source_document" accept=".pdf,.html,.htm,.txt,.md,.json,.csv">
+            </div>
+            <div>
+                <label for="raw_text">Or Paste Source Narrative / Markdown Excerpt</label>
+                <textarea id="raw_text" name="raw_text" style="min-height: 11.5rem;" placeholder="Optional when uploading a PDF or providing a fetchable URL..."></textarea>
+                <button type="submit" style="margin-top: .65rem;">Extract Normalized Markdown &amp; Run LLM Coding</button>
+            </div>
+        </form>
+    </section>
+{% endif %}
+
+{% if section_mode in 'hub,campaigns' %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Candidate Campaigns (<code>coder="LLM assisted"</code>)</h2>
+        <div class="table-container">
+            {% if candidate_campaigns %}
+                <table>
+                    <thead><tr><th>ID</th><th>Campaign Name</th><th>Publisher</th><th>Classification</th><th>Coder</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% for item in candidate_campaigns %}
+                            <tr>
+                                <td>{{ item.campaign_id }}</td>
+                                <td>{{ item.campaign_name }}</td>
+                                <td>{{ item.publisher }}</td>
+                                <td>{{ item.attack_classification }}</td>
+                                <td><span class="badge warn">{{ item.coder }}</span></td>
+                                <td><a class="button" href="{% url 'llm_candidate_campaign_detail' item.campaign_id %}">Verify / Edit / Reject</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No pending LLM candidate campaigns.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+{% if section_mode in 'hub,reports' %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Candidate Reports (<code>coder="LLM assisted"</code>)</h2>
+        <div class="table-container">
+            {% if candidate_reports %}
+                <table>
+                    <thead><tr><th>ID</th><th>Report Name</th><th>Year</th><th>Publisher</th><th>Coder</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% for item in candidate_reports %}
+                            <tr>
+                                <td>{{ item.report_id }}</td>
+                                <td>{{ item.report_name }}</td>
+                                <td>{{ item.report_year }}</td>
+                                <td>{{ item.publisher }}</td>
+                                <td><span class="badge warn">{{ item.coder }}</span></td>
+                                <td><a class="button" href="{% url 'llm_candidate_report_detail' item.report_id %}">Verify / Edit / Reject</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No pending LLM candidate reports.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+{% if section_mode in 'hub,excluded' %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Candidate Excluded Campaigns (<code>LLM assisted</code> &amp; Secondary Exceptions)</h2>
+        <div class="table-container">
+            {% if candidate_excluded %}
+                <table>
+                    <thead><tr><th>ID</th><th>Campaign Name</th><th>Publisher</th><th>Rule</th><th>Evaluator (Coder)</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% for item in candidate_excluded %}
+                            <tr>
+                                <td>{{ item.excluded_id }}</td>
+                                <td>{{ item.campaign_name }}</td>
+                                <td>{{ item.publisher }}</td>
+                                <td>{{ item.rule_triggered }}</td>
+                                <td><span class="badge warn">{{ item.evaluator }}</span></td>
+                                <td><a class="button" href="{% url 'llm_candidate_excluded_campaign_detail' item.excluded_id %}">Verify / Edit / Reject</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No pending candidate excluded campaigns.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+{% if submitted_sources %}
+    <section class="card">
+        <h2>Submitted Source Queue</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Candidate ID</th><th>Type</th><th>Title</th><th>Source</th><th>Status</th><th>Submitted By</th></tr></thead>
+                <tbody>
+                    {% for src in submitted_sources %}
+                        <tr>
+                            <td>{{ src.candidate_id }}</td>
+                            <td>{{ src.get_target_type_display }}</td>
+                            <td>{{ src.title }}</td>
+                            <td>
+                                {% if src.source_url %}<a href="{{ src.source_url }}" target="_blank" rel="noopener">URL</a>{% endif %}
+                                {% if src.source_document_name %}<div>{{ src.source_document_name }}</div>{% endif %}
+                            </td>
+                            <td><span class="badge {% if src.status == 'verified' %}ok{% elif src.status == 'rejected' %}err{% else %}warn{% endif %}">{{ src.get_status_display }}</span></td>
+                            <td>{{ src.created_by|default:"system" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

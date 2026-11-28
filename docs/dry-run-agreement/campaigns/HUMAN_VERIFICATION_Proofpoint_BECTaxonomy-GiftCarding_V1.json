@@ -1,0 +1,102 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Proofpoint_BECTaxonomy-GiftCarding_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 12:26:40 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The AI-extracted data was fully rejected because the information provided in the report is not based on real-life cases, but rather on hypothetical scenarios. The extracted data does not accurately represent the actual campaign details, and therefore, it cannot be verified or agreed upon."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report[cite: 20]",
+            "Advisor": "Proofpoint[cite: 20]",
+            "Case_Source_Type": "Illustrative case within aggregate report[cite: 20]",
+            "Target": "Not specified in report[cite: 20]",
+            "Hybrid_Classification": "BEC Pure[cite: 20]",
+            "Channel_Transition": "None[cite: 20]",
+            "Tactics": [
+                "Spoofed sender display name[cite: 20]",
+                "Other (Domain spoofing)[cite: 20]",
+                "Other (Reply-to manipulation)[cite: 20]",
+                "Other (Quick task email to test receptivity before the main request)[cite: 20]"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report[cite: 20]",
+                "Impersonated_Role": "A person in leadership or a position of authority within a company[cite: 20], close friends and family members[cite: 20], President[cite: 20], or President \u0026 Chief Executive Officer[cite: 20]",
+                "Victim": "Email recipient[cite: 20] or employees[cite: 20]"
+            },
+            "Request": "Purchasing gift cards and sending the gift card number and PIN to the threat actor[cite: 20], make arrangements for donations (gift cards) to Veterans at Hospice care units[cite: 20], get a Target gift card from any nearby Grocery store or CVS[cite: 20], or get a purchase done on behalf of the sender[cite: 20]",
+            "Pretext": "A hospice situation[cite: 20], being out of town and in isolation and unable to get a gift for a niece's upcoming birthday[cite: 20], or distributing gift cards to employees as a thank you for their work ahead of the Fourth of July celebration[cite: 20]",
+            "Persuasion": [
+                "Authority[cite: 20]",
+                "Urgency[cite: 20]",
+                "Liking[cite: 20]"
+            ],
+            "Timing": "Holiday[cite: 20], Fourth of July celebration in the United States[cite: 20], or niece's upcoming birthday[cite: 20]",
+            "Impact": "Financial extraction[cite: 20], costing on average $840 per incident[cite: 20]",
+            "Note_on_Ambiguity": "Not specified in report[cite: 20]"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "OUT_OF_SCOPE",
+            "Target": "",
+            "Hybrid_Classification": "BEC Pure[cite: 20]",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "The AI-extracted data is based on hypothetical scenarios, the campaign is not based on real-life cases, and therefore, it cannot be verified or agreed upon.",
+            "Target": "",
+            "Hybrid_Classification": "None",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": "None"
+        }
+    }
+}

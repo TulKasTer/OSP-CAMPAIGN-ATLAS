@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="860" viewBox="0 0 1060 860">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .main-title { font-size: 18px; font-weight: 700; }
+      .main-sub { font-size: 12px; fill: #475569; }
+      .phase-label { font-size: 13px; font-weight: 700; letter-spacing: 0.6px; }
+      .box-title { font-size: 13px; font-weight: 700; }
+      .box-text { font-size: 11.5px; fill: #334155; }
+      .box-bold { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .note { font-size: 10.5px; fill: #475569; }
+      .flow { stroke: #334155; stroke-width: 1.75; fill: none; marker-end: url(#arrow); }
+      .flow-plain { stroke: #334155; stroke-width: 1.75; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Clean white background for IEEE print legibility -->
+  <rect width="1060" height="860" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="main-title">Figure 1. PRISMA 2020 Flow Diagram — OSP Campaign Atlas (Coding Scheme V2.1)</text>
+  <text x="28" y="54" class="main-sub">Systematic identification, sequential eligibility screening (Gates #1–#3), and final frozen inclusion counts</text>
+
+  <!-- Phase 1 Band: IDENTIFICATION -->
+  <rect x="24" y="72" width="1012" height="244" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="530" y="94" text-anchor="middle" class="phase-label" fill="#5b21b6">IDENTIFICATION</text>
+
+  <!-- Identification Boxes: Campaigns -->
+  <rect x="44" y="110" width="166" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="127" y="135" text-anchor="middle" class="box-title">Google Gemini 4 Argon</text>
+  <text x="127" y="156" text-anchor="middle" class="box-text">(n = 16 links)</text>
+
+  <rect x="228" y="110" width="166" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="311" y="135" text-anchor="middle" class="box-title">Manual Search</text>
+  <text x="311" y="156" text-anchor="middle" class="box-text">(n = 10 links)</text>
+
+  <rect x="412" y="110" width="176" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="500" y="135" text-anchor="middle" class="box-title">Anthropic Claude Sonnet 5.5</text>
+  <text x="500" y="156" text-anchor="middle" class="box-text">(n = 68 links)</text>
+
+  <!-- Alpha Set (Separate, Not Incorporated) -->
+  <rect x="610" y="108" width="178" height="96" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="699" y="130" text-anchor="middle" class="box-title">Alpha Set Excluded</text>
+  <text x="699" y="148" text-anchor="middle" class="box-text">(n = 10 manual links)</text>
+  <text x="699" y="166" text-anchor="middle" class="note">Not incorporated into study;</text>
+  <text x="699" y="182" text-anchor="middle" class="note">never coded or discarded</text>
+
+  <!-- Identification Boxes: Reports -->
+  <rect x="812" y="110" width="100" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="862" y="132" text-anchor="middle" class="box-title">Claude</text>
+  <text x="862" y="147" text-anchor="middle" class="box-title">Sonnet 5.5</text>
+  <text x="862" y="164" text-anchor="middle" class="box-text">(n = 1 link)</text>
+
+  <rect x="922" y="110" width="98" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="971" y="132" text-anchor="middle" class="box-title">Manual</text>
+  <text x="971" y="147" text-anchor="middle" class="box-title">Search</text>
+  <text x="971" y="164" text-anchor="middle" class="box-text">(n = 11 links)</text>
+
+  <!-- Consolidated Identification Totals -->
+  <rect x="206" y="218" width="214" height="78" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="313" y="244" text-anchor="middle" class="box-title">Campaign Sources Identified</text>
+  <text x="313" y="264" text-anchor="middle" class="box-bold">(n = 94 links)</text>
+  <text x="313" y="282" text-anchor="middle" class="note">10 Manual + 68 Claude + 16 Gemini</text>
+
+  <rect x="822" y="218" width="188" height="78" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="916" y="244" text-anchor="middle" class="box-title">Report Sources Identified</text>
+  <text x="916" y="264" text-anchor="middle" class="box-bold">(n = 12 links)</text>
+  <text x="916" y="282" text-anchor="middle" class="note">11 Manual + 1 Claude</text>
+
+  <!-- Arrows within Identification -->
+  <path d="M 127 174 L 127 196 L 265 196 L 265 218" class="flow"/>
+  <path d="M 311 174 L 311 218" class="flow"/>
+  <path d="M 500 174 L 500 196 L 360 196 L 360 218" class="flow"/>
+  <path d="M 862 174 L 862 196 L 892 196 L 892 218" class="flow"/>
+  <path d="M 971 174 L 971 196 L 940 196 L 940 218" class="flow"/>
+
+  <!-- Phase 2 Band: SCREENING & ELIGIBILITY -->
+  <rect x="24" y="338" width="1012" height="270" rx="8" fill="#f8fafc" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="530" y="362" text-anchor="middle" class="phase-label" fill="#0f766e">SCREENING &amp; ELIGIBILITY — Coding Scheme V2.1 - OSP (2026-10-26)</text>
+
+  <!-- Excluded Links Box -->
+  <rect x="44" y="382" width="320" height="206" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="204" y="405" text-anchor="middle" class="box-title">Links Excluded (Exclusion Log)</text>
+  <text x="204" y="424" text-anchor="middle" class="box-bold">n = 50 unique links (63 exclusion records)</text>
+  <line x1="64" y1="436" x2="344" y2="436" stroke="#fecdd3" stroke-width="1"/>
+  <text x="64" y="458" class="box-text">• Gate 1 — Rule #1 (Attack Classification):</text>
+  <text x="76" y="475" class="box-bold">n = 28 records</text>
+  <text x="166" y="475" class="note">(no targeting / impersonation)</text>
+  <text x="64" y="498" class="box-text">• Gate 2 — Rule #2 (Non-real-life case):</text>
+  <text x="76" y="515" class="box-bold">n = 2 records</text>
+  <text x="64" y="538" class="box-text">• Gate 3 — Rule #3 (Aggregate / trend):</text>
+  <text x="76" y="555" class="box-bold">n = 33 records</text>
+  <text x="166" y="555" class="note">(no isolable campaign sequence)</text>
+  <text x="204" y="577" text-anchor="middle" class="note">10 URLs shared across tables (9 C∩E, 1 R∩E)*</text>
+
+  <!-- Valid Campaigns Links Box -->
+  <rect x="430" y="426" width="230" height="104" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="545" y="454" text-anchor="middle" class="box-title">Links with Valid</text>
+  <text x="545" y="472" text-anchor="middle" class="box-title">Coded Campaigns</text>
+  <text x="545" y="496" text-anchor="middle" class="box-bold">(n = 54 unique links)</text>
+  <text x="545" y="515" text-anchor="middle" class="note">Passed Gates #1–#3</text>
+
+  <!-- Reports Coded Box -->
+  <rect x="810" y="426" width="204" height="104" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="912" y="454" text-anchor="middle" class="box-title">Aggregate Reports</text>
+  <text x="912" y="472" text-anchor="middle" class="box-title">Correctly Coded</text>
+  <text x="912" y="496" text-anchor="middle" class="box-bold">(n = 12 unique links)</text>
+  <text x="912" y="515" text-anchor="middle" class="note">11 Annual IC3 + 1 IC3 PSA</text>
+
+  <!-- Arrows from Identification to Screening -->
+  <path d="M 278 296 L 278 324 L 204 324 L 204 382" class="flow"/>
+  <path d="M 348 296 L 348 324 L 545 324 L 545 426" class="flow"/>
+  <path d="M 916 296 L 916 426" class="flow"/>
+
+  <!-- Phase 3 Band: INCLUDED IN THE ATLAS -->
+  <rect x="24" y="630" width="1012" height="186" rx="8" fill="#f8fafc" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="530" y="654" text-anchor="middle" class="phase-label" fill="#c2410c">INCLUDED IN THE ATLAS (Frozen Snapshot V1 — SHA-256 Verified)</text>
+
+  <!-- Included: Exclusion Log -->
+  <rect x="64" y="674" width="280" height="118" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="204" y="700" text-anchor="middle" class="box-title">Excluded Campaigns Logged</text>
+  <text x="204" y="722" text-anchor="middle" class="box-bold">(N = 63 records in Exclusion Log)</text>
+  <text x="204" y="744" text-anchor="middle" class="note">50 unique links; 13 links yielded &gt;1 record</text>
+  <text x="204" y="762" text-anchor="middle" class="note">0 ID overlap with included campaigns</text>
+
+  <!-- Included: Campaigns -->
+  <rect x="405" y="674" width="280" height="118" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="545" y="700" text-anchor="middle" class="box-title">Campaigns Included in Atlas</text>
+  <text x="545" y="722" text-anchor="middle" class="box-bold">(N = 69 individual campaigns)</text>
+  <text x="545" y="744" text-anchor="middle" class="note">54 unique links; 15 links yielded &gt;1 campaign</text>
+  <text x="545" y="762" text-anchor="middle" class="note">Frozen CSV (0o444) · 6 Canonical Templates (T1–T6)</text>
+
+  <!-- Included: Reports -->
+  <rect x="810" y="674" width="204" height="118" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="912" y="700" text-anchor="middle" class="box-title">Reports Included</text>
+  <text x="912" y="722" text-anchor="middle" class="box-bold">(N = 12 aggregate reports)</text>
+  <text x="912" y="744" text-anchor="middle" class="note">FBI IC3 2015–2025 + PSA240911</text>
+  <text x="912" y="762" text-anchor="middle" class="note">Macro loss &amp; volume context</text>
+
+  <!-- Arrows from Screening to Included -->
+  <path d="M 204 588 L 204 674" class="flow"/>
+  <path d="M 545 530 L 545 674" class="flow"/>
+  <path d="M 912 530 L 912 674" class="flow"/>
+
+  <!-- Footer Note -->
+  <text x="28" y="840" class="note">
+    *Note on shared URLs: 9 aggregate report URLs contain both an isolable illustrative case coded in Campaigns (Decision Rule #8) and generalized sections logged in Exclusion Log (C∩E = 9); 1 PSA URL is shared with Reports (R∩E = 1).
+  </text>
+</svg>

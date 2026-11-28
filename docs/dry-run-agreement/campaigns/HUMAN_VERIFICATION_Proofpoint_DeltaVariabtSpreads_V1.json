@@ -1,0 +1,98 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Proofpoint_DeltaVariabtSpreads_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 18:28:52 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as 'OUT_OF_SCOPE' because the campaign more closely resembles a phishing campaign designed to steal credentials than a BEC fraud campaign. This restriction is clearly and explicitly stated in Excluded Rules #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report[cite: 19]",
+            "Advisor": "Proofpoint[cite: 19]",
+            "Case_Source_Type": "Illustrative case within aggregate report[cite: 19]",
+            "Target": "Thousands of organizations globally[cite: 19]",
+            "Hybrid_Classification": "Hybrid - Impersonation necessary[cite: 19]",
+            "Channel_Transition": "None (single channel throughout)[cite: 19]",
+            "Tactics": [
+                "Spoofed sender display name[cite: 19]",
+                "Other (fake Microsoft authentication page)[cite: 19]"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report[cite: 19]",
+                "Impersonated_Role": "Target entities' human resources divisions[cite: 19]",
+                "Victim": "Thousands of organizations globally[cite: 19]"
+            },
+            "Request": "Visit a URL likely leading to a fake Microsoft authentication page designed to harvest user credentials[cite: 19]",
+            "Pretext": "Vaccination self-compliance reports[cite: 19]",
+            "Persuasion": [
+                "Authority[cite: 19]"
+            ],
+            "Timing": "Not specified in report[cite: 19]",
+            "Impact": "Harvest user credentials[cite: 19]",
+            "Note_on_Ambiguity": "Not specified in report[cite: 19]"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "OUT_OF_SCOPE",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data classifies the campaign as 'Hybrid - Impersonation necessary', but the campaign involves phishing emails that impersonate a trusted entity, which is a common tactic in BEC attacks. Therefore, the classification may be considered 'OUT_OF_SCOPE' because the goal of the campaign is the credentials stealing or malware delivery, which is not the primary objective of BEC attacks. However, the campaign does involve impersonation, which is a characteristic of BEC attacks. Therefore, the classification may be considered 'BEC Pure' because the campaign involves impersonation, which is a common tactic in BEC attacks.",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

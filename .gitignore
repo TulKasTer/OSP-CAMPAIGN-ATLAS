@@ -1,2 +1,63 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
 secrets/
-data/raw/*.pdf
+*.pem
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local databases and generated application files
+*.sqlite3
+*.db
+staticfiles/
+media/
+
+# Raw source PDFs
+data/raw/**/*.pdf
+
+# Local model weights and checkpoints
+models/
+checkpoints/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.log.bak
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Local Docker overrides
+docker-compose.override.yml

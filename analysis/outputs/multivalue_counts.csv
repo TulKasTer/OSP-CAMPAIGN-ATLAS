@@ -1,0 +1,77 @@
+﻿variable,category,campaign_mentions,denominator_n,pct_of_campaigns,total_exploded_rows
+tactics_grouped,Display - name spoofing,30,69,43.5,189
+tactics_grouped,Malicious attachment,26,69,37.7,189
+tactics_grouped,Malicious link / redirect,24,69,34.8,189
+tactics_grouped,Typosquatting / lookalike domain,21,69,30.4,189
+tactics_grouped,Compromised legitimate account (ATO),16,69,23.2,189
+tactics_grouped,Fake login / credential-collection page,14,69,20.3,189
+tactics_grouped,Fake reply-chain / thread hijacking,9,69,13.0,189
+tactics_grouped,Other - Specialized evasion / delivery technique,9,69,13.0,189
+tactics_grouped,Other - Quishing (QR code phishing),8,69,11.6,189
+tactics_grouped,Adversary-in-the-middle (AiTM),7,69,10.1,189
+tactics_grouped,Compromised third-party vendor account,5,69,7.2,189
+tactics_grouped,Other - Purely text-based social engineering (BEC),5,69,7.2,189
+tactics_grouped,Mailbox rule manipulation,4,69,5.8,189
+tactics_grouped,Other - ClickFix / Fake CAPTCHA command execution,3,69,4.3,189
+tactics_grouped,Other - Multi-persona impersonation (MPI),3,69,4.3,189
+tactics_grouped,Other - Abuse of legitimate cloud services,2,69,2.9,189
+tactics_grouped,Other - Remote Template Injection,2,69,2.9,189
+tactics_grouped,Domain spoofing,1,69,1.4,189
+tactics_detailed,Display - name spoofing,30,69,43.5,191
+tactics_detailed,Malicious attachment,26,69,37.7,191
+tactics_detailed,Malicious link / redirect,24,69,34.8,191
+tactics_detailed,Typosquatting / lookalike domain,21,69,30.4,191
+tactics_detailed,Compromised legitimate account (ATO),16,69,23.2,191
+tactics_detailed,Fake login / credential-collection page,14,69,20.3,191
+tactics_detailed,Fake reply-chain / thread hijacking,9,69,13.0,191
+tactics_detailed,Adversary-in-the-middle (AiTM),7,69,10.1,191
+tactics_detailed,Compromised third-party vendor account,5,69,7.2,191
+tactics_detailed,Mailbox rule manipulation,4,69,5.8,191
+tactics_detailed,Other (specify) - QR code (Quishing),4,69,5.8,191
+tactics_detailed,Other (specify) - Quishing (QR Code Phishing),4,69,5.8,191
+tactics_detailed,Other (specify) - Multi-persona impersonation (MPI),3,69,4.3,191
+tactics_detailed,Other (specify) - Remote Template Injection,2,69,2.9,191
+tactics_detailed,Domain spoofing,1,69,1.4,191
+tactics_detailed,Other (specify) - Abuse of legitimate cloud services (Google Docs and Google Apps Script),1,69,1.4,191
+tactics_detailed,Other (specify) - Abuse of legitimate cloud services (Salesforce free trial),1,69,1.4,191
+tactics_detailed,Other (specify) - Benign conversational lure to establish trust before payload delivery,1,69,1.4,191
+tactics_detailed,Other (specify) - Captive portal hijack via compromised edge devices (AitM),1,69,1.4,191
+tactics_detailed,Other (specify) - ClickFix (Fake CAPTCHA / manual command execution via clipboard),1,69,1.4,191
+tactics_detailed,Other (specify) - ClickFix (Fake error / manual command execution),1,69,1.4,191
+tactics_detailed,Other (specify) - ClickFix / Fake CAPTCHA (Social engineering payload execution),1,69,1.4,191
+tactics_detailed,Other (specify) - Conversation starter / Intentional broken QR code to solicit reply,1,69,1.4,191
+tactics_detailed,Other (specify) - Device code phishing / Token theft,1,69,1.4,191
+tactics_detailed,Other (specify) - Evasion / cloaking (Cloudflare Turnstile check),1,69,1.4,191
+tactics_detailed,Other (specify) - Execution via NTFS Alternate Data Streams (ADS),1,69,1.4,191
+tactics_detailed,Other (specify) - Homographic evasion (Cyrillic and Armenian character substitution),1,69,1.4,191
+tactics_detailed,Other (specify) - Malicious code repository (GitHub) and trojanized IDE extension (VSIX),1,69,1.4,191
+tactics_detailed,Other (specify) - Purely text-based social engineering,1,69,1.4,191
+tactics_detailed,Other (specify) - Purely text-based social engineering / Data theft lure,1,69,1.4,191
+tactics_detailed,Other (specify) - Purely text-based social engineering / Two-step BEC,1,69,1.4,191
+tactics_detailed,Other (specify) - Purely text-based social engineering using AI-generated content,1,69,1.4,191
+tactics_detailed,Other (specify) - Purely text-based social engineering without traditional IOCs,1,69,1.4,191
+tactics_detailed,Other (specify) - SEO poisoning / malvertising,1,69,1.4,191
+tactics_detailed,Other (specify) - Smishing (SMS Phishing),1,69,1.4,191
+tactics_detailed,Other (specify) - WhatsApp Web session hijacking (Linked device QR code),1,69,1.4,191
+persuasion_principles_grouped,Authority,58,69,84.1,114
+persuasion_principles_grouped,Urgency,30,69,43.5,114
+persuasion_principles_grouped,Liking,8,69,11.6,114
+persuasion_principles_grouped,Social Proof,5,69,7.2,114
+persuasion_principles_grouped,Not specified in the report,4,69,5.8,114
+persuasion_principles_grouped,Other - Curiosity / Financial incentive,3,69,4.3,114
+persuasion_principles_grouped,Other - Technical deception,2,69,2.9,114
+persuasion_principles_grouped,Scarcity,2,69,2.9,114
+persuasion_principles_grouped,Consistency,1,69,1.4,114
+persuasion_principles_grouped,Other - Reason / Justification,1,69,1.4,114
+persuasion_principles_detailed,Authority,58,69,84.1,114
+persuasion_principles_detailed,Urgency,30,69,43.5,114
+persuasion_principles_detailed,Liking,8,69,11.6,114
+persuasion_principles_detailed,Social Proof,5,69,7.2,114
+persuasion_principles_detailed,Not specified in the report,4,69,5.8,114
+persuasion_principles_detailed,Other (specify) - Curiosity,2,69,2.9,114
+persuasion_principles_detailed,Scarcity,2,69,2.9,114
+persuasion_principles_detailed,Consistency,1,69,1.4,114
+persuasion_principles_detailed,Other (specify) - Greed/Curiosity (Incoming payment notification),1,69,1.4,114
+persuasion_principles_detailed,Other (specify) - Reason / Justification (COVID audit),1,69,1.4,114
+persuasion_principles_detailed,Other (specify) - Technical deception (Fake human-verification process),1,69,1.4,114
+persuasion_principles_detailed,Other (specify) - Technical deception / System prompt,1,69,1.4,114

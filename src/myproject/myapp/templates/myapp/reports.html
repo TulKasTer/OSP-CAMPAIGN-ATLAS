@@ -1,0 +1,119 @@
+{% extends "myapp/base.html" %}
+{% block title %}Campaign Atlas | Reports{% endblock %}
+{% block nav_reports %}active{% endblock %}
+
+{% block extra_styles %}
+.filters {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: .6rem;
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+}
+.filter-actions { align-items: end; display: flex; gap: .5rem; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Reports</h1>
+        <p class="intro" style="margin-bottom: 0;">Aggregated reports compiling Organizational Spear Phishing and BEC statistics ({{ total_count }} total).</p>
+    </div>
+    <div class="actions-inline">
+        {% if not blind_restricted %}
+            <a class="button secondary" href="{% url 'export_datasets' %}?scope=reports">Export Reports (JSON)</a>
+        {% endif %}
+        {% if can_edit_records %}
+            <a class="button" href="{% url 'new_report' %}">+ New Report</a>
+        {% endif %}
+        {% if can_verify_llm %}
+            <a class="button secondary" href="{% url 'llm_candidate_reports' %}">LLM Candidate Reports</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if blind_restricted %}
+    <div class="alert warning">
+        <strong>Blind Double Coding Active:</strong> Only ID, Name, Coder, Source, and Agreement are visible until all assigned Double Coding Sets are Complete.
+        <a href="{% url 'secondary_coding_campaigns' %}">Open Secondary Coding Queue &rarr;</a>
+    </div>
+{% endif %}
+
+<form id="filters-form" class="filters" method="get">
+    <div>
+        <label for="filter-search">Search</label>
+        <input id="filter-search" name="q" type="search" value="{{ query }}" placeholder="ID, name, or publisher">
+    </div>
+    {% if not blind_restricted %}
+        <div>
+            <label for="publisher">Publisher</label>
+            <select id="publisher" name="publisher">
+                <option value="">All publishers</option>
+                {% for value in publishers %}
+                    <option value="{{ value }}" {% if value == selected_publisher %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="report_type">Report Type</label>
+            <select id="report_type" name="report_type">
+                <option value="">All types</option>
+                {% for value in report_types %}
+                    <option value="{{ value }}" {% if value == selected_report_type %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="geographic_scope">Scope</label>
+            <select id="geographic_scope" name="geographic_scope">
+                <option value="">All scopes</option>
+                {% for value in geographic_scopes %}
+                    <option value="{{ value }}" {% if value == selected_geographic_scope %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="report_year">Year</label>
+            <select id="report_year" name="report_year">
+                <option value="">All years</option>
+                {% for y in report_years %}
+                    <option value="{{ y }}" {% if y|stringformat:"s" == selected_report_year %}selected{% endif %}>{{ y }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="coder">Coder</label>
+            <select id="coder" name="coder">
+                <option value="">All coders</option>
+                {% for value in coders %}
+                    <option value="{{ value }}" {% if value == selected_coder %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endif %}
+    <div>
+        <label for="per_page">Rows per page</label>
+        <select id="per_page" name="per_page">
+            <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
+            <option value="15" {% if per_page == 15 %}selected{% endif %}>15</option>
+            <option value="25" {% if per_page == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button type="submit">Apply</button>
+        <a class="button secondary" href="{% url 'reports' %}">Reset</a>
+    </div>
+</form>
+
+<div id="results-container">
+    {% include "myapp/partials/reports_results.html" %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "myapp/partials/ajax_filter_script.html" %}
+{% endblock %}

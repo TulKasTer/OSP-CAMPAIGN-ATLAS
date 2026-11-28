@@ -1,0 +1,79 @@
+{% extends "myapp/base.html" %}
+{% load atlas_extras %}
+{% block title %}OSP Campaign Atlas | {{ page_title }}{% endblock %}
+
+{% block extra_styles %}
+.form-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+.errorlist { color: #b91c1c; list-style: none; margin: .25rem 0 0; padding: 0; font-size: .85rem; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url cancel_url_name %}">&larr; Back</a>
+        <h1 style="margin-top: .35rem;">{{ page_title }}</h1>
+    </div>
+    {% if cheatsheet_list %}
+        <button type="button" class="secondary" data-open-cheatsheet="1">Coding Cheatsheet &amp; Definitions</button>
+    {% endif %}
+</div>
+
+<section class="card">
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-grid">
+            {% for field in form %}
+                {% with help=cheatsheet_map|get_item:field.name %}
+                <div style="{% if field.name in 'tactics,persuasion_principles,campaigns,reports,excluded_campaigns' %}grid-column: 1 / -1;{% endif %}">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if help %}
+                            <button type="button" class="help-btn"
+                                data-help-title="{{ help.label }} ({{ help.variable }})"
+                                data-help-def="{{ help.definition }}"
+                                data-help-vals="{{ help.valid_values }}"
+                                data-help-ex="{{ help.example }}"
+                                title="View variable definition &amp; examples">?</button>
+                        {% endif %}
+                    </label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="kpi-meta">{{ field.help_text }}</small>
+                    {% endif %}
+                    {{ field.errors }}
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+        <div class="actions-inline" style="margin-top: 1.25rem;">
+            <button type="submit" data-confirm="Save changes to this record?">{{ submit_label }}</button>
+            <a class="button secondary" href="{% url cancel_url_name %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% if cheatsheet_list %}
+<template id="cheatsheet-modal-content">
+    <p class="intro">Valid values, definitions, and examples from FREEZE CODING SCHEME V2.1 and DATASET SCHEMA V2.1:</p>
+    <table>
+        <thead><tr><th>Variable</th><th>Definition</th><th>Allowed Values &amp; Example</th></tr></thead>
+        <tbody>
+            {% for row in cheatsheet_list %}
+                <tr>
+                    <td><strong>{{ row.label }}</strong><br><code>{{ row.variable }}</code></td>
+                    <td>{{ row.definition }}</td>
+                    <td><div>{{ row.valid_values }}</div><small class="kpi-meta">Example: <code>{{ row.example }}</code></small></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</template>
+{% endif %}
+{% endblock %}

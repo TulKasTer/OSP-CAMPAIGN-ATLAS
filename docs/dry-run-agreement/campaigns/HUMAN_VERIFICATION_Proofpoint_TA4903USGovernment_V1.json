@@ -1,0 +1,102 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Proofpoint_TA4903USGovernment_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 09:49:59 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as 'OUT_OF_SCOPE' because the campaign more closely resembles a phishing campaign designed to steal credentials than a BEC fraud campaign. This restriction is clearly and explicitly stated in Excluded Rules #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report",
+            "Advisor": "Proofpoint",
+            "Case_Source_Type": "Illustrative case within aggregate report",
+            "Target": "Organizations located in the United States and occasionally globally, including small and medium-sized businesses (SMBs) across sectors such as construction, manufacturing, energy, finance, healthcare, food and beverage, and others",
+            "Hybrid_Classification": "Hybrid - Impersonation necessary",
+            "Channel_Transition": "None (single channel throughout)",
+            "Tactics": [
+                "Compromised legitimate account (ATO)",
+                "Adversary-in-the-middle (AiTM)",
+                "Typosquatting / lookalike domain",
+                "Fake reply-chain / thread hijacking",
+                "Other (QR codes in credential phishing)"
+            ],
+            "Roles": {
+                "Attacker": "TA4903",
+                "Impersonated_Role": "U.S. government entities (including the Department of Labor, Housing and Urban Development, Transportation, Commerce, Agriculture, and Small Business Administration), small and medium-sized businesses (SMBs), produce and manufacturing companies, and likely suppliers",
+                "Victim": "Entities in the U.S. and occasionally globally, as well as business partners and financial institutions of original credential phishing victims"
+            },
+            "Request": "Provide payment and banking details, update banking information, download bid documents, scan QR codes, and provide username and password credentials",
+            "Pretext": "Government bid proposal lures, confidential documents, ACH payments, and secure message lures, alerts stating the sender's organization suffered a cyberattack requiring urgent banking information updates, and invoicing or remittance themes",
+            "Persuasion": [
+                "Authority",
+                "Urgency"
+            ],
+            "Timing": "Not specified in report",
+            "Impact": "Stolen corporate credentials, infiltrated mailboxes, and follow-on business email compromise (BEC) activity such as invoice fraud or payroll redirect",
+            "Note_on_Ambiguity": "Not specified in report"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "OUT_OF_SCOPE",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data indicates that the campaign is classified as 'Hybrid - Impersonation necessary', but the campaign is actually classified as 'OUT_OF_SCOPE' because the campaign break the Excluded Rules #1 (The campaign involves credential phishing to carry out the fraud.).",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

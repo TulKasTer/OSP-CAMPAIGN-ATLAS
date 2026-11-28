@@ -1,0 +1,97 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_Proofpoint_SecurityBrief-JobThermedEmail_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 19:02:08 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The LLM detected the campaign as falling within the scope and decided to proceed with extracting the values, but it should have classified the campaign as 'OUT_OF_SCOPE' because the campaign more closely resembles a phishing campaign designed to steal victims' personal information than a BEC fraud campaign. This restriction is clearly and explicitly stated in Exclusion Rule #1 of the Coding Scheme V1."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report[cite: 21]",
+            "Advisor": "Proofpoint[cite: 21]",
+            "Case_Source_Type": "Illustrative case within aggregate report[cite: 21]",
+            "Target": "Businesses of all sizes and across industries[cite: 21]",
+            "Hybrid_Classification": "BEC Pure[cite: 21]",
+            "Channel_Transition": "None[cite: 21]",
+            "Tactics": [
+                "Other (Fake job postings using free email services such as Yahoo or Outlook)[cite: 21]"
+            ],
+            "Roles": {
+                "Attacker": "Business Email Compromise (BEC) threat actors[cite: 21]",
+                "Impersonated_Role": "Employer offering an employment opportunity[cite: 21], a government official, a legal representative, or a person in a dire situation[cite: 21]",
+                "Victim": "Email recipient[cite: 21]"
+            },
+            "Request": "Submit your Resume if you have an interest to our email[cite: 21], click on malicious links, download attachments, send personal data[cite: 21], or pay an upfront fee[cite: 21]",
+            "Pretext": "Fake job postings[cite: 21], such as fitting the requirements for an employment opportunity of Retail Buyer based at home[cite: 21], or a story for how they have received a large amount of money[cite: 21]",
+            "Persuasion": [
+                "Not specified in report[cite: 21]"
+            ],
+            "Timing": "Not specified in report[cite: 21]",
+            "Impact": "Steal personally identifiable information[cite: 21], recruit Money Mules to move funds around and obfuscate the fund origin[cite: 21], or advance-fee fraud (AFF) to steal money from victims[cite: 21]",
+            "Note_on_Ambiguity": "Not specified in report[cite: 21]"
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "The AI-extracted data classifies the campaign as 'BEC Pure', but the campaign involves phishing emails that impersonate a trusted entity, which is a common tactic in BEC attacks. Therefore, the classification may be considered 'OUT_OF_SCOPE' because the goal of the campaign is the victims' personal information stealing, which is not the primary objective of BEC attacks.",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

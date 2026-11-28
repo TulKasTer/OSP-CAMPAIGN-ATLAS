@@ -98,6 +98,15 @@
             "published_date": "Not specified",
             "retrieved_at_utc": "2026-10-25T09:52:59.564220+00:00",
             "sha256_hash": "7d1fe453237654d2edcf89b0dd6b8b4b2e633fc1d5d5cfbd7dad5f7c1604a0a2"
+        },
+        {
+            "url": "https://www.ic3.gov/PSA/2024/PSA240911",
+            "title": "Internet Crime Complaint Center (IC3) | Business Email Compromise: The $55 Billion Scam",
+            "publisher": "Not specified",
+            "author": "Not specified",
+            "published_date": "Not specified",
+            "retrieved_at_utc": "2026-11-03T14:11:02.362052+00:00",
+            "sha256_hash": "b08e92662e59811a4106683201d70ad09ff4001f879674835064392c54ba99bd"
         }
     ]
 }
