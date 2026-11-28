@@ -1,0 +1,168 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Set {{ double_set.set_id }}{% endblock %}
+{% block nav_agreement %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'agreement_dashboard' %}">&larr; Back to Agreement Dashboard</a>
+        <h1 style="margin-top: .35rem;">{{ double_set.set_id }} — {{ double_set.name }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Status: <span class="badge {% if double_set.status == 'complete' %}ok{% else %}info{% endif %}">{{ double_set.get_status_display }}</span> ·
+            Average Agreement Rate: <strong>{{ double_set.average_agreement_rate|default:"N/A" }}</strong> ·
+            Primary: {{ double_set.primary_coder|default:"—" }} ·
+            Secondary: {{ double_set.secondary_coder|default:"—" }} ·
+            Judge: {{ double_set.judge|default:"—" }}
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if can_unlock_secondary and double_set.status != 'complete' %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" name="action" value="unlock_secondary" class="warning"
+                    data-confirm="Unlock secondary coding on set {{ double_set.set_id }}? The Secondary Coder will need to re-code and re-submit.">
+                    Unlock Secondary Coding (Admin)
+                </button>
+            </form>
+        {% endif %}
+        {% if can_resolve_agreement and double_set.status != 'complete' %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" name="action" value="complete_set" class="success"
+                    {% if not all_items_secondary_locked or not double_set.secondary_submitted %}disabled title="Secondary Coder must finalize and submit all items first"{% endif %}
+                    data-confirm="Mark Double Coding Set {{ double_set.set_id }} as Complete? Complete sets cannot be edited unless reopened by an Admin.">
+                    Mark Set Complete (Lock Evidence)
+                </button>
+            </form>
+        {% endif %}
+        {% if double_set.status == 'complete' and can_reopen_completed_set %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" name="action" value="reopen_set" class="warning"
+                    data-confirm="Reopen Complete set {{ double_set.set_id }}?">
+                    Reopen Complete Set (Admin)
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+{% if not all_items_secondary_locked or not double_set.secondary_submitted %}
+    <div class="alert warning">
+        <strong>Waiting on Secondary Coder:</strong>
+        {% if pending_secondary_ids %}
+            Uncoded/unlocked items: {{ pending_secondary_ids|join:", " }}.
+        {% else %}
+            Secondary Coder must click "Finalize &amp; Submit Set Coding" before the set can be marked Complete.
+        {% endif %}
+    </div>
+{% endif %}
+
+{% if double_set.status == 'complete' %}
+    <div class="alert success">
+        <strong>Archived Complete Set:</strong> This double-coding set is preserved as permanent evidence and cannot be modified unless reopened by an Admin.
+    </div>
+{% endif %}
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Items in Double Coding Set</h2>
+    <div class="table-container">
+        {% if set_items %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Coder</th>
+                        <th>Secondary Lock</th>
+                        <th>Agreement Rate</th>
+                        <th>Discrepancies</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in set_items %}
+                        <tr>
+                            <td><span class="badge">{{ row.item_type }}</span></td>
+                            <td>{{ row.item_id }}</td>
+                            <td>{{ row.title }}</td>
+                            <td>
+                                <span class="badge {% if row.coder == 'Dual coded' %}ok{% endif %}">{{ row.coder }}</span>
+                                {% if row.table_disagreement %}
+                                    <span class="badge err">Table Disagreement</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ row.secondary_locked|yesno:"Locked,Open" }}</td>
+                            <td><strong>{{ row.agreement_rate }}</strong></td>
+                            <td>{{ row.mismatches_count }}</td>
+                            <td>
+                                <div class="actions-inline">
+                                    <a class="button" href="{% url 'agreement_diff_view' row.item_type row.item_id %}">Open Diff Engine</a>
+                                    {% if not row.secondary_locked and is_secondary_role %}
+                                        <a class="button secondary" href="{% url 'secondary_coding_item_review' row.item_type row.item_id %}">Code</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">No items attached to this set yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% if double_set.llm_summary_evidence %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>LLM Disagreement Analysis Evidence (Set Summary)</h2>
+        <pre class="evidence-box">{{ double_set.llm_summary_evidence }}</pre>
+    </section>
+{% endif %}
+
+<div class="two-col" style="margin-bottom: 0;">
+    <section class="card">
+        <h2>Judge &amp; Coders Discussion (Logged Evidence)</h2>
+        {% for c in set_comments %}
+            <div style="border-bottom: 1px solid #e2e8f0; padding: .55rem 0;">
+                <strong>{{ c.judge }}</strong> <span class="badge">{{ c.author_role|default:"Participant" }}</span>
+                <small class="kpi-meta">{{ c.created_at|date:"Y-m-d H:i" }}</small>
+                <p style="margin: .3rem 0 0;">{{ c.body }}</p>
+            </div>
+        {% empty %}
+            <p class="empty" style="padding: .75rem 0;">No set comments yet.</p>
+        {% endfor %}
+        {% if double_set.status != 'complete' or is_admin_role %}
+            <form method="post" style="margin-top: .85rem;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_set_comment">
+                <label for="set_comment_body">Add Discussion / Judge Note</label>
+                <textarea id="set_comment_body" name="comment_body" required></textarea>
+                <button type="submit" style="margin-top: .5rem;">Post Comment</button>
+            </form>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Evidence Audit Log (Set Scope)</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Summary</th></tr></thead>
+                <tbody>
+                    {% for log in audit_logs %}
+                        <tr>
+                            <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ log.actor_username }}</td>
+                            <td><span class="badge">{{ log.action }}</span></td>
+                            <td>{{ log.summary }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4" class="empty">No logs recorded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

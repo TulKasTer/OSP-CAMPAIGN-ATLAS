@@ -1,0 +1,73 @@
+{
+  "Report_ID": "HUMAN_VERIFICATION_PUBLISHER_REPORTNAME_VERSION",
+  "Verification_Details": {
+    "Verification_Status": "PENDING / COMPLETED / REJECTED",
+    "Verificated_by": "Name of the person who verified the data",
+    "Verification_Date": "YYYY-MM-DD HH:MM:SS UTC (24-hour format)"
+  },
+  "Agreement_Details": {
+    "Aggrement_Status": "PENDING / AGREED / DISAGREED",
+    "Aggrement_Score": 0.0,
+    "Aggrement_Comment": "Comment on the agreement or disagreement"
+  },
+  "Information": {
+    "AI_Extracted_data": {
+      "Report_Name": "",
+      "Report_Type": "",
+      "Period_Report": "",
+      "Report_year": "",
+      "Geographic_Scope": "",
+      "Advisor": "",
+      "Advisor_Type": "",
+      "Data_source": "",
+      "Incident_counts": 0,
+      "Financials_loss": "",
+      "Information_website": "",
+      "Note_on_Ambiguity": ""
+    },
+    "Human_Verification": {
+      "Report_Name": "",
+      "Report_Type": "",
+      "Period_Report": "",
+      "Report_year": "",
+      "Geographic_Scope": "",
+      "Advisor": "",
+      "Advisor_Type": "",
+      "Data_source": "",
+      "Incident_counts": 0,
+      "Financials_loss": "",
+      "Information_website": "",
+      "Note_on_Ambiguity": ""
+    }
+  },
+  "Information_Comparison": {
+    "Comparison_Results": {
+      "Report_Name": "MATCH / MISMATCH",
+      "Report_Type": "MATCH / MISMATCH",
+      "Period_Report": "MATCH / MISMATCH",
+      "Report_year": "MATCH / MISMATCH",
+      "Geographic_Scope": "MATCH / MISMATCH",
+      "Advisor": "MATCH / MISMATCH",
+      "Advisor_Type": "MATCH / MISMATCH",
+      "Data_source": "MATCH / MISMATCH",
+      "Incident_counts": "MATCH / MISMATCH",
+      "Financials_loss": "MATCH / MISMATCH",
+      "Information_website": "MATCH / MISMATCH",
+      "Note_on_Ambiguity": "MATCH / MISMATCH"
+    },
+    "Comparison_Comments": {
+      "Report_Name": "None / Comment on the comparison",
+      "Report_Type": "None / Comment on the comparison",
+      "Period_Report": "None / Comment on the comparison",
+      "Report_year": "None / Comment on the comparison",
+      "Geographic_Scope": "None / Comment on the comparison",
+      "Advisor": "None / Comment on the comparison",
+      "Advisor_Type": "None / Comment on the comparison",
+      "Data_source": "None / Comment on the comparison",
+      "Incident_counts": "None / Comment on the comparison",
+      "Financials_loss": "None / Comment on the comparison",
+      "Information_website": "None / Comment on the comparison",
+      "Note_on_Ambiguity": "None / Comment on the comparison"
+    }
+  }
+}

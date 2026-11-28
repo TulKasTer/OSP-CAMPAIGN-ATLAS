@@ -1,0 +1,172 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Diff Engine {{ item_id }}{% endblock %}
+{% block nav_agreement %}active{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        {% if parent_set %}
+            <a href="{% url 'agreement_set_detail' parent_set.set_id %}">&larr; Back to Set {{ parent_set.set_id }}</a>
+        {% else %}
+            <a href="{% url 'agreement_dashboard' %}">&larr; Back to Agreement Dashboard</a>
+        {% endif %}
+        <h1 style="margin-top: .35rem;">Diff Engine &amp; Agreement: {{ item_type|upper }} {{ item_id }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Current Provenance: <span class="badge {% if item.coder == 'Dual coded' %}ok{% else %}info{% endif %}">{{ item.coder }}</span> ·
+            Computed Agreement Rate: <strong>{{ diff.agreement_rate_str }}</strong> ({{ diff.matched_count }}/{{ diff.total_variables }} exact matches)
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if can_use_llm %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="run_llm_analysis">
+                <button type="submit" class="warning"
+                    {% if not secondary_ready %}disabled title="Secondary coder must submit and lock coding first"{% endif %}
+                    data-confirm="Run LLM disagreement analysis on {{ item_id }} and save it as permanent evidence?">
+                    Run LLM Disagreement Analysis (Attach Evidence)
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+{% if not secondary_ready %}
+    <div class="alert warning">
+        <strong>Waiting on Secondary Coder:</strong> The Secondary Coder has not finalized and locked their coding yet. Agreement (<code>Dual coded</code>) cannot be declared until secondary coding is locked.
+    </div>
+{% endif %}
+
+{% if diff.table_disagreement %}
+    <section class="alert error" style="margin-bottom: 1.25rem;">
+        <h2 style="margin-bottom: .35rem;">Table Classification Disagreement Detected</h2>
+        <p style="margin-top: 0;">
+            <strong>Primary Coder assigned table:</strong> <code>{{ diff.primary_table }}</code> vs
+            <strong>Secondary Coder proposed table:</strong> <code>{{ diff.secondary_table }}</code>.
+        </p>
+        {% if diff.proposed_exclusion %}
+            <p>
+                <strong>Proposed Exclusion Candidate:</strong> <code>{{ diff.proposed_exclusion.excluded_id|default:"Pending" }}</code> ·
+                <strong>Rule:</strong> {{ diff.proposed_exclusion.rule_triggered|default:"Rule #1" }}<br>
+                <strong>Reason:</strong> {{ diff.proposed_exclusion.exclusion_reason|default:"—" }}
+            </p>
+        {% endif %}
+        {% if can_resolve_agreement and parent_set.status != 'complete' %}
+            <form method="post" style="margin-top: .65rem;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="resolve_to_excluded">
+                <input type="hidden" name="exclude_rule" value="{{ diff.proposed_exclusion.rule_triggered|default:'Rule #1' }}">
+                <input type="hidden" name="exclude_reason" value="{{ diff.proposed_exclusion.exclusion_reason|default:'Agreed exclusion under double coding.' }}">
+                <button type="submit" class="danger"
+                    data-confirm="Agree to move Campaign {{ item_id }} into Excluded Campaigns with evaluator='Dual coded'?">
+                    Accept Exclusion &amp; Move to Excluded Campaigns (Dual coded)
+                </button>
+            </form>
+        {% endif %}
+    </section>
+{% endif %}
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Variable-by-Variable Diff Engine</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Primary Coder ({{ diff.primary_table }})</th>
+                        <th>Secondary Coder ({{ diff.secondary_table }})</th>
+                        <th>Diff Status</th>
+                        {% if can_resolve_agreement %}
+                            <th>Agreed Final Value</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in diff.comparisons %}
+                        <tr style="{% if not row.matched and diff.has_secondary_coding %}background:#fffbeb;{% endif %}">
+                            <td><strong>{{ row.label }}</strong><br><small><code>{{ row.variable }}</code></small></td>
+                            <td>{{ row.primary_display }}</td>
+                            <td>{{ row.secondary_display }}</td>
+                            <td>
+                                {% if not diff.has_secondary_coding %}
+                                    <span class="badge">Pending Secondary</span>
+                                {% elif row.matched %}
+                                    <span class="badge ok">Match (1.0)</span>
+                                {% else %}
+                                    <span class="badge err">Conflict ({{ row.similarity_score }})</span>
+                                {% endif %}
+                            </td>
+                            {% if can_resolve_agreement %}
+                                <td>
+                                    <input type="text" name="agree_{{ row.variable }}" value="{{ row.primary_input_value }}">
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if can_resolve_agreement and parent_set.status != 'complete' %}
+            <div class="actions-inline" style="margin-top: 1rem;">
+                <button type="submit" name="action" value="reach_agreement" class="success"
+                    {% if not secondary_ready %}disabled title="Secondary Coder must finalize coding first"{% endif %}
+                    data-confirm="Finalize agreement for {{ item_id }}? Provenance will become 'Dual coded' and the record will become immutable.">
+                    Record Agreement &amp; Set Provenance to "Dual coded"
+                </button>
+            </div>
+        {% endif %}
+    </form>
+</section>
+
+{% if item.llm_agreement_analysis %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Attached LLM Disagreement Analysis Evidence</h2>
+        <pre class="evidence-box">{{ item.llm_agreement_analysis }}</pre>
+    </section>
+{% endif %}
+
+<div class="two-col" style="margin-bottom: 0;">
+    <section class="card">
+        <h2>Judge &amp; Coders Conversation Log</h2>
+        {% for c in comments %}
+            <div style="border-bottom: 1px solid #e2e8f0; padding: .55rem 0;">
+                <strong>{{ c.judge }}</strong> <span class="badge">{{ c.author_role|default:"Participant" }}</span>
+                <small class="kpi-meta">{{ c.created_at|date:"Y-m-d H:i" }}</small>
+                <p style="margin: .3rem 0 0;">{{ c.body }}</p>
+            </div>
+        {% empty %}
+            <p class="empty" style="padding: .75rem 0;">No conflict comments or judge feedback yet.</p>
+        {% endfor %}
+        <form method="post" style="margin-top: .85rem;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_comment">
+            <label for="comment_body">Add Judge Feedback / Coder Discussion</label>
+            <textarea id="comment_body" name="comment_body" required placeholder="Explain conflict resolution, table disagreement, or cite source evidence..."></textarea>
+            <button type="submit" style="margin-top: .5rem;">Post Comment &amp; Log Evidence</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Agreement Evidence Audit Trail</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Summary</th></tr></thead>
+                <tbody>
+                    {% for log in audit_logs %}
+                        <tr>
+                            <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ log.actor_username }} ({{ log.actor_role }})</td>
+                            <td><span class="badge">{{ log.action }}</span></td>
+                            <td>{{ log.summary }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4" class="empty">No evidence events logged yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+<div class="table-container" style="margin-bottom: 1rem;">
+    {% if reports %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Report ID</th>
+                    <th>Report Name</th>
+                    {% if not blind_restricted %}
+                        <th>Year</th>
+                        <th>Publisher</th>
+                        <th>Scope</th>
+                        <th>Incident Counts</th>
+                        <th>Financial Loss</th>
+                    {% else %}
+                        <th>Source</th>
+                    {% endif %}
+                    <th>Coder / Agreement</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                    <tr>
+                        <td>
+                            {% if blind_restricted %}
+                                <strong>{{ report.report_id }}</strong>
+                            {% else %}
+                                <a href="{% url 'report_detail' report.report_id %}">{{ report.report_id }}</a>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ report.report_name }} ({{ report.report_year }})
+                            {% if blind_restricted %}
+                                <div class="kpi-meta"><em>Analytical variables hidden until Double Coding Sets are Complete.</em></div>
+                            {% endif %}
+                        </td>
+                        {% if not blind_restricted %}
+                            <td>{{ report.report_year }}</td>
+                            <td>{{ report.publisher }}</td>
+                            <td>{{ report.geographic_scope }}</td>
+                            <td>{{ report.incident_counts }}</td>
+                            <td>{{ report.financial_loss }}</td>
+                        {% else %}
+                            <td>
+                                {% if report.information_website %}
+                                    <a href="{{ report.information_website }}" target="_blank" rel="noopener">Source URL</a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                        <td>
+                            <span class="badge {% if report.coder == 'Dual coded' %}ok{% elif report.coder == 'Human verified' %}info{% endif %}">{{ report.coder }}</span><br>
+                            <small>Agreement: {{ report.agreement_rate|default:"N/A" }}</small>
+                        </td>
+                        <td>
+                            <div class="actions-inline">
+                                {% if not blind_restricted %}
+                                    <a href="{% url 'report_detail' report.report_id %}">Detail</a>
+                                    {% if report.information_website %}
+                                        <a href="{{ report.information_website }}" target="_blank" rel="noopener">Source</a>
+                                    {% endif %}
+                                {% endif %}
+                                {% if can_edit_records %}
+                                    {% if report.coder == 'Dual coded' and not report.admin_unlocked %}
+                                        <span class="badge ok">Immutable (Dual coded)</span>
+                                    {% else %}
+                                        <a href="{% url 'edit_report' report.report_id %}">Edit</a>
+                                        <form method="post" action="{% url 'delete_report' report.report_id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="danger" style="padding:.25rem .5rem; font-size:.8rem;" data-confirm="Delete report {{ report.report_id }}?">Delete</button>
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+                                {% if is_secondary_role and report.secondary_coder_user_id == user.id and not report.secondary_coding_locked %}
+                                    <a class="button" style="padding:.25rem .55rem; font-size:.8rem;" href="{% url 'secondary_coding_item_review' 'report' report.report_id %}">Code</a>
+                                {% elif is_secondary_role and report.secondary_coder_user_id == user.id and report.secondary_coding_locked %}
+                                    <span class="badge ok">Secondary Locked</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No reports match your filters.</p>
+    {% endif %}
+</div>
+
+{% include "myapp/partials/pagination.html" %}
+
+{% if not blind_restricted %}
+<section class="card" style="margin-top: 1.5rem;">
+    <div class="toolbar" style="margin-top: 0;">
+        <div>
+            <h2 style="margin-bottom: .2rem;">Reports Table Patterns &amp; Charts</h2>
+            <p class="intro" style="margin: 0;">Statistical breakdown across {{ report_patterns.total }} aggregate report(s).</p>
+        </div>
+        <div class="actions-inline">
+            <a class="button secondary" href="{% url 'download_patterns' %}?scope=reports&amp;format=json">Download JSON</a>
+            <a class="button" href="{% url 'download_patterns' %}?scope=reports&amp;format=md">Download Summary (.md)</a>
+        </div>
+    </div>
+    <div class="three-col" style="margin-bottom: 0;">
+        {% include "myapp/partials/chart_card.html" with chart_title="Reports by Year" chart_series=report_patterns.report_year_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Geographic Scope" chart_series=report_patterns.geographic_scope_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Report Type" chart_series=report_patterns.report_type_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Data Source" chart_series=report_patterns.data_source_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Top Publishers" chart_series=report_patterns.top_publishers_chart %}
+        {% include "myapp/partials/chart_card.html" with chart_title="Coder Provenance" chart_series=report_patterns.coder_provenance_chart %}
+    </div>
+</section>
+{% endif %}

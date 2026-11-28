@@ -32,6 +32,7 @@ REPORTS_DATASET_SCHEMA_FILE = REPORTS_SCHEMAS_DIR / "reports-dataset-schema.json
 
 # Data paths
 DATA_DIR = ROOT_DIR / "data"
+DATASET_DIR = DATA_DIR / "dataset"
 RAW_DATA_DIR = DATA_DIR / "raw"
 RAW_CAMPAIGNS_DIR = RAW_DATA_DIR / "campaigns"
 RAW_REPORTS_DIR = RAW_DATA_DIR / "reports"
@@ -92,6 +93,17 @@ class LLMSettings:
     # Server & Provider
     host: str = field(default_factory=lambda: os.getenv("LLM_API_HOST", "0.0.0.0"))
     port: int = field(default_factory=lambda: _env_int("LLM_API_PORT", 5000))
+    app_version: str = field(default_factory=lambda: os.getenv("LLM_API_VERSION", "1.0.0"))
+    cors_origins: tuple[str, ...] = field(
+        default_factory=lambda: tuple(
+            origin.strip()
+            for origin in os.getenv(
+                "LLM_CORS_ORIGINS",
+                "http://localhost:8000,http://127.0.0.1:8000",
+            ).split(",")
+            if origin.strip()
+        )
+    )
     model: str = field(default_factory=lambda: os.getenv("LLM_MODEL") or "ollama/qwen3.5:9b")
     api_key: str | None = field(default_factory=lambda: os.getenv("LLM_API_KEY") or None)
     api_base: str | None = field(default_factory=lambda: os.getenv("LLM_API_BASE") or None)

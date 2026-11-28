@@ -17,6 +17,7 @@ from .routers import (
 
 def create_app() -> FastAPI:
     """Create and configure the OSP Campaign Atlas LLM FastAPI application."""
+    settings = get_settings()
     application = FastAPI(
         title="OSP Campaign Atlas — LLM Coding API",
         description=(
@@ -25,14 +26,14 @@ def create_app() -> FastAPI:
             "for the Organizational Spear Phishing (OSP) Campaign Atlas.\n\n"
             "**References:** FREEZE CODING SCHEME V2.1, DATASET SCHEMA V2.1, CODING ORDER V1.0, SCHEMA DOCS V1.0."
         ),
-        version="1.0.0",
+        version=settings.app_version,
         docs_url="/docs",
         redoc_url="/redoc",
     )
 
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=list(settings.cors_origins) or ["*"],
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -53,10 +54,9 @@ app = create_app()
 if __name__ == "__main__":
     import uvicorn
 
-    settings = get_settings()
+    runtime_settings = get_settings()
     uvicorn.run(
-        "src.llm_api.app.main:app",
-        host=settings.host,
-        port=settings.port,
-        reload=False,
+        app,
+        host=runtime_settings.host,
+        port=runtime_settings.port,
     )

@@ -1,0 +1,225 @@
+{% extends "myapp/base.html" %}
+{% block title %}OSP Campaign Atlas | Agreement &amp; Double Coding Dashboard{% endblock %}
+{% block nav_agreement %}active{% endblock %}
+
+{% block extra_styles %}
+.form-grid { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.checklist-panel {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: .5rem;
+    padding: .75rem;
+}
+.checklist-scroll {
+    max-height: 13rem;
+    overflow-y: auto;
+    margin-top: .5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+.checklist-scroll label {
+    align-items: center;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: .3rem;
+    display: flex;
+    font-size: .84rem;
+    font-weight: 500;
+    gap: .45rem;
+    margin: 0;
+    padding: .35rem .55rem;
+}
+.checklist-scroll input[type="checkbox"] { width: auto; }
+.checklist-scroll ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <h1>Agreement &amp; Double Coding Dashboard</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Track double-coding sets, assigned user tasks, inter-rater Agreement Rates, Judge feedback, and consensus evidence.
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if is_secondary_role or is_admin_role %}
+            <a class="button secondary" href="{% url 'secondary_coding_campaigns' %}">Secondary Coding Workspace</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="kpi-grid">
+    <div class="card">
+        <div class="kpi-label">Double Coding Sets</div>
+        <div class="kpi-value">{{ double_sets|length }}</div>
+        <div class="kpi-meta">Visible to your workflow role</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Average Agreement Rate</div>
+        <div class="kpi-value">{{ overall_avg_rate }}</div>
+        <div class="kpi-meta">Across computed sets</div>
+    </div>
+    <div class="card">
+        <div class="kpi-label">Agreement Audit Events</div>
+        <div class="kpi-value">{{ recent_audit_logs|length }}</div>
+        <div class="kpi-meta">Agreement workflow evidence logs</div>
+    </div>
+</section>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+    <h2>Your Agreement Tasks &amp; Sets</h2>
+    <div class="table-container">
+        {% if user_tasks %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Set ID</th>
+                        <th>Set Name</th>
+                        <th>Your Task</th>
+                        <th>Participants (P / S / J)</th>
+                        <th>Status</th>
+                        <th>Agreement Rate</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in user_tasks %}
+                        {% with ds=task.set %}
+                        <tr>
+                            <td><a href="{% url 'agreement_set_detail' ds.set_id %}">{{ ds.set_id }}</a></td>
+                            <td><strong>{{ ds.name }}</strong><br><small>{{ task.item_count }} item(s)</small></td>
+                            <td>{{ task.task_label }}</td>
+                            <td>
+                                P: {{ ds.primary_coder|default:"—" }}<br>
+                                S: {{ ds.secondary_coder|default:"—" }}<br>
+                                J: {{ ds.judge|default:"—" }}
+                            </td>
+                            <td>
+                                <span class="badge {% if ds.status == 'complete' %}ok{% elif ds.status == 'judge_review' %}warn{% else %}info{% endif %}">
+                                    {{ ds.get_status_display }}
+                                </span>
+                            </td>
+                            <td><strong>{{ ds.average_agreement_rate|default:"N/A" }}</strong></td>
+                            <td>
+                                <div class="actions-inline">
+                                    <a class="button" href="{% url 'agreement_set_detail' ds.set_id %}">Open Set / Diffs</a>
+                                    {% if can_manage_double_sets %}
+                                        {% if ds.status != 'complete' or is_admin_role %}
+                                            <a class="button secondary" href="{% url 'agreement_set_edit' ds.set_id %}">Edit</a>
+                                            <form method="post" action="{% url 'agreement_set_delete' ds.set_id %}" style="display:inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="danger" data-confirm="Delete Double Coding Set {{ ds.set_id }} ({{ ds.name }})?">Delete</button>
+                                            </form>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">No double coding sets created yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% if can_manage_double_sets %}
+    <section class="card" style="margin-bottom: 1.25rem;">
+        <h2>Create New Double Coding Set (Primary Coder / Admin)</h2>
+        <p class="intro">A user cannot be assigned more than one role (Primary, Secondary, or Judge) in the same set.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if set_form.non_field_errors %}
+                <div class="alert error">{{ set_form.non_field_errors }}</div>
+            {% endif %}
+            <div class="form-grid" style="margin-bottom: 1rem;">
+                <div>
+                    <label for="{{ set_form.set_id.id_for_label }}">{{ set_form.set_id.label }}</label>
+                    {{ set_form.set_id }} {{ set_form.set_id.errors }}
+                </div>
+                <div>
+                    <label for="{{ set_form.name.id_for_label }}">{{ set_form.name.label }}</label>
+                    {{ set_form.name }} {{ set_form.name.errors }}
+                </div>
+                <div>
+                    <label for="{{ set_form.primary_coder.id_for_label }}">{{ set_form.primary_coder.label }}</label>
+                    {{ set_form.primary_coder }} {{ set_form.primary_coder.errors }}
+                </div>
+                <div>
+                    <label for="{{ set_form.secondary_coder.id_for_label }}">{{ set_form.secondary_coder.label }}</label>
+                    {{ set_form.secondary_coder }} {{ set_form.secondary_coder.errors }}
+                </div>
+                <div>
+                    <label for="{{ set_form.judge.id_for_label }}">{{ set_form.judge.label }}</label>
+                    {{ set_form.judge }} {{ set_form.judge.errors }}
+                </div>
+                <div>
+                    <label for="{{ set_form.description.id_for_label }}">{{ set_form.description.label }}</label>
+                    {{ set_form.description }} {{ set_form.description.errors }}
+                </div>
+            </div>
+
+            <div class="three-col">
+                <div class="checklist-panel">
+                    <strong>Select Campaigns</strong>
+                    <input type="search" class="checklist-search" data-target="list-campaigns" placeholder="Filter campaigns by ID or name..." style="margin-top:.4rem;">
+                    <div id="list-campaigns" class="checklist-scroll">{{ set_form.campaigns }}</div>
+                </div>
+                <div class="checklist-panel">
+                    <strong>Select Reports</strong>
+                    <input type="search" class="checklist-search" data-target="list-reports" placeholder="Filter reports by ID or name..." style="margin-top:.4rem;">
+                    <div id="list-reports" class="checklist-scroll">{{ set_form.reports }}</div>
+                </div>
+                <div class="checklist-panel">
+                    <strong>Select Excluded Campaigns</strong>
+                    <input type="search" class="checklist-search" data-target="list-excluded" placeholder="Filter exclusions by ID or name..." style="margin-top:.4rem;">
+                    <div id="list-excluded" class="checklist-scroll">{{ set_form.excluded_campaigns }}</div>
+                </div>
+            </div>
+
+            <button type="submit" data-confirm="Create and assign this Double Coding Set?">Create &amp; Assign Double Coding Set</button>
+        </form>
+    </section>
+{% endif %}
+
+{% if recent_audit_logs %}
+    <section class="card">
+        <h2>Agreement Evidence Logs</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Target</th><th>Summary</th></tr></thead>
+                <tbody>
+                    {% for log in recent_audit_logs %}
+                        <tr>
+                            <td>{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+                            <td><span class="badge">{{ log.action }}</span></td>
+                            <td>{{ log.actor_username }} ({{ log.actor_role }})</td>
+                            <td>{{ log.target_type }}:{{ log.target_id }}</td>
+                            <td>{{ log.summary }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.querySelectorAll(".checklist-search").forEach((inp) => {
+    inp.addEventListener("input", function() {
+        const container = document.getElementById(inp.getAttribute("data-target"));
+        if (!container) return;
+        const term = (inp.value || "").toLowerCase();
+        container.querySelectorAll("label").forEach((lbl) => {
+            const match = lbl.textContent.toLowerCase().includes(term);
+            lbl.style.display = match ? "flex" : "none";
+        });
+    });
+});
+</script>
+{% endblock %}

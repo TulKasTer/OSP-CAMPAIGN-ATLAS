@@ -1,0 +1,92 @@
+{% extends "myapp/base.html" %}
+{% block title %}Campaign Atlas | {{ report.report_id }}{% endblock %}
+{% block nav_reports %}active{% endblock %}
+
+{% block extra_styles %}
+.dl-grid {
+    display: grid;
+    gap: .85rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin: 0;
+}
+.dl-grid dt { color: #475569; font-size: .85rem; font-weight: 600; }
+.dl-grid dd { margin: .2rem 0 0; word-break: break-word; }
+.wide { grid-column: 1 / -1; }
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url 'reports' %}">&larr; Back to Reports</a>
+        <h1 style="margin-top: .35rem;">{{ report.report_name }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            <strong>Report ID:</strong> {{ report.report_id }} ·
+            <span class="badge {% if report.coder == 'Dual coded' %}ok{% elif report.coder == 'Human verified' %}info{% endif %}">{{ report.coder }}</span>
+            {% if is_immutable %}
+                <span class="badge warn">Immutable (Dual coded)</span>
+            {% elif report.coder == 'Dual coded' and report.admin_unlocked %}
+                <span class="badge err">Admin Unlocked</span>
+            {% endif %}
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if can_unlock_dual_coded and report.coder == 'Dual coded' %}
+            <form method="post" action="{% url 'toggle_record_admin_lock' 'report' report.report_id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="warning" data-confirm="Toggle Admin immutability lock on Dual coded report {{ report.report_id }}?">
+                    {% if report.admin_unlocked %}Re-lock Record (Immutable){% else %}Unlock for Admin Edit{% endif %}
+                </button>
+            </form>
+        {% endif %}
+        {% if can_edit_records and not is_immutable %}
+            <a class="button" href="{% url 'edit_report' report.report_id %}">Edit Report</a>
+        {% endif %}
+        {% if can_participate_agreement and report.coding_status in 'double,complete,judged' %}
+            <a class="button secondary" href="{% url 'agreement_diff_view' 'report' report.report_id %}">Open Diff Engine</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="card" style="margin-bottom: 1rem;">
+    <h2>Report Details</h2>
+    <dl class="dl-grid">
+        <div><dt>Report type</dt><dd>{{ report.report_type }}</dd></div>
+        <div><dt>Period</dt><dd>{{ report.period_report }}</dd></div>
+        <div><dt>Year</dt><dd>{{ report.report_year }}</dd></div>
+        <div><dt>Geographic scope</dt><dd>{{ report.geographic_scope }}</dd></div>
+        <div><dt>Publisher</dt><dd>{{ report.publisher }} ({{ report.publisher_type }})</dd></div>
+        <div><dt>Data source</dt><dd>{{ report.data_source }}</dd></div>
+        <div class="wide"><dt>Incident counts</dt><dd>{{ report.incident_counts }}</dd></div>
+        <div class="wide"><dt>Financial loss</dt><dd>{{ report.financial_loss }}</dd></div>
+        <div class="wide"><dt>Source URL</dt><dd><a href="{{ report.information_website }}" target="_blank" rel="noopener">{{ report.information_website }}</a></dd></div>
+        <div><dt>Coding date</dt><dd>{{ report.coding_date }}</dd></div>
+        <div><dt>Coder</dt><dd>{{ report.coder }}</dd></div>
+        <div><dt>Agreement rate</dt><dd>{{ report.agreement_rate|default:"N/A" }}</dd></div>
+        <div><dt>License</dt><dd>{{ report.license }}</dd></div>
+        <div class="wide"><dt>Notes on ambiguity</dt><dd>{{ report.note_on_ambiguity|default:"None" }}</dd></div>
+    </dl>
+    {% if report.llm_agreement_analysis %}
+        <h3 style="margin-top: 1.25rem;">Attached LLM Disagreement Analysis Evidence</h3>
+        <pre class="evidence-box">{{ report.llm_agreement_analysis }}</pre>
+    {% endif %}
+</section>
+
+{% if audit_logs %}
+    <section class="card">
+        <h2>Evidence Audit History</h2>
+        <table>
+            <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Summary</th></tr></thead>
+            <tbody>
+                {% for log in audit_logs %}
+                    <tr>
+                        <td>{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+                        <td><span class="badge">{{ log.action }}</span></td>
+                        <td>{{ log.actor_username }} ({{ log.actor_role }})</td>
+                        <td>{{ log.summary }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endif %}
+{% endblock %}

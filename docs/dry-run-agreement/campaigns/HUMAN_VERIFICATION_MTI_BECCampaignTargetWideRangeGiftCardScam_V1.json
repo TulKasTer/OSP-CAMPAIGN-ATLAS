@@ -1,0 +1,100 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_MTI_BECCampaignTargetWideRangeGiftCardScam_V1",
+    "Verification_Details": {
+        "Verification_Status": "REJECTED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 10:49:12 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "DISAGREED",
+        "Aggrement_Score": 0,
+        "Aggrement_Comment": "The AI-extracted data was fully rejected because the information provided in the report is not based on real-life cases, but rather on hypothetical scenarios. The extracted data does not accurately represent the actual campaign details, and therefore, it cannot be verified or agreed upon."
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Campaign_name": "Not specified in report",
+            "Advisor": "Microsoft Threat Intelligence",
+            "Case_Source_Type": "Standalone campaign report",
+            "Target": "Organizations in the consumer goods, process manufacturing and agriculture, real estate, discrete manufacturing, professional services sectors, and K-12 education institutions",
+            "Hybrid_Classification": "BEC Pure",
+            "Channel_Transition": "None",
+            "Tactics": [
+                "Typosquatting / lookalike domain",
+                "Fake reply-chain / thread hijacking",
+                "Spoofed sender display name"
+            ],
+            "Roles": {
+                "Attacker": "Not specified in report",
+                "Impersonated_Role": "Executive, Teacher at a K-12 institution",
+                "Victim": "Employee who worked with the impersonated executive, Unspecified recipient in education sector"
+            },
+            "Request": "Purchase a physical gift card (such as an iTunes gift card)",
+            "Pretext": "Started with a vague request like 'I need you to do a task for me' or 'Let me know if youâ€™re available', followed by claims of being sick with the flu, unable to leave the house, and needing a gift card for a nephew's birthday",
+            "Persuasion": [
+                "Authority",
+                "Urgency"
+            ],
+            "Timing": "Not specified in report",
+            "Impact": "Gift card theft, where codes are redeemed and converted to cryptocurrency or foreign currencies, then transferred to untraceable attacker-owned accounts",
+            "Note_on_Ambiguity": "The report opens with a hypothetical executive assistant (EA) scenario for illustrative purposes, which could be confused with the actual campaign data. The extracted data relies only on the specific campaign artifacts provided later in the report (e.g., the K-12 teacher and the executive named 'Steve')."
+        },
+        "Human_Verification": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "",
+            "Target": "",
+            "Hybrid_Classification": "",
+            "Channel_Transition": "",
+            "Tactics": [
+                ""
+            ],
+            "Roles": {
+                "Attacker": "",
+                "Impersonated_Role": "",
+                "Victim": ""
+            },
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": [
+                ""
+            ],
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Campaign_name": "MISMATCH",
+            "Advisor": "MISMATCH",
+            "Case_Source_Type": "MISMATCH",
+            "Target": "MISMATCH",
+            "Hybrid_Classification": "MISMATCH",
+            "Channel_Transition": "MISMATCH",
+            "Tactics": "MISMATCH",
+            "Roles": "MISMATCH",
+            "Request": "MISMATCH",
+            "Pretext": "MISMATCH",
+            "Persuasion": "MISMATCH",
+            "Timing": "MISMATCH",
+            "Impact": "MISMATCH",
+            "Note_on_Ambiguity": "MISMATCH"
+        },
+        "Comparison_Comments": {
+            "Campaign_name": "",
+            "Advisor": "",
+            "Case_Source_Type": "The AI-extracted data indicates that the source is a standalone campaign report, but the campaign is not based in real-life cases, so the source type is not applicable.",
+            "Target": "",
+            "Hybrid_Classification": "",
+            "Channel_Transition": "",
+            "Tactics": "",
+            "Roles": "",
+            "Request": "",
+            "Pretext": "",
+            "Persuasion": "",
+            "Timing": "",
+            "Impact": "",
+            "Note_on_Ambiguity": ""
+        }
+    }
+}

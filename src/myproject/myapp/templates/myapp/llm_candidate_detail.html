@@ -1,0 +1,92 @@
+{% extends "myapp/base.html" %}
+{% load atlas_extras %}
+{% block title %}OSP Campaign Atlas | Verify LLM Candidate {{ item_id }}{% endblock %}
+{% block nav_llm %}active{% endblock %}
+
+{% block extra_styles %}
+.form-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div>
+        <a href="{% url back_url_name %}">&larr; Back to Candidate List</a>
+        <h1 style="margin-top: .35rem;">Verify Candidate: {{ item_id }}</h1>
+        <p class="intro" style="margin-bottom: 0;">
+            Current Provenance: <span class="badge warn">{{ item.coder }}</span> ·
+            Status: <span class="badge pending">{{ item.get_verification_status_display }}</span>
+        </p>
+    </div>
+    <div class="actions-inline">
+        {% if cheatsheet_list %}
+            <button type="button" class="secondary" data-open-cheatsheet="1">Coding Cheatsheet</button>
+        {% endif %}
+        <form method="post" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="decision" value="approve">
+            <button type="submit" class="success" data-confirm="Approve candidate {{ item_id }} as 'Human verified' and promote it to the main table?">
+                Quick Approve (&rarr; Human verified)
+            </button>
+        </form>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Edit &amp; Verify Proposed Coding</h2>
+    <p class="intro">Review or edit the proposed variables below. Approving updates provenance to <code>"Human verified"</code> and moves this record into the verified dataset table.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for field in form %}
+                {% with help=cheatsheet_map|get_item:field.name %}
+                <div style="{% if field.name in 'tactics,persuasion_principles' %}grid-column: 1 / -1;{% endif %}">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if help %}
+                            <button type="button" class="help-btn"
+                                data-help-title="{{ help.label }} ({{ help.variable }})"
+                                data-help-def="{{ help.definition }}"
+                                data-help-vals="{{ help.valid_values }}"
+                                data-help-ex="{{ help.example }}">?</button>
+                        {% endif %}
+                    </label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+        <div class="actions-inline" style="margin-top: 1.25rem;">
+            <button type="submit" name="decision" value="edit_approve" class="success" data-confirm="Save edits, mark {{ item_id }} as 'Human verified', and promote to main dataset?">
+                Save Edits &amp; Approve (Human verified)
+            </button>
+            <button type="submit" name="decision" value="reject" class="danger" data-confirm="Permanently reject candidate {{ item_id }}?">
+                Reject Candidate
+            </button>
+            <a class="button secondary" href="{% url back_url_name %}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+{% if cheatsheet_list %}
+<template id="cheatsheet-modal-content">
+    <p class="intro">Valid values, definitions, and examples:</p>
+    <table>
+        <thead><tr><th>Variable</th><th>Definition</th><th>Allowed Values &amp; Example</th></tr></thead>
+        <tbody>
+            {% for row in cheatsheet_list %}
+                <tr>
+                    <td><strong>{{ row.label }}</strong><br><code>{{ row.variable }}</code></td>
+                    <td>{{ row.definition }}</td>
+                    <td><div>{{ row.valid_values }}</div><small class="kpi-meta">Example: <code>{{ row.example }}</code></small></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</template>
+{% endif %}
+{% endblock %}

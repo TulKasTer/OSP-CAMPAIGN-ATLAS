@@ -1,0 +1,73 @@
+{
+    "Report_ID": "HUMAN_VERIFICATION_FBI-IC3_ICR2023_V1",
+    "Verification_Details": {
+        "Verification_Status": "COMPLETED",
+        "Verificated_by": "Jesús Felipe Bastidas Valenzuela",
+        "Verification_Date": "2026-09-14 07:06:29 UTC (24-hour format)"
+    },
+    "Agreement_Details": {
+        "Aggrement_Status": "AGREED",
+        "Aggrement_Score": 1.0,
+        "Aggrement_Comment": "Comment on the agreement or disagreement"
+    },
+    "Information": {
+        "AI_Extracted_data": {
+            "Report_Name": "2023 Internet Crime Report",
+            "Report_Type": "Annual",
+            "Period_Report": "Annual",
+            "Report_year": "2023",
+            "Geographic_Scope": "Global",
+            "Advisor": "FBI IC3",
+            "Advisor_Type": "Government",
+            "Data_source": "Self-reported victims",
+            "Incident_counts": 21489,
+            "Financials_loss": "USD $2,946,830,270",
+            "Information_website": "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf",
+            "Note_on_Ambiguity": "The report explicitly breaks down the overall macro statistics for Business Email Compromise (BEC) with 21,489 incidents[cite: 5] and $2,946,830,270 in losses[cite: 5]. While the narrative sections mention that BEC schemes historically involve the targeting of the real estate sector, the overall quantitative figures for BEC and Real Estate are separated in the final macro statistics tables without overlapping[cite: 5]."
+        },
+        "Human_Verification": {
+            "Report_Name": "2023 Internet Crime Report",
+            "Report_Type": "Annual",
+            "Period_Report": "Annual",
+            "Report_year": "2023",
+            "Geographic_Scope": "Global",
+            "Advisor": "FBI IC3",
+            "Advisor_Type": "Government",
+            "Data_source": "Self-reported victims",
+            "Incident_counts": 21489,
+            "Financials_loss": "USD $2,946,830,270",
+            "Information_website": "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf",
+            "Note_on_Ambiguity": "The report explicitly breaks down the overall macro statistics for Business Email Compromise (BEC) with 21,489 incidents[cite: 5] and $2,946,830,270 in losses[cite: 5]. While the narrative sections mention that BEC schemes historically involve the targeting of the real estate sector, the overall quantitative figures for BEC and Real Estate are separated in the final macro statistics tables without overlapping[cite: 5]."
+        }
+    },
+    "Information_Comparison": {
+        "Comparison_Results": {
+            "Report_Name": "MATCH",
+            "Report_Type": "MATCH",
+            "Period_Report": "MATCH",
+            "Report_year": "MATCH",
+            "Geographic_Scope": "MATCH",
+            "Advisor": "MATCH",
+            "Advisor_Type": "MATCH",
+            "Data_source": "MATCH",
+            "Incident_counts": "MATCH",
+            "Financials_loss": "MATCH",
+            "Information_website": "MATCH",
+            "Note_on_Ambiguity": "MATCH"
+        },
+        "Comparison_Comments": {
+            "Report_Name": "None",
+            "Report_Type": "None",
+            "Period_Report": "None",
+            "Report_year": "None",
+            "Geographic_Scope": "None",
+            "Advisor": "None",
+            "Advisor_Type": "None",
+            "Data_source": "None",
+            "Incident_counts": "None",
+            "Financials_loss": "None",
+            "Information_website": "None",
+            "Note_on_Ambiguity": "None"
+        }
+    }
+}

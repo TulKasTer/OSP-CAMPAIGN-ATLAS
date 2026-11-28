@@ -1,0 +1,97 @@
+{
+  "Report_ID": "HUMAN_VERIFICATION_PUBLISHER_CAMPAIGNNAME_VERSION",
+  "Verification_Details": {
+    "Verification_Status": "PENDING / COMPLETED / REJECTED",
+    "Verificated_by": "Name of the person who verified the data",
+    "Verification_Date": "YYYY-MM-DD HH:MM:SS UTC (24-hour format)"
+  },
+  "Agreement_Details": {
+    "Aggrement_Status": "PENDING / AGREED / DISAGREED",
+    "Aggrement_Score": 0.0,
+    "Aggrement_Comment": "Comment on the agreement or disagreement"
+  },
+  "Information": {
+    "AI_Extracted_data": {
+      "Campaign_name": "",
+      "Advisor": "",
+      "Case_Source_Type": "",
+      "Target": "",
+      "Hybrid_Classification": "",
+      "Channel_Transition": "",
+      "Tactics": [
+        ""
+      ],
+      "Roles": {
+        "Attacker": "",
+        "Impersonated_Role": "",
+        "Victim": ""
+      },
+      "Request": "",
+      "Pretext": "",
+      "Persuasion": [
+        ""
+      ],
+      "Timing": "",
+      "Impact": "",
+      "Note_on_Ambiguity": ""
+    },
+    "Human_Verification": {
+      "Campaign_name": "",
+      "Advisor": "",
+      "Case_Source_Type": "",
+      "Target": "",
+      "Hybrid_Classification": "",
+      "Channel_Transition": "",
+      "Tactics": [
+        ""
+      ],
+      "Roles": {
+        "Attacker": "",
+        "Impersonated_Role": "",
+        "Victim": ""
+      },
+      "Request": "",
+      "Pretext": "",
+      "Persuasion": [
+        ""
+      ],
+      "Timing": "",
+      "Impact": "",
+      "Note_on_Ambiguity": ""
+    }
+  },
+  "Information_Comparison": {
+    "Comparison_Results": {
+      "Campaign_name": "MATCH / MISMATCH",
+      "Advisor": "MATCH / MISMATCH",
+      "Case_Source_Type": "MATCH / MISMATCH",
+      "Target": "MATCH / MISMATCH",
+      "Hybrid_Classification": "MATCH / MISMATCH",
+      "Channel_Transition": "MATCH / MISMATCH",
+      "Tactics": "MATCH / MISMATCH",
+      "Roles": "MATCH / MISMATCH",
+      "Request": "MATCH / MISMATCH",
+      "Pretext": "MATCH / MISMATCH",
+      "Persuasion": "MATCH / MISMATCH",
+      "Timing": "MATCH / MISMATCH",
+      "Impact": "MATCH / MISMATCH",
+      "Note_on_Ambiguity": "MATCH / MISMATCH"
+    },
+    "Comparison_Comments": {
+      "Campaign_name": "None / Comment on the comparison",
+      "Advisor": "None / Comment on the comparison",
+      "Case_Source_Type": "None / Comment on the comparison",
+      "Target": "None / Comment on the comparison",
+      "Hybrid_Classification": "None / Comment on the comparison",
+      "Channel_Transition": "None / Comment on the comparison",
+      "Tactics": "None / Comment on the comparison",
+      "Roles": "None / Comment on the comparison",
+      "Request": "None / Comment on the comparison",
+      "Pretext": "None / Comment on the comparison",
+      "Persuasion": "None / Comment on the comparison",
+      "Timing": "None / Comment on the comparison",
+      "Impact": "None / Comment on the comparison",
+      "Note_on_Ambiguity": "None / Comment on the comparison"
+    }
+  }
+}

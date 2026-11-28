@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 from ..config import (
+    DATASET_DIR,
     EXCLUSION_LOG_FILE,
     INTERIM_HUMAN_CODED_DIR,
     INTERIM_LLM_CAMPAIGNS_DIR,
@@ -30,67 +31,73 @@ class AtlasStorageService:
     """Manages reading/writing JSON files in `data/interim/llm-coded`, `data/raw`, and `logs`."""
 
     @staticmethod
-    def next_campaign_id() -> str:
-        """Generate the next sequential CMP-XXXX identifier across interim datasets."""
+    def _next_sequential_id(
+        *,
+        prefix: str,
+        pattern: str,
+        root_key: str,
+        id_key: str,
+        candidate_files: list[Path],
+    ) -> str:
         max_num = 0
-        candidate_files = [
-            INTERIM_HUMAN_CODED_DIR / "campaigns" / "campaigns-dataset.json",
-            INTERIM_LLM_CAMPAIGNS_DIR / "campaigns-dataset.json",
-        ]
+        regex = re.compile(pattern)
         for file_path in candidate_files:
-            if file_path.is_file():
-                try:
-                    data = json.loads(file_path.read_text(encoding="utf-8"))
-                    for item in data.get("campaigns", []):
-                        cid = str(item.get("campaign_id", ""))
-                        match = re.search(r"CMP-(\d+)", cid)
-                        if match:
-                            max_num = max(max_num, int(match.group(1)))
-                except (OSError, ValueError, json.JSONDecodeError):
-                    continue
-        return f"CMP-{max_num + 1:04d}"
+            if not file_path.is_file():
+                continue
+            try:
+                data = json.loads(file_path.read_text(encoding="utf-8"))
+                for item in data.get(root_key, []):
+                    match = regex.search(str(item.get(id_key, "")))
+                    if match:
+                        max_num = max(max_num, int(match.group(1)))
+            except (OSError, ValueError, json.JSONDecodeError):
+                continue
+        return f"{prefix}-{max_num + 1:04d}"
 
-    @staticmethod
-    def next_report_id() -> str:
-        """Generate the next sequential REP-XXXX identifier across interim datasets."""
-        max_num = 0
-        candidate_files = [
-            INTERIM_HUMAN_CODED_DIR / "reports" / "reports-dataset.json",
-            INTERIM_LLM_REPORTS_DIR / "reports-dataset.json",
-        ]
-        for file_path in candidate_files:
-            if file_path.is_file():
-                try:
-                    data = json.loads(file_path.read_text(encoding="utf-8"))
-                    for item in data.get("reports", []):
-                        rid = str(item.get("report_id", ""))
-                        match = re.search(r"(?:REP|RPT)-(\d+)", rid)
-                        if match:
-                            max_num = max(max_num, int(match.group(1)))
-                except (OSError, ValueError, json.JSONDecodeError):
-                    continue
-        return f"REP-{max_num + 1:04d}"
+    @classmethod
+    def next_campaign_id(cls) -> str:
+        """Generate the next sequential CMP-XXXX identifier across verified & interim datasets."""
+        return cls._next_sequential_id(
+            prefix="CMP",
+            pattern=r"CMP-(\d+)",
+            root_key="campaigns",
+            id_key="campaign_id",
+            candidate_files=[
+                DATASET_DIR / "campaigns-dataset.json",
+                INTERIM_HUMAN_CODED_DIR / "campaigns" / "campaigns-dataset.json",
+                INTERIM_LLM_CAMPAIGNS_DIR / "campaigns-dataset.json",
+            ],
+        )
 
-    @staticmethod
-    def next_excluded_id() -> str:
-        """Generate the next sequential EXC-XXXX identifier across exclusion logs."""
-        max_num = 0
-        candidate_files = [
-            INTERIM_HUMAN_CODED_DIR / "campaigns" / "exclusion-log.json",
-            INTERIM_LLM_CAMPAIGNS_DIR / "exclusion-log.json",
-        ]
-        for file_path in candidate_files:
-            if file_path.is_file():
-                try:
-                    data = json.loads(file_path.read_text(encoding="utf-8"))
-                    for item in data.get("exclusion_log", []):
-                        eid = str(item.get("excluded_id", ""))
-                        match = re.search(r"EXC-(\d+)", eid)
-                        if match:
-                            max_num = max(max_num, int(match.group(1)))
-                except (OSError, ValueError, json.JSONDecodeError):
-                    continue
-        return f"EXC-{max_num + 1:04d}"
+    @classmethod
+    def next_report_id(cls) -> str:
+        """Generate the next sequential REP-XXXX identifier across verified & interim datasets."""
+        return cls._next_sequential_id(
+            prefix="REP",
+            pattern=r"(?:REP|RPT)-(\d+)",
+            root_key="reports",
+            id_key="report_id",
+            candidate_files=[
+                DATASET_DIR / "reports-dataset.json",
+                INTERIM_HUMAN_CODED_DIR / "reports" / "reports-dataset.json",
+                INTERIM_LLM_REPORTS_DIR / "reports-dataset.json",
+            ],
+        )
+
+    @classmethod
+    def next_excluded_id(cls) -> str:
+        """Generate the next sequential EXC-XXXX identifier across verified & interim exclusion logs."""
+        return cls._next_sequential_id(
+            prefix="EXC",
+            pattern=r"EXC-(\d+)",
+            root_key="exclusion_log",
+            id_key="excluded_id",
+            candidate_files=[
+                DATASET_DIR / "exclusion-log.json",
+                INTERIM_HUMAN_CODED_DIR / "campaigns" / "exclusion-log.json",
+                INTERIM_LLM_CAMPAIGNS_DIR / "exclusion-log.json",
+            ],
+        )
 
     @classmethod
     def save_campaign(

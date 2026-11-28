@@ -16,11 +16,18 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY README.md ./
 COPY schemas ./schemas
 COPY src ./src
+COPY data/dataset ./data/dataset
+COPY data/dataset_v1_FROZEN.csv ./data/dataset_v1_FROZEN.csv
 COPY data/interim/human-coded ./data/interim/human-coded
+COPY analysis ./analysis
+COPY figures ./figures
+COPY templates ./templates
+COPY log ./log
+COPY writing ./writing
 RUN uv sync --locked --no-dev
 
 WORKDIR /app/src/myproject
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py import_atlas_data --if-empty && python manage.py runserver 0.0.0.0:8000"]

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="432" viewBox="0 0 980 432">
+<style>text { font-family: "Segoe UI", Arial, sans-serif; fill: #172033; }.title { font-size: 18px; font-weight: 700; }.subtitle { font-size: 12px; fill: #475569; }.label { font-size: 12px; font-weight: 500; }.val { font-size: 12px; font-weight: 600; fill: #0f172a; }.axis { stroke: #cbd5e1; stroke-width: 1; }</style>
+<rect width="980" height="432" fill="#ffffff"/>
+<text x="24" y="34" class="title">Figure 3. Canonical Templates (n &gt;= 3) vs. Non-Template Campaigns</text>
+<text x="24" y="56" class="subtitle">6 canonical templates cover 30/69 campaigns (43.5%); threshold n &gt;= 3</text>
+<line x1="370" y1="74" x2="370" y2="394" class="axis"/>
+<text x="358" y="101" text-anchor="end" class="label">T1: Vendor / Partner Invoice &amp; Banking Redirection</text>
+<rect x="370" y="87" width="194.5" height="22" rx="4" fill="#059669"/>
+<text x="572.5" y="102" class="val">12/69 (17.4%)</text>
+<text x="358" y="139" text-anchor="end" class="label">T2: Internal Executive Payroll / Direct Deposit Re</text>
+<rect x="370" y="125" width="81.0" height="22" rx="4" fill="#059669"/>
+<text x="459.0" y="140" class="val">5/69 (7.2%)</text>
+<text x="358" y="177" text-anchor="end" class="label">T3: Dual-Persona (Executive + Vendor) Forwarded In</text>
+<rect x="370" y="163" width="64.8" height="22" rx="4" fill="#059669"/>
+<text x="442.8" y="178" class="val">4/69 (5.8%)</text>
+<text x="358" y="215" text-anchor="end" class="label">T4: Authority Consultation / Event Quishing (QR-to</text>
+<rect x="370" y="201" width="48.6" height="22" rx="4" fill="#059669"/>
+<text x="426.6" y="216" class="val">3/69 (4.3%)</text>
+<text x="358" y="253" text-anchor="end" class="label">T5: Vendor Shared-Document Lure to Fake Login / Ai</text>
+<rect x="370" y="239" width="48.6" height="22" rx="4" fill="#059669"/>
+<text x="426.6" y="254" class="val">3/69 (4.3%)</text>
+<text x="358" y="291" text-anchor="end" class="label">T6: Diplomatic / Policy Consultation Lure to Fake </text>
+<rect x="370" y="277" width="48.6" height="22" rx="4" fill="#059669"/>
+<text x="426.6" y="292" class="val">3/69 (4.3%)</text>
+<text x="358" y="329" text-anchor="end" class="label">Near-miss clusters (5 pairs with n=2 each)</text>
+<rect x="370" y="315" width="162.1" height="22" rx="4" fill="#2563eb"/>
+<text x="540.1" y="330" class="val">10/69 (14.5%)</text>
+<text x="358" y="367" text-anchor="end" class="label">Unique singletons (29 signatures with n=1)</text>
+<rect x="370" y="353" width="470.0" height="22" rx="4" fill="#2563eb"/>
+<text x="848.0" y="368" class="val">29/69 (42.0%)</text>
+<text x="24" y="418" class="subtitle">Denominator: N = 69 frozen in-scope campaigns (OSP Campaign Atlas V2.1)</text>
+</svg>
